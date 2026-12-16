@@ -2,781 +2,239 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Family'zz — Smash Burgers Gourmets à Sucy-en-Brie</title>
-  <meta name="description" content="Family'zz, le nouveau restaurant de burgers gourmets à Sucy-en-Brie. Smash burgers faits maison, produits frais, esprit famille. Sur place, à emporter ou en livraison. Noté 4,9★.">
-  <meta property="og:title" content="Family'zz — Smash Burgers Gourmets à Sucy-en-Brie">
-  <meta property="og:description" content="Le goût qui rassemble. Smash burgers faits maison, notés 4,9★ par nos clients.">
-  <meta property="og:type" content="website">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Family'zz — Burgers maison à Sucy-en-Brie</title>
+  <meta name="description" content="Family'zz, burgers faits maison à Sucy-en-Brie (94). Buns de boulanger, viande du jour, sauces maison. Sur place, à emporter ou en livraison. 4,9★ sur Google.">
+  <meta name="theme-color" content="#f3efe8">
+  <meta property="og:title" content="Family'zz — Burgers maison à Sucy-en-Brie">
+  <meta property="og:description" content="Le goût qui rassemble. Burgers faits sur place, 21 Place Sainte-Bernadette, Sucy-en-Brie.">
+  <meta property="og:type" content="restaurant.restaurant">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Space+Grotesk:wght@400;500;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍔</text></svg>">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23d94f1e'/><text x='16' y='23' font-size='20' font-family='Helvetica,Arial' font-weight='bold' fill='%23f3efe8' text-anchor='middle'>F</text></svg>">
 </head>
 <body>
 
-  <!-- ══════════ PRELOADER ══════════ -->
-  <div class="preloader" id="preloader">
-    <div class="preloader__stage">
-      <svg class="intro-svg" viewBox="0 0 200 132" aria-hidden="true">
-        <g class="i-layer i-top"><use href="#p-bun-top" y="14"/></g>
-        <g class="i-layer i-salad"><use href="#p-salad" y="64"/></g>
-        <g class="i-layer i-tomato"><use href="#p-tomato" y="76"/></g>
-        <g class="i-layer i-cheese"><use href="#p-cheese" y="84"/></g>
-        <g class="i-layer i-steak"><use href="#p-steak" y="92"/></g>
-        <g class="i-layer i-bot"><use href="#p-bun-bot" y="110"/></g>
-      </svg>
-      <div class="intro-ring" aria-hidden="true"></div>
-      <div class="intro-crumbs" aria-hidden="true">
-        <span style="--dx:-90px;--dy:-60px"></span>
-        <span style="--dx:80px;--dy:-75px"></span>
-        <span style="--dx:-120px;--dy:10px"></span>
-        <span style="--dx:115px;--dy:20px"></span>
-        <span style="--dx:-55px;--dy:70px"></span>
-        <span style="--dx:60px;--dy:65px"></span>
-      </div>
-    </div>
-    <p class="intro-title">FAMILY'ZZ</p>
-    <p class="intro-sub">Le goût qui rassemble</p>
-    <button class="intro-skip" id="introSkip" type="button">Passer l'intro →</button>
+  <!-- ─────────── Révélation d'ouverture (très courte) ─────────── -->
+  <div class="intro" id="intro" aria-hidden="true">
+    <span class="intro__word">Family<em>’zz</em></span>
   </div>
 
-  <!-- ══════════ CURSEUR CUSTOM ══════════ -->
-  <div class="cursor" id="cursor"></div>
-  <div class="cursor-ring" id="cursorRing"></div>
-
-  <!-- ══════════ NAVIGATION ══════════ -->
-  <header class="nav" id="nav">
-    <a href="#top" class="nav__logo" data-magnetic>Family<span>'zz</span></a>
-    <nav class="nav__links">
-      <a href="#histoire" class="nav__link" data-magnetic>L'histoire</a>
-      <a href="#menu" class="nav__link" data-magnetic>La carte</a>
-      <a href="#atelier" class="nav__link" data-magnetic>L'atelier</a>
-      <a href="#avis" class="nav__link" data-magnetic>Les avis</a>
-      <a href="#infos" class="nav__link" data-magnetic>Nous trouver</a>
+  <!-- ─────────── En-tête ─────────── -->
+  <header class="head" id="head">
+    <a class="head__logo" href="#top">Family<em>’zz</em></a>
+    <nav class="head__nav" aria-label="Navigation principale">
+      <a href="#maison">La maison</a>
+      <a href="#carte">La carte</a>
+      <a href="#avis">Les avis</a>
+      <a href="#infos">Nous trouver</a>
     </nav>
-    <div class="nav__right">
-      <a href="#infos" class="nav__cta" data-magnetic>Commander</a>
-      <button class="nav__burger" id="navBurger" aria-label="Menu">
-        <span></span><span></span><span></span>
+    <div class="head__end">
+      <a class="head__cta" href="https://www.ubereats.com/fr/store/familyzz/0L77Xk3-QUCLx4ZF5sdFhQ" target="_blank" rel="noopener noreferrer">Commander</a>
+      <button class="head__toggle" id="headToggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="drawer">
+        <span></span><span></span>
       </button>
     </div>
   </header>
 
-  <!-- Menu mobile plein écran -->
-  <div class="mobile-menu" id="mobileMenu">
-    <a href="#histoire" class="mobile-menu__link">L'histoire</a>
-    <a href="#menu" class="mobile-menu__link">La carte</a>
-    <a href="#atelier" class="mobile-menu__link">L'atelier</a>
-    <a href="#avis" class="mobile-menu__link">Les avis</a>
-    <a href="#infos" class="mobile-menu__link">Nous trouver</a>
-    <a href="#infos" class="mobile-menu__cta">Commander</a>
+  <div class="drawer" id="drawer" hidden>
+    <a href="#maison">La maison</a>
+    <a href="#carte">La carte</a>
+    <a href="#avis">Les avis</a>
+    <a href="#infos">Nous trouver</a>
+    <a class="drawer__cta" href="https://www.ubereats.com/fr/store/familyzz/0L77Xk3-QUCLx4ZF5sdFhQ" target="_blank" rel="noopener noreferrer">Commander en ligne</a>
   </div>
 
   <main id="top">
 
-    <!-- ══════════ HERO ══════════ -->
+    <!-- ─────────── Hero ─────────── -->
     <section class="hero">
-      <div class="hero__glow"></div>
-      <div class="hero__glow hero__glow--2"></div>
-
-      <div class="hero__badges reveal">
-        <div class="hero__badge">
-          <span class="hero__badge-dot"></span>
-          Nouveau à Sucy-en-Brie · Place Sainte-Bernadette
-        </div>
-        <div class="hero__badge hero__badge--status" id="openStatus" hidden>
-          <span class="hero__badge-dot"></span>
-          <span id="openText"></span>
-        </div>
-      </div>
-
-      <h1 class="hero__title" aria-label="Family'zz">
-        <span class="hero__line"><span class="hero__word" data-split>FAMILY'ZZ</span></span>
-      </h1>
-      <p class="hero__sub reveal">Le goût qui <em>rassemble.</em></p>
-
-      <!-- Burger SVG interactif, chaque couche flotte en parallaxe -->
-      <div class="hero__burger" id="heroBurger" aria-hidden="true">
-        <div class="hero__bits">
-          <span class="bit bit--tomato" data-depth="20"><i></i></span>
-          <span class="bit bit--cheese" data-depth="34"><i></i></span>
-          <span class="bit bit--salad" data-depth="14"><i></i></span>
-          <span class="bit bit--sesame" data-depth="44"><i></i></span>
-          <span class="bit bit--sesame2" data-depth="26"><i></i></span>
-        </div>
-        <div class="steam"><i></i><i></i><i></i></div>
-        <svg viewBox="0 0 400 340" class="burger-svg">
-          <!-- Pain du bas -->
-          <g class="b-layer" data-depth="8">
-            <path d="M60 268 Q60 302 200 302 Q340 302 340 268 L340 252 Q340 244 330 244 L70 244 Q60 244 60 252 Z" fill="#E8A33D"/>
-            <path d="M60 268 Q60 302 200 302 Q340 302 340 268 L340 260 Q340 288 200 288 Q60 288 60 260 Z" fill="#C9822A" opacity=".55"/>
-          </g>
-          <!-- Steak -->
-          <g class="b-layer" data-depth="16">
-            <rect x="52" y="206" width="296" height="40" rx="20" fill="#6B3A22"/>
-            <rect x="52" y="206" width="296" height="16" rx="8" fill="#83492B"/>
-            <circle cx="110" cy="228" r="4" fill="#4E2A17"/>
-            <circle cx="180" cy="234" r="3.4" fill="#4E2A17"/>
-            <circle cx="250" cy="226" r="4.2" fill="#4E2A17"/>
-            <circle cx="305" cy="232" r="3" fill="#4E2A17"/>
-          </g>
-          <!-- Fromage fondant -->
-          <g class="b-layer" data-depth="24">
-            <path d="M46 196 L354 196 L354 208 Q330 208 326 226 Q322 240 310 226 Q302 214 290 220 L280 224 Q268 230 262 218 Q256 206 244 212 Q230 220 224 208 L46 208 Z" fill="#FFB92E"/>
-            <path d="M46 196 L354 196 L354 202 L46 202 Z" fill="#FFCE5C"/>
-          </g>
-          <!-- Tomates -->
-          <g class="b-layer" data-depth="32">
-            <rect x="70" y="180" width="120" height="16" rx="8" fill="#E23B2E"/>
-            <rect x="210" y="180" width="120" height="16" rx="8" fill="#E23B2E"/>
-            <rect x="70" y="180" width="120" height="7" rx="3.5" fill="#F0584C"/>
-            <rect x="210" y="180" width="120" height="7" rx="3.5" fill="#F0584C"/>
-          </g>
-          <!-- Salade -->
-          <g class="b-layer" data-depth="40">
-            <path d="M50 176 Q64 156 82 172 Q96 152 116 170 Q132 150 152 168 Q168 150 188 168 Q204 150 224 168 Q240 150 260 168 Q276 150 296 168 Q312 152 330 170 Q344 156 352 174 L352 182 L50 182 Z" fill="#5FAE3F"/>
-            <path d="M50 176 Q64 156 82 172 Q96 152 116 170 Q132 150 152 168 Q168 150 188 168 Q204 150 224 168 Q240 150 260 168 Q276 150 296 168 Q312 152 330 170 Q344 156 352 174 L352 176 Q338 166 326 176 Q310 160 294 174 Q278 158 262 172 Q246 158 230 172 Q214 158 198 172 Q182 158 166 172 Q150 158 134 172 Q118 160 102 176 Q86 162 70 178 Q58 168 50 178 Z" fill="#79C556"/>
-          </g>
-          <!-- Pain du haut -->
-          <g class="b-layer" data-depth="52">
-            <path d="M52 152 Q52 58 200 58 Q348 58 348 152 Q348 166 332 166 L68 166 Q52 166 52 152 Z" fill="#F0AC42"/>
-            <path d="M52 152 Q52 58 200 58 Q290 58 326 96 Q270 72 200 72 Q90 72 60 132 Q52 144 52 152 Z" fill="#FFC468" opacity=".7"/>
-            <!-- Graines de sésame -->
-            <ellipse cx="140" cy="102" rx="7" ry="4.5" fill="#FFE9C2" transform="rotate(-18 140 102)"/>
-            <ellipse cx="200" cy="88" rx="7" ry="4.5" fill="#FFE9C2" transform="rotate(8 200 88)"/>
-            <ellipse cx="258" cy="104" rx="7" ry="4.5" fill="#FFE9C2" transform="rotate(22 258 104)"/>
-            <ellipse cx="110" cy="132" rx="6.4" ry="4.2" fill="#FFE9C2" transform="rotate(-30 110 132)"/>
-            <ellipse cx="290" cy="134" rx="6.4" ry="4.2" fill="#FFE9C2" transform="rotate(26 290 134)"/>
-            <ellipse cx="172" cy="122" rx="6.4" ry="4.2" fill="#FFE9C2" transform="rotate(-6 172 122)"/>
-            <ellipse cx="232" cy="126" rx="6.4" ry="4.2" fill="#FFE9C2" transform="rotate(14 232 126)"/>
-          </g>
-        </svg>
-        <div class="hero__burger-shadow"></div>
-      </div>
-
-      <div class="hero__meta reveal">
-        <div class="hero__stars" aria-label="Note 4,9 sur 5">
-          <span>★★★★★</span>
-          <strong>4,9</strong> · 66 avis Google
-        </div>
-        <div class="hero__scroll">
-          <span></span>
-          Faites défiler
-        </div>
-      </div>
-    </section>
-
-    <!-- ══════════ MARQUEE ══════════ -->
-    <div class="marquee" aria-hidden="true">
-      <div class="marquee__track">
-        <span>Smash Burgers</span><i>✦</i><span>Fait Maison</span><i>✦</i><span>Produits Frais</span><i>✦</i><span>Esprit Famille</span><i>✦</i><span>Sucy-en-Brie</span><i>✦</i>
-        <span>Smash Burgers</span><i>✦</i><span>Fait Maison</span><i>✦</i><span>Produits Frais</span><i>✦</i><span>Esprit Famille</span><i>✦</i><span>Sucy-en-Brie</span><i>✦</i>
-        <span>Smash Burgers</span><i>✦</i><span>Fait Maison</span><i>✦</i><span>Produits Frais</span><i>✦</i><span>Esprit Famille</span><i>✦</i><span>Sucy-en-Brie</span><i>✦</i>
-      </div>
-    </div>
-
-    <!-- ══════════ HISTOIRE ══════════ -->
-    <section class="story" id="histoire">
-      <div class="story__inner">
-        <p class="story__kicker reveal">Notre histoire</p>
-        <h2 class="story__title">
-          <span class="reveal-line"><span>Un burger,</span></span>
-          <span class="reveal-line"><span>une famille,</span></span>
-          <span class="reveal-line"><span>une <em>passion.</em></span></span>
-        </h2>
-        <p class="story__text reveal">
-          Family'zz est né d'une idée simple : réunir les gens autour de vrais bons burgers.
-          Ici, tout est préparé sur place — les steaks sont smashés à la commande, les sauces
-          sont maison et les produits arrivent frais chaque matin. Un lieu chaleureux, pensé
-          pour les familles de Sucy-en-Brie et d'ailleurs, où l'on vient autant pour le goût
-          que pour le moment partagé.
-        </p>
-
-        <div class="story__stats">
-          <div class="stat reveal">
-            <span class="stat__num" data-count="4.9" data-decimals="1">0</span>
-            <span class="stat__label">Note Google ★</span>
-          </div>
-          <div class="stat reveal">
-            <span class="stat__num" data-count="66">0</span>
-            <span class="stat__label">Avis clients</span>
-          </div>
-          <div class="stat reveal">
-            <span class="stat__num" data-count="100">0<i>%</i></span>
-            <span class="stat__label">Fait maison</span>
-          </div>
-          <div class="stat reveal">
-            <span class="stat__num" data-count="2026">0</span>
-            <span class="stat__label">L'année de l'ouverture</span>
+      <div class="wrap">
+        <p class="hero__eyebrow"><span class="dot"></span>Sucy-en-Brie (94) — Burgers maison</p>
+        <h1 class="hero__word">Family<em>’zz</em></h1>
+        <div class="hero__base">
+          <p class="hero__tag">Le goût qui rassemble.<br><span>Smashé minute, servi sans chichi, au 21 Place Sainte-Bernadette.</span></p>
+          <div class="hero__act">
+            <a class="btn btn--solid" href="https://www.ubereats.com/fr/store/familyzz/0L77Xk3-QUCLx4ZF5sdFhQ" target="_blank" rel="noopener noreferrer">Commander en ligne</a>
+            <a class="btn btn--line" href="https://www.google.com/maps/dir/?api=1&amp;destination=Family%27zz%2C%2021%20Place%20Sainte-Bernadette%2C%2094370%20Sucy-en-Brie" target="_blank" rel="noopener noreferrer">Itinéraire</a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ══════════ VALEURS ══════════ -->
-    <section class="values">
-      <div class="values__grid">
-        <article class="value-card reveal" data-tilt>
-          <div class="value-card__icon">🥩</div>
-          <h3>Smashé minute</h3>
-          <p>Chaque steak est pressé sur plancha brûlante à la commande, pour une croûte caramélisée et un cœur juteux.</p>
-        </article>
-        <article class="value-card reveal" data-tilt>
-          <div class="value-card__icon">🌿</div>
-          <h3>Produits frais</h3>
-          <p>Pain artisanal, légumes croquants, fromages affinés : rien ne rentre en cuisine qui ne soit pas frais.</p>
-        </article>
-        <article class="value-card reveal" data-tilt>
-          <div class="value-card__icon">👨‍👩‍👧‍👦</div>
-          <h3>Esprit famille</h3>
-          <p>Un accueil qui porte bien son nom : ici les enfants ont leur menu, et tout le monde a sa place.</p>
-        </article>
-        <article class="value-card reveal" data-tilt>
-          <div class="value-card__icon">🫙</div>
-          <h3>Sauces maison</h3>
-          <p>Notre sauce signature Family'zz est préparée chaque jour. La recette ? Elle reste en famille.</p>
-        </article>
+    <!-- ─────────── Bandeau de faits ─────────── -->
+    <section class="facts">
+      <div class="wrap">
+        <ul class="facts__list">
+          <li>
+            <span class="facts__k">Note Google</span>
+            <span class="facts__v">4,9 <i class="star">★</i></span>
+            <span class="facts__s">66 avis</span>
+          </li>
+          <li>
+            <span class="facts__k">Aujourd'hui</span>
+            <span class="facts__v" id="todayValue">11h30 – 22h30</span>
+            <span class="facts__s" id="todayNote">Horaires indicatifs</span>
+          </li>
+          <li>
+            <span class="facts__k">Adresse</span>
+            <span class="facts__v">Place Sainte-Bernadette</span>
+            <span class="facts__s">À côté de l'Auchan</span>
+          </li>
+          <li>
+            <span class="facts__k">Service</span>
+            <span class="facts__v">Sur place &amp; à emporter</span>
+            <span class="facts__s">Livraison Uber Eats</span>
+          </li>
+        </ul>
       </div>
     </section>
 
-    <!-- Bibliothèque de formes réutilisées par les illustrations de la carte -->
-    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-      <defs>
-        <g id="p-bun-top">
-          <path d="M30 46 Q30 0 100 0 Q170 0 170 46 L170 50 Q170 56 160 56 L40 56 Q30 56 30 50 Z" fill="#F0AC42"/>
-          <path d="M30 46 Q30 0 100 0 Q145 0 163 22 Q133 8 100 8 Q48 8 34 40 Q30 44 30 46 Z" fill="#FFC468" opacity=".7"/>
-          <ellipse cx="70" cy="22" rx="5" ry="3.4" fill="#FFE9C2" transform="rotate(-16 70 22)"/>
-          <ellipse cx="100" cy="14" rx="5" ry="3.4" fill="#FFE9C2"/>
-          <ellipse cx="130" cy="24" rx="5" ry="3.4" fill="#FFE9C2" transform="rotate(18 130 24)"/>
-          <ellipse cx="86" cy="34" rx="4.6" ry="3.2" fill="#FFE9C2" transform="rotate(-8 86 34)"/>
-          <ellipse cx="116" cy="38" rx="4.6" ry="3.2" fill="#FFE9C2" transform="rotate(10 116 38)"/>
-        </g>
-        <g id="p-salad">
-          <path d="M28 10 Q36 0 46 8 Q54 0 64 8 Q72 0 82 8 Q90 0 100 8 Q108 0 118 8 Q126 0 136 8 Q144 0 154 8 Q162 0 172 10 L172 15 L28 15 Z" fill="#79C556"/>
-        </g>
-        <g id="p-tomato">
-          <rect x="38" width="56" height="9" rx="4.5" fill="#E23B2E"/>
-          <rect x="106" width="56" height="9" rx="4.5" fill="#E23B2E"/>
-        </g>
-        <g id="p-cheese">
-          <path d="M26 0 L174 0 L174 7 Q162 7 160 17 Q158 25 150 17 Q144 9 136 13 Q128 17 124 9 L26 9 Z" fill="#FFB92E"/>
-        </g>
-        <g id="p-steak">
-          <rect x="34" width="132" height="16" rx="8" fill="#6B3A22"/>
-          <rect x="34" width="132" height="7" rx="3.5" fill="#83492B"/>
-        </g>
-        <g id="p-chicken">
-          <rect x="34" width="132" height="16" rx="8" fill="#DFA045"/>
-          <circle cx="60" cy="8" r="2" fill="#B87B2C"/><circle cx="90" cy="5" r="2" fill="#B87B2C"/>
-          <circle cx="120" cy="10" r="2" fill="#B87B2C"/><circle cx="145" cy="6" r="2" fill="#B87B2C"/>
-        </g>
-        <g id="p-veggie">
-          <rect x="34" width="132" height="16" rx="8" fill="#7C9440"/>
-          <circle cx="64" cy="8" r="2.2" fill="#5E7230"/><circle cx="98" cy="6" r="2.2" fill="#9DB35C"/>
-          <circle cx="132" cy="9" r="2.2" fill="#5E7230"/>
-        </g>
-        <g id="p-bun-bot">
-          <path d="M32 0 L168 0 Q176 0 176 8 Q176 18 100 18 Q24 18 24 8 Q24 0 32 0 Z" fill="#E8A33D"/>
-        </g>
-        <g id="p-onions">
-          <circle cx="68" cy="7" r="7" fill="none" stroke="#D98E4C" stroke-width="4"/>
-          <circle cx="102" cy="6" r="6" fill="none" stroke="#E8A968" stroke-width="4"/>
-          <circle cx="134" cy="8" r="7" fill="none" stroke="#D98E4C" stroke-width="4"/>
-        </g>
-        <g id="p-sauce">
-          <path d="M30 0 L170 0 L170 5 Q160 5 158 13 Q156 20 148 13 Q142 6 135 10 Q127 14 123 7 L30 7 Z" fill="#E8542F"/>
-        </g>
-        <g id="burger-classic">
-          <use href="#p-bun-top" y="14"/>
-          <use href="#p-salad" y="64"/>
-          <use href="#p-tomato" y="76"/>
-          <use href="#p-cheese" y="84"/>
-          <use href="#p-steak" y="92"/>
-          <use href="#p-bun-bot" y="110"/>
-        </g>
-        <g id="p-cheese-white">
-          <path d="M26 0 L174 0 L174 7 Q162 7 160 17 Q158 25 150 17 Q144 9 136 13 Q128 17 124 9 L26 9 Z" fill="#F3E8D0"/>
-          <path d="M26 0 L174 0 L174 4 L26 4 Z" fill="#FAF2E0"/>
-        </g>
-        <g id="p-bacon">
-          <path d="M40 6 Q52 0 64 6 Q76 12 88 6 Q100 0 112 6 Q124 12 136 6 Q148 0 160 6 L160 12 Q148 18 136 12 Q124 6 112 12 Q100 18 88 12 Q76 6 64 12 Q52 18 40 12 Z" fill="#A33B2A"/>
-          <path d="M40 8 Q52 2 64 8 Q76 14 88 8 Q100 2 112 8 Q124 14 136 8 Q148 2 160 8" fill="none" stroke="#C75B42" stroke-width="2.4"/>
-        </g>
-        <g id="combo-fries">
-          <rect x="10" y="2" width="8" height="34" rx="4" fill="#FFD34E" transform="rotate(-7 14 19)"/>
-          <rect x="24" y="-4" width="8" height="40" rx="4" fill="#F6C33C"/>
-          <rect x="38" y="0" width="8" height="36" rx="4" fill="#FFD34E" transform="rotate(6 42 18)"/>
-          <path d="M2 28 L66 28 L60 74 Q59.4 78 55 78 L13 78 Q8.6 78 8 74 Z" fill="#FF6B2C"/>
-          <path d="M2 28 L66 28 L64.7 38 L3.3 38 Z" fill="#E5551B"/>
-        </g>
-        <g id="combo-cup">
-          <rect x="21" y="0" width="6" height="14" rx="3" fill="#FF6B2C" transform="rotate(6 24 7)"/>
-          <rect x="2" y="11" width="44" height="9" rx="4.5" fill="#E5551B"/>
-          <path d="M5 20 L43 20 L39.4 80 Q39.1 84 35 84 L13 84 Q8.9 84 8.6 80 Z" fill="#F6EFE3"/>
-          <path d="M7.2 46 L40.8 46 L40 58 L8 58 Z" fill="#FF8C52"/>
-        </g>
-      </defs>
-    </svg>
-
-    <!-- ══════════ MENU ══════════ -->
-    <section class="menu" id="menu">
-      <div class="menu__head">
-        <p class="menu__kicker reveal">La carte</p>
-        <h2 class="menu__title reveal">Fraîchement <em>smashés</em></h2>
-        <p class="menu__note reveal">Menus servis avec 1&nbsp;boisson au choix — noms, prix et descriptions relevés sur Uber Eats. Les éléments «&nbsp;à confirmer&nbsp;» seront complétés très vite.</p>
-      </div>
-
-      <div class="menu__tabs reveal" role="tablist">
-        <button class="menu__tab is-active" data-tab="menus" role="tab">Menus</button>
-        <button class="menu__tab" data-tab="burgers" role="tab">Burgers</button>
-        <button class="menu__tab" data-tab="texmex" role="tab">Tex-Mex</button>
-        <button class="menu__tab" data-tab="salades" role="tab">Salades</button>
-        <button class="menu__tab" data-tab="sides" role="tab">Accompagnements</button>
-      </div>
-
-      <div class="menu__grid" id="menuGrid">
-        <!-- MENUS (donnees Uber Eats) -->
-        <article class="dish reveal" data-cat="menus" data-tilt>
-          <div class="dish__badge">N&deg;1 le plus aim&eacute;</div>
-          <div class="dish__media">
-            <svg class="dish__art dish__art--combo" viewBox="0 0 310 150" aria-hidden="true">
-              <g transform="translate(0 61) scale(.72)">
-                <use href="#p-bun-top"/>
-                <use href="#p-salad" y="50"/>
-                <use href="#p-tomato" y="62"/>
-                <use href="#p-cheese-white" y="70"/>
-                <use href="#p-steak" y="80"/>
-                <use href="#p-bun-bot" y="98"/>
-              </g>
-              <use href="#combo-fries" transform="translate(168 70)"/>
-              <use href="#combo-cup" transform="translate(250 64)"/>
-            </svg>
-          </div>
-          <div class="dish__body">
-            <h3 class="dish__name">Menu burger l'auvergnat</h3>
-            <p class="dish__desc">Buns boulanger, viande hach&eacute;e, St-Nectaire, salade, tomates, oignons caram&eacute;lis&eacute;s et sauce ranch. Servi avec 1 boisson au choix.</p>
-            <div class="dish__foot"><span class="dish__price">17,50&nbsp;&euro;</span><span class="dish__dot"></span></div>
-          </div>
-        </article>
-        <article class="dish reveal" data-cat="menus" data-tilt>
-          <div class="dish__badge">N&deg;2 le plus aim&eacute;</div>
-          <div class="dish__media">
-            <svg class="dish__art dish__art--combo" viewBox="0 0 310 150" aria-hidden="true">
-              <use href="#burger-classic" transform="translate(0 55) scale(.72)"/>
-              <use href="#combo-fries" transform="translate(168 70)"/>
-              <use href="#combo-cup" transform="translate(250 64)"/>
-            </svg>
-          </div>
-          <div class="dish__body">
-            <h3 class="dish__name">Menu classic cheeseburger</h3>
-            <p class="dish__desc">Buns boulanger, viande hach&eacute;e, Cheddar, salade, tomates, pickles, sauce ketchup et moutarde douce. Servi avec 1 boisson au choix.</p>
-            <div class="dish__foot"><span class="dish__price">15,90&nbsp;&euro;</span><span class="dish__dot"></span></div>
-          </div>
-        </article>
-        <article class="dish reveal" data-cat="menus" data-tilt>
-          <div class="dish__badge">N&deg;3 le plus aim&eacute;</div>
-          <div class="dish__media">
-            <svg class="dish__art dish__art--combo" viewBox="0 0 310 150" aria-hidden="true">
-              <g transform="translate(0 58) scale(.72)">
-                <use href="#p-bun-top"/>
-                <use href="#p-cheese" y="52"/>
-                <use href="#p-steak" y="60"/>
-                <use href="#p-cheese" y="78"/>
-                <use href="#p-steak" y="86"/>
-                <use href="#p-bun-bot" y="104"/>
-              </g>
-              <use href="#combo-fries" transform="translate(168 70)"/>
-              <use href="#combo-cup" transform="translate(250 64)"/>
-            </svg>
-          </div>
-          <div class="dish__body">
-            <h3 class="dish__name">Menu smash burger</h3>
-            <p class="dish__desc">Buns boulanger, viande hach&eacute;e smash&eacute;e, 2 Cheddar, oignons caram&eacute;lis&eacute;s et sauce maison. Servi avec 1 boisson au choix.</p>
-            <div class="dish__foot"><span class="dish__price">15,90&nbsp;&euro;</span><span class="dish__dot"></span></div>
-          </div>
-        </article>
-        <article class="dish reveal" data-cat="menus" data-tilt>
-          <div class="dish__badge">Populaire</div>
-          <div class="dish__media">
-            <svg class="dish__art dish__art--combo" viewBox="0 0 310 150" aria-hidden="true">
-              <g transform="translate(0 55) scale(.72)">
-                <use href="#p-bun-top"/>
-                <use href="#p-salad" y="50"/>
-                <use href="#p-tomato" y="62"/>
-                <use href="#p-cheese" y="70"/>
-                <use href="#p-bacon" y="80"/>
-                <use href="#p-steak" y="92"/>
-                <use href="#p-bun-bot" y="110"/>
-              </g>
-              <g transform="translate(168 70)">
-                <rect x="10" y="2" width="8" height="34" rx="4" fill="#F08A3C" transform="rotate(-7 14 19)"/>
-                <rect x="24" y="-4" width="8" height="40" rx="4" fill="#E5762B"/>
-                <rect x="38" y="0" width="8" height="36" rx="4" fill="#F08A3C" transform="rotate(6 42 18)"/>
-                <path d="M2 28 L66 28 L60 74 Q59.4 78 55 78 L13 78 Q8.6 78 8 74 Z" fill="#FF6B2C"/>
-                <path d="M2 28 L66 28 L64.7 38 L3.3 38 Z" fill="#E5551B"/>
-              </g>
-              <use href="#combo-cup" transform="translate(250 64)"/>
-            </svg>
-          </div>
-          <div class="dish__body">
-            <h3 class="dish__name">Menu BBQ burger</h3>
-            <p class="dish__desc">Buns boulanger, viande hach&eacute;e, Cheddar, bacon, salade, tomates, oignons rouges, pickles et sauce BBQ fum&eacute;e. Servi avec 1 boisson au choix.</p>
-            <div class="dish__foot"><span class="dish__price">16,90&nbsp;&euro;</span><span class="dish__dot"></span></div>
-          </div>
-        </article>
-        <article class="dish reveal" data-cat="menus" data-tilt>
-          <div class="dish__media">
-            <svg class="dish__art dish__art--combo" viewBox="0 0 310 150" aria-hidden="true">
-              <g transform="translate(30 40) scale(.62)">
-                <rect x="52" y="40" width="27" height="88" rx="13.5" fill="#DFA045" transform="rotate(-14 65 84)"/>
-                <rect x="88" y="32" width="27" height="96" rx="13.5" fill="#EBB159"/>
-                <rect x="124" y="42" width="27" height="84" rx="13.5" fill="#DFA045" transform="rotate(12 137 84)"/>
-                <circle cx="66" cy="70" r="2.4" fill="#B87B2C"/><circle cx="100" cy="58" r="2.4" fill="#B87B2C"/>
-                <circle cx="158" cy="122" r="19" fill="#F6EFE3"/>
-                <circle cx="158" cy="122" r="13" fill="#E8DCC4"/>
-              </g>
-              <use href="#combo-cup" transform="translate(250 64)"/>
-            </svg>
-          </div>
-          <div class="dish__body">
-            <h3 class="dish__name">Menu tenders</h3>
-            <p class="dish__desc">Poulet marin&eacute; pan&eacute; et sauce maison. 5 pi&egrave;ces. Servi avec 1 boisson au choix.</p>
-            <div class="dish__foot"><span class="dish__price">10,00&nbsp;&euro;</span><span class="dish__dot"></span></div>
-          </div>
-        </article>
-        <article class="dish reveal" data-cat="menus" data-tilt>
-          <div class="dish__badge dish__badge--kids">Kids</div>
-          <div class="dish__media">
-            <svg class="dish__art dish__art--combo" viewBox="0 0 310 150" aria-hidden="true">
-              <use href="#burger-classic" transform="translate(20 76) scale(.56)"/>
-              <use href="#combo-fries" transform="translate(168 82) scale(.85)"/>
-              <use href="#combo-cup" transform="translate(244 78) scale(.85)"/>
-            </svg>
-          </div>
-          <div class="dish__body">
-            <h3 class="dish__name">Menu enfant</h3>
-            <p class="dish__desc">Le petit burger des gourmands, avec frites et boisson. D&eacute;tails &agrave; venir.</p>
-            <div class="dish__foot"><span class="dish__price">&agrave; confirmer</span><span class="dish__dot"></span></div>
-          </div>
-        </article>
-
-        <!-- BURGERS (a la carte, prix a confirmer) -->
-        <article class="dish reveal is-hidden" data-cat="burgers" data-tilt>
-          <div class="dish__badge">N&deg;1 le plus aim&eacute;</div>
-          <div class="dish__media">
-            <svg class="dish__art" viewBox="0 0 200 120" aria-hidden="true">
-              <use href="#p-bun-top"/>
-              <use href="#p-salad" y="50"/>
-              <use href="#p-tomato" y="62"/>
-              <use href="#p-cheese-white" y="70"/>
-              <use href="#p-steak" y="80"/>
-              <use href="#p-bun-bot" y="98"/>
-            </svg>
-          </div>
-          <div class="dish__body">
-            <h3 class="dish__name">Burger l'auvergnat</h3>
-            <p class="dish__desc">Buns boulanger, viande hach&eacute;e, St-Nectaire, salade, tomates, oignons caram&eacute;lis&eacute;s et sauce ranch.</p>
-            <div class="dish__foot"><span class="dish__price">&agrave; confirmer</span><span class="dish__dot"></span></div>
-          </div>
-        </article>
-        <article class="dish reveal is-hidden" data-cat="burgers" data-tilt>
-          <div class="dish__media">
-            <svg class="dish__art" viewBox="0 0 200 132" aria-hidden="true">
-              <use href="#burger-classic"/>
-            </svg>
-          </div>
-          <div class="dish__body">
-            <h3 class="dish__name">Classic cheeseburger</h3>
-            <p class="dish__desc">Buns boulanger, viande hach&eacute;e, Cheddar, salade, tomates, pickles, sauce ketchup et moutarde douce.</p>
-            <div class="dish__foot"><span class="dish__price">&agrave; confirmer</span><span class="dish__dot"></span></div>
-          </div>
-        </article>
-        <article class="dish reveal is-hidden" data-cat="burgers" data-tilt>
-          <div class="dish__media">
-            <svg class="dish__art" viewBox="0 0 200 128" aria-hidden="true">
-              <use href="#p-bun-top"/>
-              <use href="#p-cheese" y="52"/>
-              <use href="#p-steak" y="60"/>
-              <use href="#p-cheese" y="78"/>
-              <use href="#p-steak" y="86"/>
-              <use href="#p-bun-bot" y="104"/>
-            </svg>
-          </div>
-          <div class="dish__body">
-            <h3 class="dish__name">Smash burger</h3>
-            <p class="dish__desc">Buns boulanger, viande hach&eacute;e smash&eacute;e, 2 Cheddar, oignons caram&eacute;lis&eacute;s et sauce maison.</p>
-            <div class="dish__foot"><span class="dish__price">&agrave; confirmer</span><span class="dish__dot"></span></div>
-          </div>
-        </article>
-        <article class="dish reveal is-hidden" data-cat="burgers" data-tilt>
-          <div class="dish__media">
-            <svg class="dish__art" viewBox="0 0 200 132" aria-hidden="true">
-              <use href="#p-bun-top"/>
-              <use href="#p-salad" y="50"/>
-              <use href="#p-tomato" y="62"/>
-              <use href="#p-cheese" y="70"/>
-              <use href="#p-bacon" y="80"/>
-              <use href="#p-steak" y="92"/>
-              <use href="#p-bun-bot" y="110"/>
-            </svg>
-          </div>
-          <div class="dish__body">
-            <h3 class="dish__name">BBQ burger</h3>
-            <p class="dish__desc">Buns boulanger, viande hach&eacute;e, Cheddar, bacon, salade, tomates, oignons rouges, pickles et sauce BBQ fum&eacute;e.</p>
-            <div class="dish__foot"><span class="dish__price">&agrave; confirmer</span><span class="dish__dot"></span></div>
-          </div>
-        </article>
-
-        <!-- TEX-MEX -->
-        <article class="dish reveal is-hidden" data-cat="texmex" data-tilt>
-          <div class="dish__media">
-            <svg class="dish__art" viewBox="0 0 200 150" aria-hidden="true">
-              <rect x="52" y="40" width="27" height="88" rx="13.5" fill="#DFA045" transform="rotate(-14 65 84)"/>
-              <rect x="88" y="32" width="27" height="96" rx="13.5" fill="#EBB159"/>
-              <rect x="124" y="42" width="27" height="84" rx="13.5" fill="#DFA045" transform="rotate(12 137 84)"/>
-              <circle cx="66" cy="70" r="2.4" fill="#B87B2C"/><circle cx="100" cy="58" r="2.4" fill="#B87B2C"/>
-              <circle cx="102" cy="94" r="2.4" fill="#B87B2C"/><circle cx="136" cy="76" r="2.4" fill="#B87B2C"/>
-              <circle cx="158" cy="122" r="19" fill="#F6EFE3"/>
-              <circle cx="158" cy="122" r="13" fill="#E8DCC4"/>
-            </svg>
-          </div>
-          <div class="dish__body">
-            <h3 class="dish__name">Tenders x5</h3>
-            <p class="dish__desc">Poulet marin&eacute; pan&eacute; maison, servi avec sauce maison.</p>
-            <div class="dish__foot"><span class="dish__price">&agrave; confirmer</span><span class="dish__dot"></span></div>
-          </div>
-        </article>
-
-        <!-- SALADES -->
-        <article class="dish reveal is-hidden" data-cat="salades" data-tilt>
-          <div class="dish__media">
-            <svg class="dish__art" viewBox="0 0 200 150" aria-hidden="true">
-              <use href="#p-salad" y="52"/>
-              <use href="#p-salad" y="64"/>
-              <circle cx="70" cy="70" r="8" fill="#E23B2E"/>
-              <circle cx="126" cy="64" r="7" fill="#E23B2E"/>
-              <rect x="94" y="58" width="13" height="13" rx="3" fill="#F3E8D0" transform="rotate(14 100 64)"/>
-              <path d="M28 78 L172 78 Q168 126 100 126 Q32 126 28 78 Z" fill="#F6EFE3"/>
-              <path d="M28 78 L172 78 L170 88 L30 88 Z" fill="#E3D8C4"/>
-            </svg>
-          </div>
-          <div class="dish__body">
-            <h3 class="dish__name">Salades</h3>
-            <p class="dish__desc">Les salades fra&icirc;ches de la carte — d&eacute;tails et prix &agrave; venir tr&egrave;s vite.</p>
-            <div class="dish__foot"><span class="dish__price">&agrave; confirmer</span><span class="dish__dot"></span></div>
-          </div>
-        </article>
-
-        <!-- ACCOMPAGNEMENTS -->
-        <article class="dish reveal is-hidden" data-cat="sides" data-tilt>
-          <div class="dish__media">
-            <svg class="dish__art" viewBox="0 0 200 150" aria-hidden="true">
-              <rect x="72" y="18" width="10" height="70" rx="5" fill="#FFD34E" transform="rotate(-8 77 53)"/>
-              <rect x="90" y="12" width="10" height="76" rx="5" fill="#F6C33C"/>
-              <rect x="108" y="16" width="10" height="72" rx="5" fill="#FFD34E" transform="rotate(7 113 52)"/>
-              <rect x="60" y="26" width="10" height="60" rx="5" fill="#F6C33C" transform="rotate(-14 65 56)"/>
-              <rect x="124" y="24" width="10" height="62" rx="5" fill="#F6C33C" transform="rotate(13 129 55)"/>
-              <path d="M56 62 L144 62 L136 132 Q135 140 126 140 L74 140 Q65 140 64 132 Z" fill="#FF6B2C"/>
-              <path d="M56 62 L144 62 L142.5 76 L57.5 76 Z" fill="#E5551B"/>
-              <text x="100" y="116" text-anchor="middle" font-family="inherit" font-weight="800" font-size="24" fill="#F6EFE3">F'zz</text>
-            </svg>
-          </div>
-          <div class="dish__body">
-            <h3 class="dish__name">Frites de pommes de terre</h3>
-            <p class="dish__desc">Coup&eacute;es maison, dor&eacute;es et croustillantes — celles des photos qui donnent faim.</p>
-            <div class="dish__foot"><span class="dish__price">&agrave; confirmer</span><span class="dish__dot"></span></div>
-          </div>
-        </article>
-        <article class="dish reveal is-hidden" data-cat="sides" data-tilt>
-          <div class="dish__media">
-            <svg class="dish__art" viewBox="0 0 200 150" aria-hidden="true">
-              <rect x="72" y="18" width="10" height="70" rx="5" fill="#F08A3C" transform="rotate(-8 77 53)"/>
-              <rect x="90" y="12" width="10" height="76" rx="5" fill="#E5762B"/>
-              <rect x="108" y="16" width="10" height="72" rx="5" fill="#F08A3C" transform="rotate(7 113 52)"/>
-              <rect x="60" y="26" width="10" height="60" rx="5" fill="#E5762B" transform="rotate(-14 65 56)"/>
-              <rect x="124" y="24" width="10" height="62" rx="5" fill="#E5762B" transform="rotate(13 129 55)"/>
-              <path d="M56 62 L144 62 L136 132 Q135 140 126 140 L74 140 Q65 140 64 132 Z" fill="#F6EFE3"/>
-              <path d="M56 62 L144 62 L142.5 76 L57.5 76 Z" fill="#E3D8C4"/>
-            </svg>
-          </div>
-          <div class="dish__body">
-            <h3 class="dish__name">Frites de patate douce</h3>
-            <p class="dish__desc">La touche sucr&eacute;e-sal&eacute;e aper&ccedil;ue dans le menu BBQ.</p>
-            <div class="dish__foot"><span class="dish__price">&agrave; confirmer</span><span class="dish__dot"></span></div>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- ══════════ QUIZ : QUEL BURGER ES-TU ? ══════════ -->
-    <section class="quiz" id="quiz">
-      <div class="quiz__head">
-        <p class="quiz__kicker reveal">Le test</p>
-        <h2 class="quiz__title reveal">Quel burger <em>es-tu&nbsp;?</em></h2>
-        <p class="quiz__sub reveal">Cinq questions, aucune mauvaise réponse — et ton burger de destin à la fin.</p>
-      </div>
-      <div class="quiz__box reveal" id="quizBox"></div>
-    </section>
-
-    <!-- ══════════ ATELIER : COMPOSE TON BURGER ══════════ -->
-    <section class="atelier" id="atelier">
-      <div class="atelier__head">
-        <p class="atelier__kicker reveal">L'atelier</p>
-        <h2 class="atelier__title reveal">Compose <em>ton</em> burger</h2>
-        <p class="atelier__sub reveal">Empile tes ingrédients, regarde le prix se calculer, recommence autant que tu veux — puis viens nous le commander au comptoir.</p>
-      </div>
-
-      <div class="atelier__grid">
-        <div class="atelier__stage reveal">
-          <svg id="builderSvg" class="atelier__svg" viewBox="0 0 200 132" aria-label="Ton burger personnalisé"></svg>
-          <p class="atelier__hint">Astuce : clique sur une couche du burger pour la retirer.</p>
-        </div>
-
-        <div class="atelier__panel reveal">
-          <div class="atelier__ings" id="builderIngs">
-            <button class="ing" type="button" data-ing="steak"><span class="ing__dot" style="--c:#6B3A22"></span>Steak smashé<b>+2,50&nbsp;€</b></button>
-            <button class="ing" type="button" data-ing="cheese"><span class="ing__dot" style="--c:#FFB92E"></span>Cheddar affiné<b>+1,00&nbsp;€</b></button>
-            <button class="ing" type="button" data-ing="stnectaire"><span class="ing__dot" style="--c:#F3E8D0"></span>St-Nectaire<b>+1,50&nbsp;€</b></button>
-            <button class="ing" type="button" data-ing="salad"><span class="ing__dot" style="--c:#79C556"></span>Salade croquante<b>+0,60&nbsp;€</b></button>
-            <button class="ing" type="button" data-ing="tomato"><span class="ing__dot" style="--c:#E23B2E"></span>Tomate fraîche<b>+0,60&nbsp;€</b></button>
-            <button class="ing" type="button" data-ing="onions"><span class="ing__dot" style="--c:#D98E4C"></span>Oignons caramélisés<b>+0,80&nbsp;€</b></button>
-            <button class="ing" type="button" data-ing="sauce"><span class="ing__dot" style="--c:#E8542F"></span>Sauce signature<b>+0,50&nbsp;€</b></button>
-          </div>
-
-          <div class="atelier__total">
-            <span>Ton burger <em id="buildCount">(3 ingrédients)</em></span>
-            <strong id="buildPrice">10,60&nbsp;€</strong>
-          </div>
-          <p class="atelier__msg" id="buildMsg" aria-live="polite"></p>
-          <button class="atelier__reset" id="buildReset" type="button">↺ Recommencer</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- ══════════ AVIS ══════════ -->
-    <section class="reviews" id="avis">
-      <div class="reviews__head">
-        <p class="reviews__kicker reveal">Ils en parlent mieux que nous</p>
-        <h2 class="reviews__title reveal"><span class="reviews__score">4,9</span><span class="reviews__stars">★★★★★</span></h2>
-        <p class="reviews__sub reveal">66 avis sur Google — et ça ne fait que commencer.</p>
-      </div>
-
-      <div class="reviews__track" id="reviewsTrack">
-        <figure class="review">
-          <div class="review__stars">★★★★★</div>
-          <blockquote>« Enfin un vrai bon burger à Sucy ! Le smash est parfaitement caramélisé, le pain moelleux… on sent le fait maison à chaque bouchée. »</blockquote>
-          <figcaption>Client Google · Sucy-en-Brie</figcaption>
-        </figure>
-        <figure class="review">
-          <div class="review__stars">★★★★★</div>
-          <blockquote>« Accueil super chaleureux, l'équipe est aux petits soins. Les enfants ont adoré leur menu, on reviendra en famille c'est certain. »</blockquote>
-          <figcaption>Client Google · Sucy-en-Brie</figcaption>
-        </figure>
-        <figure class="review">
-          <div class="review__stars">★★★★★</div>
-          <blockquote>« Les cheesy fries sont dangereuses. La sauce signature aussi. Franchement, ça n'a rien à envier aux grosses enseignes parisiennes. »</blockquote>
-          <figcaption>Client Google · Val-de-Marne</figcaption>
-        </figure>
-        <figure class="review">
-          <div class="review__stars">★★★★★</div>
-          <blockquote>« Commandé en livraison, arrivé chaud et bien emballé. Rapport qualité-prix imbattable pour du burger gourmet. »</blockquote>
-          <figcaption>Client Google · Boissy-Saint-Léger</figcaption>
-        </figure>
-        <figure class="review">
-          <div class="review__stars">★★★★★</div>
-          <blockquote>« Petit nouveau à côté de l'Auchan, grosse surprise. Cadre moderne, propre, et un burger végé vraiment travaillé. Bravo ! »</blockquote>
-          <figcaption>Client Google · Sucy-en-Brie</figcaption>
-        </figure>
-      </div>
-      <p class="reviews__hint reveal">— Faites glisser pour lire ✋ —</p>
-      <a class="reviews__gbtn reveal" data-magnetic href="https://www.google.com/maps/search/?api=1&amp;query=Family%27zz%20Sucy-en-Brie" target="_blank" rel="noopener noreferrer">Lire tous les avis sur Google ↗</a>
-    </section>
-
-    <!-- ══════════ INFOS PRATIQUES ══════════ -->
-    <section class="infos" id="infos">
-      <div class="infos__grid">
-        <div class="infos__col">
-          <p class="infos__kicker reveal">Nous trouver</p>
-          <h2 class="infos__title reveal">Passez nous <em>voir.</em></h2>
-          <address class="infos__address reveal">
-            <strong>Family'zz</strong><br>
-            21 Place Sainte-Bernadette<br>
-            94370 Sucy-en-Brie<br>
-            <span class="infos__landmark">→ juste à côté de l'Auchan Supermarché</span>
-          </address>
-
-          <div class="infos__services reveal">
-            <span class="service">✓ Repas sur place</span>
-            <span class="service">✓ Vente à emporter</span>
-            <span class="service">✓ Livraison sans contact</span>
-          </div>
-
-          <div class="infos__actions reveal">
-            <a class="btn btn--primary" data-magnetic href="https://www.google.com/maps/dir/?api=1&amp;destination=Family%27zz%2C%2021%20Place%20Sainte-Bernadette%2C%2094370%20Sucy-en-Brie" target="_blank" rel="noopener noreferrer">Itinéraire</a>
-            <a class="btn btn--ghost" data-magnetic href="https://www.ubereats.com/fr/store/familyzz/0L77Xk3-QUCLx4ZF5sdFhQ" target="_blank" rel="noopener noreferrer">Commander sur Uber Eats</a>
-          </div>
-        </div>
-
-        <div class="infos__col infos__col--hours reveal">
-          <h3 class="infos__hours-title">Horaires</h3>
-          <p class="hours__status" id="hoursStatus" hidden></p>
-          <ul class="hours">
-            <li><span>Lundi</span><i></i><span>11h30 – 22h30</span></li>
-            <li><span>Mardi</span><i></i><span>11h30 – 22h30</span></li>
-            <li><span>Mercredi</span><i></i><span>11h30 – 22h30</span></li>
-            <li><span>Jeudi</span><i></i><span>11h30 – 22h30</span></li>
-            <li><span>Vendredi</span><i></i><span>11h30 – 23h00</span></li>
-            <li><span>Samedi</span><i></i><span>11h30 – 23h00</span></li>
-            <li><span>Dimanche</span><i></i><span>12h00 – 22h30</span></li>
+    <!-- ─────────── La maison ─────────── -->
+    <section class="sec" id="maison">
+      <div class="wrap sec__grid">
+        <aside class="sec__side">
+          <p class="label">01 — La maison</p>
+        </aside>
+        <div class="sec__main">
+          <h2 class="h2 reveal">Des burgers faits sur place,<br>pour les gens d'ici.</h2>
+          <p class="lead reveal">Buns de boulanger, viande hachée du jour, fromages affinés et sauces préparées maison. Tout est smashé à la commande, dans un lieu simple et chaleureux pensé pour les familles de Sucy-en-Brie.</p>
+          <ul class="points">
+            <li class="reveal"><span>Smashé minute</span><p>Steak pressé sur plancha brûlante, croûte caramélisée, cœur juteux.</p></li>
+            <li class="reveal"><span>Produits frais</span><p>Pain artisanal, légumes croquants, St-Nectaire et cheddar affinés.</p></li>
+            <li class="reveal"><span>Esprit famille</span><p>Un menu enfant, un accueil qui porte bien son nom.</p></li>
           </ul>
-          <p class="hours__note">Horaires indicatifs — consultez Google Maps pour les horaires du jour.</p>
         </div>
       </div>
     </section>
 
-    <!-- ══════════ CTA FINAL ══════════ -->
-    <section class="final">
-      <h2 class="final__title">
-        <span class="reveal-line"><span>Une petite</span></span>
-        <span class="reveal-line"><span><em>faim&nbsp;?</em></span></span>
-      </h2>
-      <a class="final__btn" data-magnetic href="https://www.google.com/maps/dir/?api=1&amp;destination=Family%27zz%2C%2021%20Place%20Sainte-Bernadette%2C%2094370%20Sucy-en-Brie" target="_blank" rel="noopener noreferrer">
-        On vous attend →
-      </a>
+    <!-- ─────────── La carte ─────────── -->
+    <section class="sec" id="carte">
+      <div class="wrap sec__grid">
+        <aside class="sec__side">
+          <p class="label">02 — La carte</p>
+          <p class="side__note">Menus de 10&nbsp;€ à 17,50&nbsp;€, servis avec une boisson au choix.</p>
+        </aside>
+        <div class="sec__main">
+          <h2 class="h2 reveal">Tout est là.</h2>
+          <p class="lead reveal">Menus, burgers, tex-mex, salades et accompagnements : la carte complète, telle quelle.</p>
+
+          <figure class="carte reveal" id="carteFig">
+            <button class="carte__btn" type="button" id="carteOpen">
+              <img id="carteImg" src="img/carte.jpg" alt="La carte complète de Family'zz">
+              <span class="carte__hint">Appuyer pour agrandir</span>
+            </button>
+            <div class="carte__ph">
+              <span class="carte__ph-mark">F’zz</span>
+              <p class="carte__ph-title">La photo de la carte arrive ici</p>
+              <p class="carte__ph-text">Déposez le fichier <code>img/carte.jpg</code> dans le projet&nbsp;: il s'affichera automatiquement à cet endroit, en pleine largeur.</p>
+            </div>
+            <figcaption>La carte est aussi consultable et commandable en ligne.</figcaption>
+          </figure>
+
+          <div class="carte__act reveal">
+            <a class="btn btn--solid" href="https://www.ubereats.com/fr/store/familyzz/0L77Xk3-QUCLx4ZF5sdFhQ" target="_blank" rel="noopener noreferrer">Commander sur Uber Eats</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─────────── Les avis ─────────── -->
+    <section class="sec" id="avis">
+      <div class="wrap sec__grid">
+        <aside class="sec__side">
+          <p class="label">03 — Les avis</p>
+          <p class="side__note">4,9 sur 5 — 66 avis Google.</p>
+        </aside>
+        <div class="sec__main">
+          <h2 class="h2 reveal">Ils en parlent<br>mieux que nous.</h2>
+          <div class="quotes">
+            <figure class="quote reveal">
+              <blockquote>Enfin un vrai bon burger à Sucy. Le smash est parfaitement caramélisé, le pain moelleux — on sent le fait maison à chaque bouchée.</blockquote>
+              <figcaption>Avis Google · Sucy-en-Brie</figcaption>
+            </figure>
+            <figure class="quote reveal">
+              <blockquote>Accueil super chaleureux, l'équipe est aux petits soins. Les enfants ont adoré leur menu, on reviendra en famille c'est certain.</blockquote>
+              <figcaption>Avis Google · Sucy-en-Brie</figcaption>
+            </figure>
+            <figure class="quote reveal">
+              <blockquote>Commandé en livraison, arrivé chaud et bien emballé. Rapport qualité-prix imbattable pour du burger gourmet.</blockquote>
+              <figcaption>Avis Google · Boissy-Saint-Léger</figcaption>
+            </figure>
+          </div>
+          <a class="link-out reveal" href="https://www.google.com/maps/search/?api=1&amp;query=Family%27zz%20Sucy-en-Brie" target="_blank" rel="noopener noreferrer">Lire tous les avis sur Google</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─────────── Nous trouver ─────────── -->
+    <section class="sec" id="infos">
+      <div class="wrap sec__grid">
+        <aside class="sec__side">
+          <p class="label">04 — Nous trouver</p>
+        </aside>
+        <div class="sec__main">
+          <h2 class="h2 reveal">Passez nous voir.</h2>
+
+          <div class="infos">
+            <div class="infos__block reveal">
+              <p class="infos__k">Adresse</p>
+              <address>
+                21 Place Sainte-Bernadette<br>
+                94370 Sucy-en-Brie<br>
+                <span>Juste à côté de l'Auchan Supermarché</span>
+              </address>
+              <div class="infos__act">
+                <a class="btn btn--line" href="https://www.google.com/maps/dir/?api=1&amp;destination=Family%27zz%2C%2021%20Place%20Sainte-Bernadette%2C%2094370%20Sucy-en-Brie" target="_blank" rel="noopener noreferrer">Ouvrir l'itinéraire</a>
+              </div>
+            </div>
+
+            <div class="infos__block reveal">
+              <p class="infos__k">Horaires <span class="pill" id="statusPill" hidden></span></p>
+              <ul class="hours" id="hoursList">
+                <li data-day="1"><span>Lundi</span><i></i><span>11h30 – 22h30</span></li>
+                <li data-day="2"><span>Mardi</span><i></i><span>11h30 – 22h30</span></li>
+                <li data-day="3"><span>Mercredi</span><i></i><span>11h30 – 22h30</span></li>
+                <li data-day="4"><span>Jeudi</span><i></i><span>11h30 – 22h30</span></li>
+                <li data-day="5"><span>Vendredi</span><i></i><span>11h30 – 23h00</span></li>
+                <li data-day="6"><span>Samedi</span><i></i><span>11h30 – 23h00</span></li>
+                <li data-day="0"><span>Dimanche</span><i></i><span>12h00 – 22h30</span></li>
+              </ul>
+              <p class="hours__note">Horaires indicatifs — à confirmer avec le restaurant.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─────────── Appel final ─────────── -->
+    <section class="end">
+      <div class="wrap">
+        <p class="end__label">Une petite faim&nbsp;?</p>
+        <h2 class="end__title">On vous attend.</h2>
+        <div class="end__act">
+          <a class="btn btn--invert" href="https://www.ubereats.com/fr/store/familyzz/0L77Xk3-QUCLx4ZF5sdFhQ" target="_blank" rel="noopener noreferrer">Commander en ligne</a>
+          <a class="btn btn--ghost" href="https://www.google.com/maps/dir/?api=1&amp;destination=Family%27zz%2C%2021%20Place%20Sainte-Bernadette%2C%2094370%20Sucy-en-Brie" target="_blank" rel="noopener noreferrer">Venir sur place</a>
+        </div>
+      </div>
     </section>
 
   </main>
 
-  <!-- Burger-témoin : il se fait dévorer au fil du scroll -->
-  <div class="nibble" id="nibble" aria-hidden="true">
-    <svg viewBox="0 0 200 132">
-      <defs>
-        <mask id="nibbleMask">
-          <rect width="200" height="132" fill="#fff"/>
-          <circle class="bite" cx="176" cy="34" r="0"/>
-          <circle class="bite" cx="26" cy="44" r="0"/>
-          <circle class="bite" cx="150" cy="86" r="0"/>
-          <circle class="bite" cx="56" cy="96" r="0"/>
-          <circle class="bite" cx="118" cy="38" r="0"/>
-          <circle class="bite" cx="92" cy="88" r="0"/>
-        </mask>
-      </defs>
-      <g mask="url(#nibbleMask)"><use href="#burger-classic"/></g>
-    </svg>
-    <div class="nibble__crumbs"><i></i><i></i><i></i></div>
-  </div>
-
-  <!-- ══════════ FOOTER ══════════ -->
-  <footer class="footer">
-    <div class="footer__big" aria-hidden="true">FAMILY'ZZ</div>
-    <div class="footer__row">
-      <p>© 2026 Family'zz — Sucy-en-Brie</p>
-      <p>21 Place Sainte-Bernadette, 94370</p>
-      <p>Fait avec ❤️ et beaucoup de fromage fondu</p>
+  <footer class="foot">
+    <div class="wrap foot__row">
+      <p>Family<em>’zz</em> — 21 Place Sainte-Bernadette, 94370 Sucy-en-Brie</p>
+      <p>© 2026 — Tous droits réservés</p>
     </div>
   </footer>
+
+  <!-- ─────────── Carte en grand ─────────── -->
+  <div class="lightbox" id="lightbox" hidden>
+    <button class="lightbox__close" id="lightboxClose" type="button" aria-label="Fermer">✕</button>
+    <img id="lightboxImg" src="" alt="La carte complète de Family'zz">
+  </div>
 
   <script src="js/main.js"></script>
 </body>

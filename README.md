@@ -1,27 +1,50 @@
 # Family'zz — Site vitrine
 
-Site one-page premium pour **Family'zz**, le nouveau restaurant de burgers gourmets de Sucy-en-Brie (21 Place Sainte-Bernadette, 94370 — à côté de l'Auchan).
+Site one-page pour **Family'zz**, restaurant de burgers à Sucy-en-Brie
+(21 Place Sainte-Bernadette, 94370 — à côté de l'Auchan).
 
-## Aperçu
+## Direction artistique — « Papier & Braise »
 
-- **Hero immersif** : titre animé caractère par caractère, burger SVG dessiné sur mesure dont chaque couche (pain, salade, tomate, fromage, steak) flotte en parallaxe avec la souris et se sépare au scroll.
-- **Curseur custom** + boutons magnétiques.
-- **Marquee** infini incliné façon grandes marques.
-- **Section histoire** avec compteurs animés (4,9★, 66 avis…).
-- **Carte interactive** par onglets (Burgers / Sides / Desserts) avec cartes en tilt 3D et effet de brillance.
-- **Avis Google** en carrousel draggable.
-- **Infos pratiques** : adresse, horaires, itinéraire Google Maps, lien Uber Eats.
-- 100 % **HTML/CSS/JS vanilla**, zéro dépendance, responsive, `prefers-reduced-motion` respecté.
+Parti pris : **simple et efficace**. Pas d'illustration de produit, pas de
+carte interactive — la carte est montrée telle quelle, en une seule photo.
+
+- Fond crème (`#f3efe8`), encre profonde (`#171310`), un seul accent braise (`#d94f1e`).
+- Une seule famille typographique (**Archivo**) en très grand format, filets fins,
+  libellés en mono (**JetBrains Mono**).
+- Mouvement discret : révélation d'ouverture d'environ 1 seconde, apparitions au
+  défilement, rien d'autre. `prefers-reduced-motion` respecté.
+- 100 % **HTML/CSS/JS vanilla**, zéro dépendance, pensé mobile d'abord.
+
+## Structure
+
+| Section | Contenu |
+|---|---|
+| Hero | Nom en très grand, accroche, commander / itinéraire |
+| Bandeau de faits | Note Google, horaires du jour, adresse, services |
+| 01 — La maison | Texte de présentation + 3 points |
+| 02 — La carte | **La photo de la carte**, agrandissable, + lien Uber Eats |
+| 03 — Les avis | 3 avis Google |
+| 04 — Nous trouver | Adresse, itinéraire, horaires avec état ouvert/fermé en direct |
+| Final | Appel à l'action sur fond sombre + pied de page |
+
+## Ajouter la photo de la carte
+
+Déposer le fichier dans `img/carte.jpg` (voir `img/README.md`).
+Tant qu'il est absent, un cadre d'attente s'affiche automatiquement à sa place.
 
 ## Lancer en local
 
 ```bash
-# n'importe quel serveur statique, par exemple :
 python3 -m http.server 8000
 # puis ouvrir http://localhost:8000
 ```
 
 ## Données réelles vs indicatives
 
-Issues de Google Maps : nom, adresse, note 4,9★ (66 avis), fourchette de prix 10–20 €, services (sur place / à emporter / livraison sans contact).
-**Indicatifs** (à ajuster par le restaurant) : les plats et prix de la carte, les horaires, et le texte des avis (reformulés dans l'esprit des retours Google).
+**Réelles** (Google Maps / Uber Eats) : nom, adresse, note 4,9★ (66 avis),
+services (sur place / à emporter / livraison), lien de commande Uber Eats,
+fourchette de prix des menus (10 € à 17,50 €).
+
+**Indicatifs, à confirmer par le restaurant** : les horaires (liste et badge
+ouvert/fermé, définis dans `js/main.js`) et le texte des avis, reformulés dans
+l'esprit des retours Google.
