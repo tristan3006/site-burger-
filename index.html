@@ -4,35 +4,39 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Family'zz — Burgers maison à Sucy-en-Brie</title>
-  <meta name="description" content="Family'zz, burgers faits maison à Sucy-en-Brie (94). Buns de boulanger, viande du jour, sauces maison. Sur place, à emporter ou en livraison. 4,9★ sur Google.">
-  <meta name="theme-color" content="#f3efe8">
+  <meta name="description" content="Family'zz, burgers maison à Sucy-en-Brie (94). Viandes hachées sur place, poulet pané à la minute, pain du boulanger, sauces maison. Sur place, en terrasse, à emporter ou livré.">
+  <meta name="theme-color" content="#f4f0e8">
   <meta property="og:title" content="Family'zz — Burgers maison à Sucy-en-Brie">
-  <meta property="og:description" content="Le goût qui rassemble. Burgers faits sur place, 21 Place Sainte-Bernadette, Sucy-en-Brie.">
+  <meta property="og:description" content="Le goût qui rassemble. 21 place Sainte-Bernadette, Sucy-en-Brie. 01 45 90 76 24.">
   <meta property="og:type" content="restaurant.restaurant">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23d94f1e'/><text x='16' y='23' font-size='20' font-family='Helvetica,Arial' font-weight='bold' fill='%23f3efe8' text-anchor='middle'>F</text></svg>">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23ef4116'/><text x='16' y='23' font-size='20' font-family='Helvetica,Arial' font-weight='bold' fill='%23f4f0e8' text-anchor='middle'>F</text></svg>">
 </head>
 <body>
 
-  <!-- ─────────── Révélation d'ouverture (très courte) ─────────── -->
+  <!-- ─────────── Ouverture ─────────── -->
   <div class="intro" id="intro" aria-hidden="true">
     <span class="intro__word">Family<em>’zz</em></span>
+    <span class="intro__bar"></span>
   </div>
+
+  <div class="progress" id="progress" aria-hidden="true"></div>
+  <div class="cursor" id="cursor" aria-hidden="true"></div>
 
   <!-- ─────────── En-tête ─────────── -->
   <header class="head" id="head">
-    <a class="head__logo" href="#top">Family<em>’zz</em></a>
+    <a class="head__logo" href="#top" data-mag>Family<em>’zz</em></a>
     <nav class="head__nav" aria-label="Navigation principale">
-      <a href="#maison">La maison</a>
-      <a href="#carte">La carte</a>
-      <a href="#avis">Les avis</a>
-      <a href="#infos">Nous trouver</a>
+      <a href="#maison" data-mag>La maison</a>
+      <a href="#carte" data-mag>La carte</a>
+      <a href="#avis" data-mag>Les avis</a>
+      <a href="#infos" data-mag>Nous trouver</a>
     </nav>
     <div class="head__end">
-      <a class="head__cta" href="https://www.ubereats.com/fr/store/familyzz/0L77Xk3-QUCLx4ZF5sdFhQ" target="_blank" rel="noopener noreferrer">Commander</a>
+      <a class="head__cta" data-mag href="tel:+33145907624">01 45 90 76 24</a>
       <button class="head__toggle" id="headToggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="drawer">
         <span></span><span></span>
       </button>
@@ -44,7 +48,7 @@
     <a href="#carte">La carte</a>
     <a href="#avis">Les avis</a>
     <a href="#infos">Nous trouver</a>
-    <a class="drawer__cta" href="https://www.ubereats.com/fr/store/familyzz/0L77Xk3-QUCLx4ZF5sdFhQ" target="_blank" rel="noopener noreferrer">Commander en ligne</a>
+    <a class="drawer__cta" href="tel:+33145907624">Appeler le 01 45 90 76 24</a>
   </div>
 
   <main id="top">
@@ -52,41 +56,72 @@
     <!-- ─────────── Hero ─────────── -->
     <section class="hero">
       <div class="wrap">
-        <p class="hero__eyebrow"><span class="dot"></span>Sucy-en-Brie (94) — Burgers maison</p>
-        <h1 class="hero__word">Family<em>’zz</em></h1>
+        <div class="hero__top">
+          <p class="hero__place">Sucy-en-Brie&nbsp;(94)</p>
+          <p class="hero__live"><span class="live" id="liveDot"></span><span id="liveText">Horaires du jour</span></p>
+        </div>
+
+        <h1 class="hero__word" aria-label="Family'zz">
+          <span class="ch"><i>F</i></span><span class="ch"><i>a</i></span><span class="ch"><i>m</i></span><span class="ch"><i>i</i></span><span class="ch"><i>l</i></span><span class="ch"><i>y</i></span><span class="ch ch--em"><i>’</i></span><span class="ch ch--em"><i>z</i></span><span class="ch ch--em"><i>z</i></span>
+        </h1>
+
         <div class="hero__base">
-          <p class="hero__tag">Le goût qui rassemble.<br><span>Smashé minute, servi sans chichi, au 21 Place Sainte-Bernadette.</span></p>
+          <p class="rotor">
+            <span class="rotor__fixed">Burgers maison —</span>
+            <span class="rotor__win" id="rotor">
+              <i class="is-on">hachés sur place.</i>
+              <i>pain du boulanger.</i>
+              <i>sauces maison.</i>
+              <i>viandes françaises.</i>
+            </span>
+          </p>
           <div class="hero__act">
-            <a class="btn btn--solid" href="https://www.ubereats.com/fr/store/familyzz/0L77Xk3-QUCLx4ZF5sdFhQ" target="_blank" rel="noopener noreferrer">Commander en ligne</a>
-            <a class="btn btn--line" href="https://www.google.com/maps/dir/?api=1&amp;destination=Family%27zz%2C%2021%20Place%20Sainte-Bernadette%2C%2094370%20Sucy-en-Brie" target="_blank" rel="noopener noreferrer">Itinéraire</a>
+            <a class="btn btn--solid" data-mag href="tel:+33145907624">Appeler pour commander</a>
+            <a class="btn btn--line" data-mag href="#carte">Voir la carte</a>
           </div>
         </div>
+
+        <div class="cue" aria-hidden="true"><span class="cue__line"></span>Défiler</div>
       </div>
     </section>
 
-    <!-- ─────────── Bandeau de faits ─────────── -->
+    <!-- ─────────── Bandeau défilant ─────────── -->
+    <div class="band" aria-hidden="true">
+      <div class="band__track" id="bandTrack">
+        <div class="band__set">
+          <span>Haché sur place</span><b></b>
+          <span>Pain du boulanger</span><b></b>
+          <span>Viandes françaises</span><b></b>
+          <span>Sauces maison</span><b></b>
+          <span>Sucy-en-Brie</span><b></b>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─────────── Photo pleine largeur ─────────── -->
+    <div class="strip" aria-hidden="true">
+      <img src="img/lieu/burgers-planche.jpg" alt="">
+    </div>
+
+    <!-- ─────────── Chiffres ─────────── -->
     <section class="facts">
       <div class="wrap">
         <ul class="facts__list">
-          <li>
+          <li class="rv">
+            <span class="facts__v"><span data-count="4.9" data-dec="1">0,0</span><i class="star">★</i></span>
             <span class="facts__k">Note Google</span>
-            <span class="facts__v">4,9 <i class="star">★</i></span>
-            <span class="facts__s">66 avis</span>
           </li>
-          <li>
+          <li class="rv">
+            <span class="facts__v"><span data-count="12">0</span></span>
+            <span class="facts__k">Burgers à la carte</span>
+          </li>
+          <li class="rv">
+            <span class="facts__v" id="todayValue">11h30–14h · 18h30–22h</span>
             <span class="facts__k">Aujourd'hui</span>
-            <span class="facts__v" id="todayValue">11h30 – 22h30</span>
-            <span class="facts__s" id="todayNote">Horaires indicatifs</span>
           </li>
-          <li>
-            <span class="facts__k">Adresse</span>
-            <span class="facts__v">Place Sainte-Bernadette</span>
-            <span class="facts__s">À côté de l'Auchan</span>
-          </li>
-          <li>
-            <span class="facts__k">Service</span>
-            <span class="facts__v">Sur place &amp; à emporter</span>
-            <span class="facts__s">Livraison Uber Eats</span>
+          <li class="rv">
+            <span class="facts__v">Livraison offerte</span>
+            <span class="facts__k">Jusqu'à 3 km</span>
           </li>
         </ul>
       </div>
@@ -95,76 +130,211 @@
     <!-- ─────────── La maison ─────────── -->
     <section class="sec" id="maison">
       <div class="wrap sec__grid">
-        <aside class="sec__side">
-          <p class="label">01 — La maison</p>
-        </aside>
+        <aside class="sec__side"><p class="label rv">La maison</p></aside>
         <div class="sec__main">
-          <h2 class="h2 reveal">Des burgers faits sur place,<br>pour les gens d'ici.</h2>
-          <p class="lead reveal">Buns de boulanger, viande hachée du jour, fromages affinés et sauces préparées maison. Tout est smashé à la commande, dans un lieu simple et chaleureux pensé pour les familles de Sucy-en-Brie.</p>
+          <h2 class="h2 lines">
+            <span><i>Préparé à la minute,</i></span>
+            <span><i>pour les gens d'ici.</i></span>
+          </h2>
+          <p class="lead rv">Viandes hachées sur place, poulet pané à la minute, buns frais livrés chaque jour par le boulanger et sauces préparées maison. Bœuf et poulet 100&nbsp;% d'origine française&nbsp;: on sait d'où vient ce qu'on vous sert.</p>
           <ul class="points">
-            <li class="reveal"><span>Smashé minute</span><p>Steak pressé sur plancha brûlante, croûte caramélisée, cœur juteux.</p></li>
-            <li class="reveal"><span>Produits frais</span><p>Pain artisanal, légumes croquants, St-Nectaire et cheddar affinés.</p></li>
-            <li class="reveal"><span>Esprit famille</span><p>Un menu enfant, un accueil qui porte bien son nom.</p></li>
+            <li class="rv"><span>Frites maison</span><p>Pommes de terre épluchées et coupées sur place, ou patate douce.</p></li>
+            <li class="rv"><span>Sauces maison</span><p>Tasty, ranch, miel épicé&nbsp;: préparées chez nous.</p></li>
+            <li class="rv"><span>Le café offert</span><p>Pour tout menu pris sur place, le midi.</p></li>
           </ul>
         </div>
       </div>
     </section>
 
     <!-- ─────────── La carte ─────────── -->
-    <section class="sec" id="carte">
-      <div class="wrap sec__grid">
-        <aside class="sec__side">
-          <p class="label">02 — La carte</p>
-          <p class="side__note">Menus de 10&nbsp;€ à 17,50&nbsp;€, servis avec une boisson au choix.</p>
-        </aside>
-        <div class="sec__main">
-          <h2 class="h2 reveal">Tout est là.</h2>
-          <p class="lead reveal">Menus, burgers, tex-mex, salades et accompagnements : la carte complète, telle quelle.</p>
-
-          <figure class="carte reveal" id="carteFig">
-            <button class="carte__btn" type="button" id="carteOpen">
-              <img id="carteImg" src="img/carte.jpg" alt="La carte complète de Family'zz">
-              <span class="carte__hint">Appuyer pour agrandir</span>
-            </button>
-            <div class="carte__ph">
-              <span class="carte__ph-mark">F’zz</span>
-              <p class="carte__ph-title">La photo de la carte arrive ici</p>
-              <p class="carte__ph-text">Déposez le fichier <code>img/carte.jpg</code> dans le projet&nbsp;: il s'affichera automatiquement à cet endroit, en pleine largeur.</p>
-            </div>
-            <figcaption>La carte est aussi consultable et commandable en ligne.</figcaption>
-          </figure>
-
-          <div class="carte__act reveal">
-            <a class="btn btn--solid" href="https://www.ubereats.com/fr/store/familyzz/0L77Xk3-QUCLx4ZF5sdFhQ" target="_blank" rel="noopener noreferrer">Commander sur Uber Eats</a>
+    <section class="sec sec--dark" id="carte">
+      <div class="wrap">
+        <div class="sec__grid">
+          <aside class="sec__side">
+            <p class="label rv">La carte</p>
+            <p class="side__note rv">Menu&nbsp;= 1&nbsp;burger + 1&nbsp;accompagnement + 1&nbsp;boisson.</p>
+          </aside>
+          <div class="sec__main">
+            <h2 class="h2 lines"><span><i>Douze burgers,</i></span><span><i>zéro industriel.</i></span></h2>
+            <p class="lead rv">Tous nos burgers peuvent être préparés avec un steak de soja à la place de la viande, au tarif du burger choisi.</p>
           </div>
+        </div>
+      </div>
+
+      <!-- Rail des burgers -->
+      <div class="rail" data-rail>
+        <div class="rail__track">
+          <article class="dish">
+            <div class="dish__img"><img src="img/plats/classic-cheese.jpg" alt="Burger Classic Cheese" loading="lazy" data-zoom></div>
+            <h3 class="dish__name">Classic Cheese</h3>
+            <p class="dish__desc">Viande hachée, cheddar, salade, tomates, pickles, ketchup et moutarde douce.</p>
+            <p class="dish__price">9&nbsp;€ <em>Menu 12,90&nbsp;€</em></p>
+          </article>
+          <article class="dish">
+            <div class="dish__img"><img src="img/plats/smash.jpg" alt="Burger Smash" loading="lazy" data-zoom></div>
+            <h3 class="dish__name">Smash</h3>
+            <p class="dish__desc">Viande hachée smashée, cheddar x2, oignons caramélisés, sauce maison.</p>
+            <p class="dish__price">9&nbsp;€ <em>Menu 12,90&nbsp;€</em></p>
+          </article>
+          <article class="dish">
+            <div class="dish__img"><img src="img/plats/classic-pane.jpg" alt="Burger Classic pané" loading="lazy" data-zoom></div>
+            <h3 class="dish__name">Classic pané</h3>
+            <p class="dish__desc">Poulet mariné pané, cheddar, salade, sauce ranch.</p>
+            <p class="dish__price">9&nbsp;€ <em>Menu 12,90&nbsp;€</em></p>
+          </article>
+          <article class="dish">
+            <div class="dish__img"><img src="img/plats/smash-poulet.jpg" alt="Burger Smash poulet" loading="lazy" data-zoom></div>
+            <h3 class="dish__name">Smash poulet</h3>
+            <p class="dish__desc">Poulet mariné haché et smashé, cheddar x2, oignons frits, sauce tasty.</p>
+            <p class="dish__price">9&nbsp;€ <em>Menu 12,90&nbsp;€</em></p>
+          </article>
+          <article class="dish">
+            <div class="dish__img"><img src="img/plats/seguin.jpg" alt="Burger Seguin" loading="lazy" data-zoom></div>
+            <h3 class="dish__name">Seguin</h3>
+            <p class="dish__desc">Poulet mariné pané, fromage de chèvre, salade, oignon rouge, tomate, sauce miel.</p>
+            <p class="dish__price">10&nbsp;€ <em>Menu 13,90&nbsp;€</em></p>
+          </article>
+          <article class="dish">
+            <div class="dish__img"><img src="img/plats/bbq.jpg" alt="Burger BBQ" loading="lazy" data-zoom></div>
+            <h3 class="dish__name">BBQ</h3>
+            <p class="dish__desc">Viande hachée, cheddar, bacon, salade, tomates, oignons rouges, pickles, sauce BBQ fumée.</p>
+            <p class="dish__price">10&nbsp;€ <em>Menu 13,90&nbsp;€</em></p>
+          </article>
+          <article class="dish">
+            <div class="dish__img"><img src="img/plats/auvergnat.jpg" alt="Burger L'Auvergnat" loading="lazy" data-zoom></div>
+            <h3 class="dish__name">L'Auvergnat</h3>
+            <p class="dish__desc">Viande hachée, Saint-Nectaire, salade, tomates, oignons caramélisés, sauce ranch.</p>
+            <p class="dish__price">11&nbsp;€ <em>Menu 14,50&nbsp;€</em></p>
+          </article>
+          <article class="dish">
+            <div class="dish__img"><img src="img/plats/briard.jpg" alt="Burger Briard" loading="lazy" data-zoom></div>
+            <h3 class="dish__name">Briard</h3>
+            <p class="dish__desc">Viande hachée, Brie, salade, tomates, oignons rouges, sauce au poivre.</p>
+            <p class="dish__price">11&nbsp;€ <em>Menu 14,50&nbsp;€</em></p>
+          </article>
+          <article class="dish">
+            <div class="dish__img"><img src="img/plats/el-greengo.jpg" alt="Burger El Greengo" loading="lazy" data-zoom></div>
+            <h3 class="dish__name">El Greengo</h3>
+            <p class="dish__desc">Viande hachée ou poulet pané au choix, cheddar, salade, guacamole.</p>
+            <p class="dish__price">11&nbsp;€ <em>Menu 14,50&nbsp;€</em></p>
+          </article>
+          <article class="dish">
+            <div class="dish__img"><img src="img/plats/enchanteur.jpg" alt="Burger L'enchanteur pimenté" loading="lazy" data-zoom></div>
+            <h3 class="dish__name">L'enchanteur pimenté</h3>
+            <p class="dish__desc">Poulet mariné pané, cheddar, coleslaw, pickles, oignons caramélisés, sauce miel épicée.</p>
+            <p class="dish__price">11&nbsp;€ <em>Menu 14,50&nbsp;€</em></p>
+          </article>
+          <article class="dish">
+            <div class="dish__img"><img src="img/plats/veggie.jpg" alt="Burger Veggie" loading="lazy" data-zoom></div>
+            <h3 class="dish__name">Veggie</h3>
+            <p class="dish__desc">Steak de soja, salade, caviar d'aubergine, pickles, oignons rouges.</p>
+            <p class="dish__price">11&nbsp;€ <em>Menu 14,50&nbsp;€</em></p>
+          </article>
+          <article class="dish dish--star">
+            <div class="dish__img"><img src="img/plats/familyzz.jpg" alt="Burger Family'zz" loading="lazy" data-zoom></div>
+            <h3 class="dish__name">Family’zz</h3>
+            <p class="dish__desc">Viande hachée, poulet mariné pané, emmental, salade, tomates, oignons caramélisés, pickles, sauce maison.</p>
+            <p class="dish__price">13,50&nbsp;€ <em>Menu 17,90&nbsp;€</em></p>
+          </article>
+        </div>
+      </div>
+
+      <!-- Le reste de la carte -->
+      <div class="wrap">
+        <div class="plus">
+          <div class="plus__col rv">
+            <p class="plus__k">Chicken &amp; salades</p>
+            <ul class="list">
+              <li><span>Tenders x5</span><i></i><em>6,50&nbsp;€ · menu 10&nbsp;€</em></li>
+              <li><span>Salade César</span><i></i><em>12&nbsp;€</em></li>
+            </ul>
+          </div>
+          <div class="plus__col rv">
+            <p class="plus__k">Accompagnements</p>
+            <ul class="list">
+              <li><span>Frites de pommes de terre maison</span><i></i><em>3,50&nbsp;€</em></li>
+              <li><span>Frites de patate douce</span><i></i><em>3,50&nbsp;€</em></li>
+              <li><span>Salade verte</span><i></i><em>3,50&nbsp;€</em></li>
+            </ul>
+          </div>
+          <div class="plus__col rv">
+            <p class="plus__k">Desserts</p>
+            <ul class="list">
+              <li><span>Tiramisu maison</span><i></i><em>3,50&nbsp;€</em></li>
+              <li><span>Mousse au chocolat</span><i></i><em>3,50&nbsp;€</em></li>
+            </ul>
+          </div>
+          <div class="plus__col rv">
+            <p class="plus__k">Menu enfant</p>
+            <ul class="list">
+              <li><span>Mini Smash ou poulet</span><i></i><em>4,50&nbsp;€ · menu 8&nbsp;€</em></li>
+            </ul>
+            <p class="plus__note">Frites, Capri-Sun ou Cristaline et compote à boire.</p>
+          </div>
+        </div>
+
+        <div class="carte__act rv">
+          <a class="btn btn--ember" data-mag href="tel:+33145907624">Commander au 01 45 90 76 24</a>
+          <a class="btn btn--ghost" data-mag href="https://www.ubereats.com/fr/store/familyzz/bflCPJlaQmae93hLNjiH-g" target="_blank" rel="noopener noreferrer">Uber Eats</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─────────── Le restaurant ─────────── -->
+    <section class="sec" id="lieu">
+      <div class="wrap sec__grid">
+        <aside class="sec__side"><p class="label rv">Le restaurant</p></aside>
+        <div class="sec__main">
+          <h2 class="h2 lines"><span><i>Le mur végétal,</i></span><span><i>la fresque, les briques.</i></span></h2>
+          <p class="lead rv">Venez manger chez nous, en salle ou en terrasse.</p>
+        </div>
+      </div>
+
+      <div class="rail" data-rail>
+        <div class="rail__track">
+          <figure class="shot"><img src="img/lieu/comptoir.jpg" alt="Le comptoir en lattes de bois et le néon Family'zz" loading="lazy" data-zoom><figcaption>Le comptoir</figcaption></figure>
+          <figure class="shot"><img src="img/lieu/fresque.jpg" alt="La salle et sa grande fresque à la craie" loading="lazy" data-zoom><figcaption>La salle et sa fresque</figcaption></figure>
+          <figure class="shot"><img src="img/lieu/salle-brique.jpg" alt="Le coin briques et ses grandes baies vitrées" loading="lazy" data-zoom><figcaption>Le coin briques</figcaption></figure>
+          <figure class="shot"><img src="img/lieu/terrasse.jpg" alt="La terrasse ombragée de Family'zz" loading="lazy" data-zoom><figcaption>La terrasse</figcaption></figure>
+          <figure class="shot"><img src="img/lieu/burger-main.jpg" alt="Un burger BBQ Family'zz tenu à la main" loading="lazy" data-zoom><figcaption>À emporter</figcaption></figure>
         </div>
       </div>
     </section>
 
     <!-- ─────────── Les avis ─────────── -->
-    <section class="sec" id="avis">
-      <div class="wrap sec__grid">
-        <aside class="sec__side">
-          <p class="label">03 — Les avis</p>
-          <p class="side__note">4,9 sur 5 — 66 avis Google.</p>
-        </aside>
-        <div class="sec__main">
-          <h2 class="h2 reveal">Ils en parlent<br>mieux que nous.</h2>
-          <div class="quotes">
-            <figure class="quote reveal">
-              <blockquote>Enfin un vrai bon burger à Sucy. Le smash est parfaitement caramélisé, le pain moelleux — on sent le fait maison à chaque bouchée.</blockquote>
-              <figcaption>Avis Google · Sucy-en-Brie</figcaption>
-            </figure>
-            <figure class="quote reveal">
-              <blockquote>Accueil super chaleureux, l'équipe est aux petits soins. Les enfants ont adoré leur menu, on reviendra en famille c'est certain.</blockquote>
-              <figcaption>Avis Google · Sucy-en-Brie</figcaption>
-            </figure>
-            <figure class="quote reveal">
-              <blockquote>Commandé en livraison, arrivé chaud et bien emballé. Rapport qualité-prix imbattable pour du burger gourmet.</blockquote>
-              <figcaption>Avis Google · Boissy-Saint-Léger</figcaption>
-            </figure>
-          </div>
-          <a class="link-out reveal" href="https://www.google.com/maps/search/?api=1&amp;query=Family%27zz%20Sucy-en-Brie" target="_blank" rel="noopener noreferrer">Lire tous les avis sur Google</a>
+    <section class="sec sec--avis" id="avis">
+      <div class="wrap">
+        <div class="avis__head">
+          <p class="label rv">Les avis</p>
+          <h2 class="h2 lines">
+            <span><i>Ils en parlent</i></span>
+            <span><i>mieux que nous.</i></span>
+          </h2>
+          <p class="avis__score rv"><strong>4,9</strong><span class="stars">★★★★★</span><em>66 avis Google</em></p>
+        </div>
+      </div>
+
+      <div class="rail" data-rail>
+        <div class="rail__track">
+          <figure class="quote">
+            <blockquote>Enfin un vrai bon burger à Sucy. Le smash est parfaitement caramélisé, le pain moelleux — on sent le fait maison à chaque bouchée.</blockquote>
+            <figcaption>Avis Google · Sucy-en-Brie</figcaption>
+          </figure>
+          <figure class="quote">
+            <blockquote>Accueil super chaleureux, l'équipe est aux petits soins. Les enfants ont adoré leur menu, on reviendra en famille c'est certain.</blockquote>
+            <figcaption>Avis Google · Sucy-en-Brie</figcaption>
+          </figure>
+          <figure class="quote">
+            <blockquote>Commandé en livraison, arrivé chaud et bien emballé. Rapport qualité-prix imbattable pour du burger gourmet.</blockquote>
+            <figcaption>Avis Google · Boissy-Saint-Léger</figcaption>
+          </figure>
+          <figure class="quote">
+            <blockquote>Petit nouveau à côté de l'Auchan, grosse surprise. Cadre moderne, propre, et une équipe vraiment accueillante. Bravo&nbsp;!</blockquote>
+            <figcaption>Avis Google · Sucy-en-Brie</figcaption>
+          </figure>
+          <figure class="quote quote--cta">
+            <a class="link-out" href="https://www.google.com/maps/search/?api=1&amp;query=Family%27zz%20Sucy-en-Brie" target="_blank" rel="noopener noreferrer" data-mag>Lire tous les avis sur Google</a>
+          </figure>
         </div>
       </div>
     </section>
@@ -172,37 +342,35 @@
     <!-- ─────────── Nous trouver ─────────── -->
     <section class="sec" id="infos">
       <div class="wrap sec__grid">
-        <aside class="sec__side">
-          <p class="label">04 — Nous trouver</p>
-        </aside>
+        <aside class="sec__side"><p class="label rv">Nous trouver</p></aside>
         <div class="sec__main">
-          <h2 class="h2 reveal">Passez nous voir.</h2>
+          <h2 class="h2 lines"><span><i>Passez nous voir.</i></span></h2>
 
           <div class="infos">
-            <div class="infos__block reveal">
-              <p class="infos__k">Adresse</p>
+            <div class="infos__block rv">
+              <p class="infos__k">Adresse &amp; contact</p>
               <address>
-                21 Place Sainte-Bernadette<br>
+                21 place Sainte-Bernadette<br>
                 94370 Sucy-en-Brie<br>
-                <span>Juste à côté de l'Auchan Supermarché</span>
+                <a class="tel" href="tel:+33145907624">01 45 90 76 24</a>
+                <span>Livraison offerte jusqu'à 3 km. Plus loin&nbsp;: Uber Eats.</span>
               </address>
               <div class="infos__act">
-                <a class="btn btn--line" href="https://www.google.com/maps/dir/?api=1&amp;destination=Family%27zz%2C%2021%20Place%20Sainte-Bernadette%2C%2094370%20Sucy-en-Brie" target="_blank" rel="noopener noreferrer">Ouvrir l'itinéraire</a>
+                <a class="btn btn--line" data-mag href="https://www.google.com/maps/search/?api=1&amp;query=Family%27zz%2021%20place%20Sainte-Bernadette%2094370%20Sucy-en-Brie" target="_blank" rel="noopener noreferrer">Ouvrir l'itinéraire</a>
               </div>
             </div>
 
-            <div class="infos__block reveal">
+            <div class="infos__block rv">
               <p class="infos__k">Horaires <span class="pill" id="statusPill" hidden></span></p>
               <ul class="hours" id="hoursList">
-                <li data-day="1"><span>Lundi</span><i></i><span>11h30 – 22h30</span></li>
-                <li data-day="2"><span>Mardi</span><i></i><span>11h30 – 22h30</span></li>
-                <li data-day="3"><span>Mercredi</span><i></i><span>11h30 – 22h30</span></li>
-                <li data-day="4"><span>Jeudi</span><i></i><span>11h30 – 22h30</span></li>
-                <li data-day="5"><span>Vendredi</span><i></i><span>11h30 – 23h00</span></li>
-                <li data-day="6"><span>Samedi</span><i></i><span>11h30 – 23h00</span></li>
-                <li data-day="0"><span>Dimanche</span><i></i><span>12h00 – 22h30</span></li>
+                <li data-day="1"><span>Lundi</span><i></i><span>11h30–14h · 18h30–22h</span></li>
+                <li data-day="2"><span>Mardi</span><i></i><span>11h30–14h · 18h30–22h</span></li>
+                <li data-day="3"><span>Mercredi</span><i></i><span>11h30–14h · 18h30–22h</span></li>
+                <li data-day="4"><span>Jeudi</span><i></i><span>11h30–14h · 18h30–22h</span></li>
+                <li data-day="5"><span>Vendredi</span><i></i><span>11h30–14h · 18h30–23h</span></li>
+                <li data-day="6"><span>Samedi</span><i></i><span>11h30–14h · 18h30–23h</span></li>
+                <li data-day="0"><span>Dimanche</span><i></i><span>Fermé</span></li>
               </ul>
-              <p class="hours__note">Horaires indicatifs — à confirmer avec le restaurant.</p>
             </div>
           </div>
         </div>
@@ -212,11 +380,14 @@
     <!-- ─────────── Appel final ─────────── -->
     <section class="end">
       <div class="wrap">
-        <p class="end__label">Une petite faim&nbsp;?</p>
-        <h2 class="end__title">On vous attend.</h2>
-        <div class="end__act">
-          <a class="btn btn--invert" href="https://www.ubereats.com/fr/store/familyzz/0L77Xk3-QUCLx4ZF5sdFhQ" target="_blank" rel="noopener noreferrer">Commander en ligne</a>
-          <a class="btn btn--ghost" href="https://www.google.com/maps/dir/?api=1&amp;destination=Family%27zz%2C%2021%20Place%20Sainte-Bernadette%2C%2094370%20Sucy-en-Brie" target="_blank" rel="noopener noreferrer">Venir sur place</a>
+        <p class="end__label rv">Une petite faim&nbsp;?</p>
+        <h2 class="end__title lines">
+          <span><i>On vous</i></span>
+          <span><i>attend.</i></span>
+        </h2>
+        <div class="end__act rv">
+          <a class="btn btn--ember" data-mag href="tel:+33145907624">01 45 90 76 24</a>
+          <a class="btn btn--ghost" data-mag href="https://www.google.com/maps/search/?api=1&amp;query=Family%27zz%2021%20place%20Sainte-Bernadette%2094370%20Sucy-en-Brie" target="_blank" rel="noopener noreferrer">Venir sur place</a>
         </div>
       </div>
     </section>
@@ -225,15 +396,19 @@
 
   <footer class="foot">
     <div class="wrap foot__row">
-      <p>Family<em>’zz</em> — 21 Place Sainte-Bernadette, 94370 Sucy-en-Brie</p>
-      <p>© 2026 — Tous droits réservés</p>
+      <p>Family<em>’zz</em> — 21 place Sainte-Bernadette, 94370 Sucy-en-Brie</p>
+      <p class="foot__soc">
+        <a href="https://www.instagram.com/familyzz94" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="https://www.tiktok.com/@familyzz94" target="_blank" rel="noopener noreferrer">TikTok</a>
+        <a href="https://www.facebook.com/p/Familyzz-Sucy-61588457674713/" target="_blank" rel="noopener noreferrer">Facebook</a>
+      </p>
     </div>
   </footer>
 
-  <!-- ─────────── Carte en grand ─────────── -->
+  <!-- ─────────── Visuel en grand ─────────── -->
   <div class="lightbox" id="lightbox" hidden>
     <button class="lightbox__close" id="lightboxClose" type="button" aria-label="Fermer">✕</button>
-    <img id="lightboxImg" src="" alt="La carte complète de Family'zz">
+    <img id="lightboxImg" src="" alt="">
   </div>
 
   <script src="js/main.js"></script>

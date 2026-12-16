@@ -1,18 +1,19 @@
 /* ═══════════════════════════════════════════════════════════
-   Family'zz — comportements du site
-   Volontairement minimal : révélation d'ouverture, en-tête,
-   tiroir mobile, apparitions au défilement, horaires du jour,
-   photo de la carte et son agrandissement.
+   Family'zz — mouvement
+   Une seule boucle d'animation pilote le bandeau, les rails
+   horizontaux, la parallaxe de la photo, la jauge et le curseur.
    ═══════════════════════════════════════════════════════════ */
 
 (function () {
   "use strict";
 
-  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var $ = function (sel) { return document.querySelector(sel); };
-  var $$ = function (sel) { return Array.prototype.slice.call(document.querySelectorAll(sel)); };
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  var $ = function (s) { return document.querySelector(s); };
+  var $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
+  var clamp = function (v, a, b) { return v < a ? a : v > b ? b : v; };
 
-  /* ─────────── Révélation d'ouverture (≈1,1 s) ─────────── */
+  /* ─────────── Ouverture ─────────── */
 
   var intro = $("#intro");
   var introDone = false;
@@ -24,30 +25,21 @@
   }
 
   if (intro) {
-    if (reduceMotion) {
+    if (reduce) {
       endIntro();
     } else {
       intro.classList.add("is-play");
-      window.setTimeout(endIntro, 1100);
-      window.setTimeout(endIntro, 4000); // filet de sécurité
+      window.setTimeout(endIntro, 1250);
+      window.setTimeout(endIntro, 4000);
     }
   }
 
-  /* ─────────── En-tête au défilement ─────────── */
+  /* ─────────── En-tête ─────────── */
 
   var head = $("#head");
-
-  function onScroll() {
-    if (head) head.classList.toggle("is-stuck", window.scrollY > 24);
-  }
-
-  window.addEventListener("scroll", onScroll, { passive: true });
-  onScroll();
-
-  /* ─────────── Tiroir mobile ─────────── */
-
   var toggle = $("#headToggle");
   var drawer = $("#drawer");
+  var lastHeadY = 0;
 
   function closeDrawer() {
     if (!drawer || drawer.hidden) return;
@@ -67,121 +59,219 @@
     toggle.addEventListener("click", function () {
       if (drawer.hidden) openDrawer(); else closeDrawer();
     });
-    $$("#drawer a").forEach(function (a) {
-      a.addEventListener("click", closeDrawer);
-    });
+    $$("#drawer a").forEach(function (a) { a.addEventListener("click", closeDrawer); });
   }
 
-  /* ─────────── Apparitions au défilement ─────────── */
+  function updateHead(y) {
+    if (!head) return;
+    head.classList.toggle("is-stuck", y > 24);
+    if (y > 260 && y > lastHeadY + 4 && (!drawer || drawer.hidden)) head.classList.add("is-hidden");
+    else if (y < lastHeadY - 4 || y < 120) head.classList.remove("is-hidden");
+    lastHeadY = y;
+  }
 
-  var reveals = $$(".reveal");
+  /* ─────────── Apparitions ─────────── */
 
-  if (reduceMotion || !("IntersectionObserver" in window)) {
-    reveals.forEach(function (el) { el.classList.add("is-in"); });
+  var revealEls = $$(".rv, .lines");
+
+  if (reduce || !("IntersectionObserver" in window)) {
+    revealEls.forEach(function (el) { el.classList.add("is-in"); });
   } else {
     var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (!entry.isIntersecting) return;
-        var el = entry.target;
-        var siblings = Array.prototype.filter.call(el.parentNode.children, function (n) {
-          return n.classList && n.classList.contains("reveal");
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        var el = e.target;
+        var sibs = Array.prototype.filter.call(el.parentNode.children, function (n) {
+          return n.classList && n.classList.contains("rv");
         });
-        var i = siblings.indexOf(el);
-        el.style.transitionDelay = (i > 0 ? Math.min(i, 4) * 0.07 : 0) + "s";
+        var i = sibs.indexOf(el);
+        if (i > 0) el.style.transitionDelay = Math.min(i, 4) * 0.08 + "s";
         el.classList.add("is-in");
         io.unobserve(el);
       });
-    }, { threshold: 0.12, rootMargin: "0px 0px -8% 0px" });
+    }, { threshold: 0.1, rootMargin: "0px 0px -6% 0px" });
+    revealEls.forEach(function (el) { io.observe(el); });
+  }
 
-    reveals.forEach(function (el) { io.observe(el); });
+  /* ─────────── Compteurs ─────────── */
+
+  function runCount(el) {
+    var to = parseFloat(el.getAttribute("data-count"));
+    var dec = parseInt(el.getAttribute("data-dec") || "0", 10);
+    var t0 = null;
+    function step(t) {
+      if (t0 === null) t0 = t;
+      var p = clamp((t - t0) / 1500, 0, 1);
+      el.textContent = (to * (1 - Math.pow(1 - p, 3))).toFixed(dec).replace(".", ",");
+      if (p < 1) window.requestAnimationFrame(step);
+    }
+    window.requestAnimationFrame(step);
+  }
+
+  var counters = $$("[data-count]");
+  if (reduce || !("IntersectionObserver" in window)) {
+    counters.forEach(function (el) {
+      var dec = parseInt(el.getAttribute("data-dec") || "0", 10);
+      el.textContent = parseFloat(el.getAttribute("data-count")).toFixed(dec).replace(".", ",");
+    });
+  } else {
+    var cio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        runCount(e.target);
+        cio.unobserve(e.target);
+      });
+    }, { threshold: 0.6 });
+    counters.forEach(function (el) { cio.observe(el); });
+  }
+
+  /* ─────────── Mot tournant ─────────── */
+
+  var rotor = $("#rotor");
+  if (rotor && !reduce) {
+    var words = Array.prototype.slice.call(rotor.children);
+    var wi = 0;
+    window.setInterval(function () {
+      var prev = words[wi];
+      wi = (wi + 1) % words.length;
+      prev.classList.remove("is-on");
+      prev.classList.add("is-out");
+      words[wi].classList.remove("is-out");
+      words[wi].classList.add("is-on");
+    }, 2800);
+  }
+
+  /* ─────────── Bandeau : duplication ─────────── */
+
+  var bandTrack = $("#bandTrack");
+  var bandSetW = 0;
+
+  function buildBand() {
+    if (!bandTrack) return;
+    var set = bandTrack.firstElementChild;
+    if (!set) return;
+    bandSetW = set.getBoundingClientRect().width;
+    if (!bandSetW) return;
+    var needed = Math.ceil((window.innerWidth * 2) / bandSetW) + 1;
+    while (bandTrack.children.length < needed) bandTrack.appendChild(set.cloneNode(true));
+  }
+
+  /* ─────────── Boutons magnétiques ─────────── */
+
+  if (fine && !reduce) {
+    $$("[data-mag]").forEach(function (el) {
+      el.style.transition = "transform .35s cubic-bezier(.19,1,.22,1), background .3s, color .3s, border-color .3s";
+      el.addEventListener("mousemove", function (e) {
+        var r = el.getBoundingClientRect();
+        el.style.transform = "translate(" +
+          (e.clientX - (r.left + r.width / 2)) * 0.22 + "px," +
+          (e.clientY - (r.top + r.height / 2)) * 0.3 + "px)";
+      });
+      el.addEventListener("mouseleave", function () { el.style.transform = ""; });
+    });
+  }
+
+  /* ─────────── Curseur ─────────── */
+
+  var cursor = $("#cursor");
+  var mx = 0, my = 0, cx = 0, cy = 0, cursorOn = false;
+
+  if (cursor && fine && !reduce) {
+    document.addEventListener("mousemove", function (e) {
+      mx = e.clientX;
+      my = e.clientY;
+      if (!cursorOn && (mx || my)) {
+        cursorOn = true;
+        cx = mx; cy = my;
+        cursor.classList.add("is-on");
+      }
+    });
+    document.addEventListener("mouseover", function (e) {
+      var hit = e.target.closest ? e.target.closest("a, button, [data-zoom]") : null;
+      cursor.classList.toggle("is-big", !!hit);
+    });
+  } else if (cursor) {
+    cursor.remove();
+    cursor = null;
   }
 
   /* ─────────── Horaires ─────────── */
 
-  // Indicatifs, à confirmer avec le restaurant. Index = jour JS (0 = dimanche).
-  var SCHEDULE = [
-    { open: 12 * 60, close: 22 * 60 + 30 },      // dimanche
-    { open: 11 * 60 + 30, close: 22 * 60 + 30 }, // lundi
-    { open: 11 * 60 + 30, close: 22 * 60 + 30 }, // mardi
-    { open: 11 * 60 + 30, close: 22 * 60 + 30 }, // mercredi
-    { open: 11 * 60 + 30, close: 22 * 60 + 30 }, // jeudi
-    { open: 11 * 60 + 30, close: 23 * 60 },      // vendredi
-    { open: 11 * 60 + 30, close: 23 * 60 }       // samedi
-  ];
+  // Service en deux temps, dimanche fermé. Source : familyzz.fr
+  var MIDI = [11 * 60 + 30, 14 * 60];
+  var SOIR = [18 * 60 + 30, 22 * 60];
+  var SOIR_WE = [18 * 60 + 30, 23 * 60];
+  var SEMAINE = [MIDI, SOIR];
+  var WEEKEND = [MIDI, SOIR_WE];
+  var SCHEDULE = [[], SEMAINE, SEMAINE, SEMAINE, SEMAINE, WEEKEND, WEEKEND];
+  var DAYS = ["dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi"];
 
-  function fmt(mins) {
-    var h = Math.floor(mins / 60);
-    var m = mins % 60;
-    return h + "h" + (m < 10 ? "0" + m : m);
+  function fmt(m) {
+    var h = Math.floor(m / 60), r = m % 60;
+    return r ? h + "h" + (r < 10 ? "0" + r : r) : h + "h";
+  }
+
+  function getStatus(day, mins) {
+    var today = SCHEDULE[day], i;
+    for (i = 0; i < today.length; i++) {
+      if (mins >= today[i][0] && mins < today[i][1]) {
+        return { open: true, text: "Ouvert · ferme à " + fmt(today[i][1]) };
+      }
+    }
+    for (i = 0; i < today.length; i++) {
+      if (mins < today[i][0]) return { open: false, text: "Fermé · ouvre à " + fmt(today[i][0]) };
+    }
+    for (i = 1; i <= 7; i++) {
+      var d = (day + i) % 7;
+      if (SCHEDULE[d].length) {
+        return {
+          open: false,
+          text: "Fermé · ouvre " + (i === 1 ? "demain" : DAYS[d]) + " à " + fmt(SCHEDULE[d][0][0])
+        };
+      }
+    }
+    return { open: false, text: "Fermé" };
   }
 
   function updateHours() {
     var now = new Date();
     var day = now.getDay();
     var mins = now.getHours() * 60 + now.getMinutes();
-    var today = SCHEDULE[day];
-    var isOpen = mins >= today.open && mins < today.close;
+    var st = getStatus(day, mins);
 
-    // Ligne du jour dans la liste
     $$("#hoursList li").forEach(function (li) {
       li.classList.toggle("is-today", Number(li.getAttribute("data-day")) === day);
     });
 
-    // Pastille d'état
     var pill = $("#statusPill");
     if (pill) {
-      var text;
-      if (isOpen) {
-        text = "Ouvert · ferme à " + fmt(today.close);
-      } else if (mins < today.open) {
-        text = "Fermé · ouvre à " + fmt(today.open);
-      } else {
-        text = "Fermé · ouvre demain à " + fmt(SCHEDULE[(day + 1) % 7].open);
-      }
-      pill.textContent = text;
-      pill.classList.toggle("is-open", isOpen);
+      pill.textContent = st.text;
+      pill.classList.toggle("is-open", st.open);
       pill.hidden = false;
     }
 
-    // Bandeau de faits
-    var value = $("#todayValue");
-    if (value) value.textContent = fmt(today.open) + " – " + fmt(today.close);
+    var dot = $("#liveDot");
+    if (dot) dot.classList.toggle("is-open", st.open);
 
-    var note = $("#todayNote");
-    if (note) note.textContent = isOpen ? "Ouvert en ce moment" : "Fermé en ce moment";
+    var live = $("#liveText");
+    if (live) live.textContent = st.text;
+
+    var value = $("#todayValue");
+    if (value) {
+      value.textContent = SCHEDULE[day].length
+        ? SCHEDULE[day].map(function (r) { return fmt(r[0]) + "–" + fmt(r[1]); }).join(" · ")
+        : "Fermé le dimanche";
+    }
   }
 
   updateHours();
   window.setInterval(updateHours, 60000);
 
-  /* ─────────── Photo de la carte ─────────── */
-
-  var carteFig = $("#carteFig");
-  var carteImg = $("#carteImg");
-
-  function markCarteEmpty() {
-    if (carteFig) carteFig.classList.add("is-empty");
-  }
-
-  if (carteImg && carteFig) {
-    carteImg.addEventListener("error", markCarteEmpty);
-    if (carteImg.complete && carteImg.naturalWidth === 0) markCarteEmpty();
-  }
-
-  /* ─────────── Carte en grand ─────────── */
+  /* ─────────── Visuel en grand ─────────── */
 
   var lightbox = $("#lightbox");
   var lightboxImg = $("#lightboxImg");
-  var carteOpen = $("#carteOpen");
   var lightboxClose = $("#lightboxClose");
-
-  function openLightbox() {
-    if (!lightbox || !carteImg) return;
-    lightboxImg.src = carteImg.currentSrc || carteImg.src;
-    lightbox.hidden = false;
-    document.body.classList.add("is-locked");
-    window.requestAnimationFrame(function () { lightbox.classList.add("is-open"); });
-  }
 
   function closeLightbox() {
     if (!lightbox || lightbox.hidden) return;
@@ -190,7 +280,17 @@
     window.setTimeout(function () { lightbox.hidden = true; }, 300);
   }
 
-  if (carteOpen) carteOpen.addEventListener("click", openLightbox);
+  document.addEventListener("click", function (e) {
+    if (!lightbox || !e.target.closest) return;
+    var img = e.target.closest("[data-zoom]");
+    if (!img) return;
+    lightboxImg.src = img.currentSrc || img.src;
+    lightboxImg.alt = img.alt || "";
+    lightbox.hidden = false;
+    document.body.classList.add("is-locked");
+    window.requestAnimationFrame(function () { lightbox.classList.add("is-open"); });
+  });
+
   if (lightboxClose) lightboxClose.addEventListener("click", closeLightbox);
   if (lightbox) {
     lightbox.addEventListener("click", function (e) {
@@ -202,5 +302,93 @@
     if (e.key !== "Escape") return;
     closeLightbox();
     closeDrawer();
+  });
+
+  /* ─────────── Boucle d'animation ─────────── */
+
+  var progress = $("#progress");
+  var stripImg = $(".strip img");
+  var bandX = 0;
+  var lastY = window.scrollY, smoothVel = 0;
+  // Sur écran tactile, les rails se parcourent au doigt.
+  var swipeRails = !fine || reduce;
+  var rails = $$("[data-rail]").map(function (el) {
+    return { el: el, track: el.querySelector(".rail__track"), x: 0 };
+  });
+
+  function frame() {
+    var y = window.scrollY;
+    var winH = window.innerHeight;
+    var dy = y - lastY;
+    lastY = y;
+    smoothVel += (dy - smoothVel) * 0.12;
+
+    updateHead(y);
+
+    if (progress) {
+      var max = document.documentElement.scrollHeight - winH;
+      progress.style.transform = "scaleX(" + (max > 0 ? clamp(y / max, 0, 1) : 0) + ")";
+    }
+
+    // Bandeau : dérive constante, accélérée par le défilement
+    if (bandTrack && bandSetW) {
+      bandX -= 0.55 + smoothVel * 0.75;
+      if (bandX <= -bandSetW) bandX += bandSetW;
+      if (bandX > 0) bandX -= bandSetW;
+      bandTrack.style.transform = "translate3d(" + bandX + "px,0,0)";
+    }
+
+    // Rails : glissement horizontal piloté par le défilement
+    if (!swipeRails) {
+      rails.forEach(function (r) {
+        if (!r.track) return;
+        var rect = r.el.getBoundingClientRect();
+        if (rect.bottom < -200 || rect.top > winH + 200) return;
+        var p = clamp((winH - rect.top) / (winH + rect.height), 0, 1);
+        var dist = r.track.scrollWidth - window.innerWidth;
+        var target = dist > 0 ? -p * dist : 0;
+        r.x += (target - r.x) * 0.09;
+        r.track.style.transform = "translate3d(" + r.x + "px,0,0)";
+      });
+    }
+
+    // Parallaxe de la photo pleine largeur
+    if (stripImg) {
+      var sr = stripImg.parentElement.getBoundingClientRect();
+      if (sr.bottom > -200 && sr.top < winH + 200) {
+        var over = stripImg.offsetHeight - stripImg.parentElement.offsetHeight;
+        var sp = clamp((winH - sr.top) / (winH + sr.height), 0, 1);
+        stripImg.style.transform = "translate3d(0," + -sp * over + "px,0)";
+      }
+    }
+
+    if (cursor && cursorOn) {
+      cx += (mx - cx) * 0.2;
+      cy += (my - cy) * 0.2;
+      cursor.style.transform = "translate(" + cx + "px," + cy + "px)";
+    }
+
+    window.requestAnimationFrame(frame);
+  }
+
+  function boot() {
+    buildBand();
+    if (swipeRails) rails.forEach(function (r) { r.el.classList.add("is-swipe"); });
+
+    if (!reduce) {
+      window.requestAnimationFrame(frame);
+    } else {
+      updateHead(window.scrollY);
+      window.addEventListener("scroll", function () { updateHead(window.scrollY); }, { passive: true });
+    }
+  }
+
+  if (document.readyState === "complete") boot();
+  else window.addEventListener("load", boot);
+
+  var rt;
+  window.addEventListener("resize", function () {
+    window.clearTimeout(rt);
+    rt = window.setTimeout(buildBand, 250);
   });
 })();

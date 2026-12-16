@@ -1,36 +1,43 @@
 # Family'zz — Site vitrine
 
 Site one-page pour **Family'zz**, restaurant de burgers à Sucy-en-Brie
-(21 Place Sainte-Bernadette, 94370 — à côté de l'Auchan).
+(21 place Sainte-Bernadette, 94370 — à côté de l'Auchan). 01 45 90 76 24.
 
-## Direction artistique — « Papier & Braise »
+> **À savoir :** le restaurant a son propre site officiel, **familyzz.fr**.
+> Ce projet est une proposition de site alternative. Le contenu (carte, prix,
+> horaires) et les photos en proviennent — voir « Sources » plus bas.
 
-Parti pris : **simple et efficace**. Pas d'illustration de produit, pas de
-carte interactive — la carte est montrée telle quelle, en une seule photo.
+## Direction artistique — « Braise »
 
-- Fond crème (`#f3efe8`), encre profonde (`#171310`), un seul accent braise (`#d94f1e`).
-- Une seule famille typographique (**Archivo**) en très grand format, filets fins,
-  libellés en mono (**JetBrains Mono**).
-- Mouvement discret : révélation d'ouverture d'environ 1 seconde, apparitions au
-  défilement, rien d'autre. `prefers-reduced-motion` respecté.
-- 100 % **HTML/CSS/JS vanilla**, zéro dépendance, pensé mobile d'abord.
+- Crème (`#f4f0e8`), encre (`#141210`), un seul accent braise (`#ef4116`).
+- Une seule famille typographique, **Archivo** en largeur expansée
+  (`font-variation-settings: "wdth" 112, "wght" 720`) pour les très grands titres ;
+  libellés en **JetBrains Mono**.
+- Du mouvement partout, mais discret : révélation d'ouverture (~1,2 s), titres
+  qui montent derrière un masque, bandeau braise dont la vitesse suit le
+  défilement, rails horizontaux pilotés par le scroll, parallaxe sur la photo
+  pleine largeur, jauge de progression, curseur et boutons magnétiques.
+- Inversion sombre sur la section « La carte » pour faire ressortir les photos.
+- 100 % **HTML/CSS/JS vanilla**, zéro dépendance, mobile d'abord,
+  `prefers-reduced-motion` respecté.
 
 ## Structure
 
 | Section | Contenu |
 |---|---|
-| Hero | Nom en très grand, accroche, commander / itinéraire |
-| Bandeau de faits | Note Google, horaires du jour, adresse, services |
-| 01 — La maison | Texte de présentation + 3 points |
-| 02 — La carte | **La photo de la carte**, agrandissable, + lien Uber Eats |
-| 03 — Les avis | 3 avis Google |
-| 04 — Nous trouver | Adresse, itinéraire, horaires avec état ouvert/fermé en direct |
+| Hero | Nom en très grand, état ouvert/fermé en direct, appeler / voir la carte |
+| Bandeau | Marquee braise qui réagit au défilement |
+| Photo | Planche de burgers pleine largeur, en parallaxe |
+| Chiffres | Note Google, nombre de burgers, horaires du jour, livraison |
+| La maison | Présentation + 3 points |
+| La carte | 12 burgers en photos (rail), puis chicken, salades, accompagnements, desserts, menu enfant |
+| Le restaurant | Rail de photos du lieu |
+| Les avis | Rail d'avis Google |
+| Nous trouver | Adresse, téléphone, horaires avec badge ouvert/fermé |
 | Final | Appel à l'action sur fond sombre + pied de page |
 
-## Ajouter la photo de la carte
-
-Déposer le fichier dans `img/carte.jpg` (voir `img/README.md`).
-Tant qu'il est absent, un cadre d'attente s'affiche automatiquement à sa place.
+Sur écran tactile, les rails se parcourent au doigt (`scroll-snap`) ; à la souris,
+ils glissent au fil du défilement.
 
 ## Lancer en local
 
@@ -39,12 +46,13 @@ python3 -m http.server 8000
 # puis ouvrir http://localhost:8000
 ```
 
-## Données réelles vs indicatives
+## Sources
 
-**Réelles** (Google Maps / Uber Eats) : nom, adresse, note 4,9★ (66 avis),
-services (sur place / à emporter / livraison), lien de commande Uber Eats,
-fourchette de prix des menus (10 € à 17,50 €).
+Toutes les informations de la carte (noms, descriptions, prix), les horaires,
+le téléphone et les photos proviennent du site officiel **familyzz.fr** et du
+compte **@familyzz94**. Les photos sont la propriété de Family'zz : elles sont
+utilisées ici pour une proposition de site destinée au restaurant, et doivent
+être retirées ou autorisées par lui avant toute mise en ligne publique.
 
-**Indicatifs, à confirmer par le restaurant** : les horaires (liste et badge
-ouvert/fermé, définis dans `js/main.js`) et le texte des avis, reformulés dans
-l'esprit des retours Google.
+La note 4,9★ et les avis viennent de Google Maps ; le texte des avis est
+reformulé dans l'esprit des retours publiés.
