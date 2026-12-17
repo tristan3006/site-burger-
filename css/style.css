@@ -738,20 +738,181 @@ body.intro-done .hero__view { animation: view-in 1.1s var(--ease) .2s both; }
   max-width: 42ch;
 }
 
-/* ─────────── Photo pleine largeur ─────────── */
+/* ─────────── La traversée ─────────── */
 
-.strip {
+.fly {
+  position: relative;
+  height: 320vh;
+  background: var(--ink);
+  color: var(--bone);
+}
+
+.fly__pin {
+  position: sticky;
+  top: 0;
+  height: 100svh;
   overflow: hidden;
-  height: clamp(200px, 34vw, 440px);
-  border-bottom: 1px solid var(--line);
 }
 
-.strip img {
-  width: 100%;
-  height: 124%;
-  object-fit: cover;
-  will-change: transform;
+.fly__stage { position: absolute; inset: 0; z-index: 1; }
+
+/* Voile du bas : le repère reste lisible quand un burger passe devant */
+.fly__pin::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 2;
+  height: 40%;
+  background: linear-gradient(to top, rgba(20, 18, 16, .88), rgba(20, 18, 16, 0));
+  pointer-events: none;
 }
+
+.fly__it {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(44vmin, 360px);
+  aspect-ratio: 1;
+  margin: calc(min(44vmin, 360px) / -2);
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.fly__it img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 14px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, .55);
+}
+
+/* Une braise au fond, pour creuser la profondeur */
+.fly__pin::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(60% 55% at 50% 48%, rgba(var(--ember-rgb), .2), rgba(var(--ember-rgb), 0) 70%);
+  pointer-events: none;
+}
+
+/* Le mot de fond, qui s'efface quand ça commence à filer */
+.fly__big {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  font-size: clamp(3rem, 13vw, 11rem);
+  font-variation-settings: var(--disp);
+  letter-spacing: -.05em;
+  line-height: .82;
+  color: rgba(var(--bone-rgb), .09);
+  pointer-events: none;
+}
+
+.fly__hud {
+  position: absolute;
+  z-index: 3;
+  left: clamp(20px, 5vw, 60px);
+  right: clamp(20px, 5vw, 60px);
+  bottom: clamp(26px, 5vh, 48px);
+  display: grid;
+  gap: 10px;
+}
+
+.fly__k {
+  font-family: var(--mono);
+  font-size: .64rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--ember);
+}
+
+.fly__n {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  font-size: clamp(1.5rem, 4.4vw, 2.6rem);
+  font-variation-settings: var(--disp-2);
+  letter-spacing: -.035em;
+  line-height: 1;
+}
+
+.fly__n em {
+  font-style: normal;
+  font-size: .46em;
+  font-variation-settings: normal;
+  font-weight: 500;
+  letter-spacing: -.01em;
+  color: rgba(var(--bone-rgb), .66);
+}
+
+.fly__c {
+  font-family: var(--mono);
+  font-size: .68rem;
+  letter-spacing: .1em;
+  color: rgba(var(--bone-rgb), .5);
+}
+
+.fly__c span { color: var(--bone); }
+
+.fly__bar {
+  display: block;
+  height: 2px;
+  background: rgba(var(--bone-rgb), .16);
+  overflow: hidden;
+}
+
+.fly__bar i {
+  display: block;
+  height: 100%;
+  background: var(--ember);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+/* Repli : pas d'épinglage, une planche contact */
+.fly.is-static { height: auto; padding: clamp(60px, 8.4vw, 124px) clamp(20px, 5vw, 60px); }
+
+.fly.is-static .fly__pin {
+  position: static;
+  height: auto;
+  overflow: visible;
+  display: flex;
+  flex-direction: column;
+}
+
+.fly.is-static .fly__pin::before,
+.fly.is-static .fly__pin::after { display: none; }
+
+.fly.is-static .fly__big {
+  order: -1;
+  position: static;
+  display: block;
+  margin-bottom: clamp(24px, 4vw, 40px);
+  text-align: left;
+  color: var(--bone);
+  font-size: clamp(2.4rem, 7vw, 5.2rem);
+}
+
+.fly.is-static .fly__stage {
+  position: static;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 12px;
+}
+
+.fly.is-static .fly__it {
+  position: static;
+  width: auto;
+  margin: 0;
+  opacity: 1;
+  transform: none;
+}
+
+.fly.is-static .fly__it img { box-shadow: none; }
+.fly.is-static .fly__hud { display: none; }
 
 /* ─────────── Rails horizontaux ─────────── */
 
@@ -1222,6 +1383,7 @@ body.intro-done .hero__view { animation: view-in 1.1s var(--ease) .2s both; }
   .hero__view { grid-area: view; aspect-ratio: auto; max-height: none; }
   .facts { grid-area: facts; }
   .hero__word { font-size: clamp(4rem, 9.9vw, 10.2rem); }
+  .fly { height: 420vh; }
 }
 
 /* ─────────── Mouvement réduit ─────────── */

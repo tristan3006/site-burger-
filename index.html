@@ -180,10 +180,35 @@
       </div>
     </section>
 
-    <!-- ─────────── Photo pleine largeur ─────────── -->
-    <div class="strip" aria-hidden="true">
-      <img src="img/lieu/burgers-planche.jpg" alt="" loading="lazy">
-    </div>
+    <!-- ─────────── La traversée ─────────── -->
+    <!-- Décoratif : la carte accessible est juste en dessous. -->
+    <section class="fly" id="fly" aria-hidden="true">
+      <div class="fly__pin">
+        <div class="fly__stage">
+          <figure class="fly__it" data-n="Classic Cheese" data-p="9 €"><img src="img/plats/classic-cheese.jpg" alt="" loading="lazy"></figure>
+          <figure class="fly__it" data-n="Smash" data-p="9 €"><img src="img/plats/smash.jpg" alt="" loading="lazy"></figure>
+          <figure class="fly__it" data-n="Classic pané" data-p="9 €"><img src="img/plats/classic-pane.jpg" alt="" loading="lazy"></figure>
+          <figure class="fly__it" data-n="Smash poulet" data-p="9 €"><img src="img/plats/smash-poulet.jpg" alt="" loading="lazy"></figure>
+          <figure class="fly__it" data-n="Seguin" data-p="10 €"><img src="img/plats/seguin.jpg" alt="" loading="lazy"></figure>
+          <figure class="fly__it" data-n="BBQ" data-p="10 €"><img src="img/plats/bbq.jpg" alt="" loading="lazy"></figure>
+          <figure class="fly__it" data-n="L'Auvergnat" data-p="11 €"><img src="img/plats/auvergnat.jpg" alt="" loading="lazy"></figure>
+          <figure class="fly__it" data-n="Briard" data-p="11 €"><img src="img/plats/briard.jpg" alt="" loading="lazy"></figure>
+          <figure class="fly__it" data-n="El Greengo" data-p="11 €"><img src="img/plats/el-greengo.jpg" alt="" loading="lazy"></figure>
+          <figure class="fly__it" data-n="L'enchanteur pimenté" data-p="11 €"><img src="img/plats/enchanteur.jpg" alt="" loading="lazy"></figure>
+          <figure class="fly__it" data-n="Veggie" data-p="11 €"><img src="img/plats/veggie.jpg" alt="" loading="lazy"></figure>
+          <figure class="fly__it" data-n="Family’zz" data-p="13,50 €"><img src="img/plats/familyzz.jpg" alt="" loading="lazy"></figure>
+        </div>
+
+        <p class="fly__big" id="flyBig">Douze<br>burgers</p>
+
+        <div class="fly__hud">
+          <p class="fly__k">La carte, en vrai</p>
+          <p class="fly__n"><span id="flyName">Classic Cheese</span><em id="flyPrice">9 €</em></p>
+          <p class="fly__c"><span id="flyIdx">01</span> / 12</p>
+          <span class="fly__bar"><i id="flyBar"></i></span>
+        </div>
+      </div>
+    </section>
 
     <!-- ─────────── La carte ─────────── -->
     <section class="sec sec--dark" id="carte">

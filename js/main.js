@@ -1,7 +1,7 @@
 /* ═══════════════════════════════════════════════════════════
    Family'zz — mouvement
    Une seule boucle d'animation pilote le bandeau, les rails
-   horizontaux, la parallaxe de la photo et la jauge de lecture.
+   horizontaux, la traversée des burgers et la jauge de lecture.
    ═══════════════════════════════════════════════════════════ */
 
 (function () {
@@ -249,6 +249,90 @@
     }
   }
 
+  /* ─────────── La traversée ─────────── */
+
+  // Les burgers arrivent de loin et filent vers le lecteur. Un seul
+  // réglage : l'avancée dans la section épinglée, de 0 à 1.
+  var fly = $("#fly");
+  var flyItems = [];
+  var flyName = $("#flyName");
+  var flyPrice = $("#flyPrice");
+  var flyIdx = $("#flyIdx");
+  var flyBar = $("#flyBar");
+  var flyBig = $("#flyBig");
+  var flyOn = -1;
+
+  if (fly) {
+    if (reduce) {
+      fly.classList.add("is-static");
+    } else {
+      flyItems = $$("#fly .fly__it").map(function (el, i) {
+        var a = i * 2.39996;              // angle d'or : une répartition sans paquet
+        return {
+          el: el,
+          cos: Math.cos(a),
+          sin: Math.sin(a),
+          r: 0.3 + ((i * 5) % 7) / 7 * 0.62,
+          name: el.getAttribute("data-n") || "",
+          price: el.getAttribute("data-p") || "",
+          vis: false
+        };
+      });
+    }
+  }
+
+  function runFly(winH) {
+    if (!flyItems.length) return;
+
+    var rect = fly.getBoundingClientRect();
+    if (rect.bottom < -40 || rect.top > winH + 40) return;
+
+    var span = fly.offsetHeight - winH;
+    var p = span > 0 ? clamp(-rect.top / span, 0, 1) : 0;
+    var n = flyItems.length;
+    // Les burgers se chevauchent : à tout moment il y en a cinq, de
+    // l'étincelle lointaine à celui qui sort du cadre.
+    var step = 0.28;
+    var lead = p * ((n - 1) * step + 1.67) - 0.55;
+    var spread = Math.min(window.innerWidth, winH) * 0.52;
+    var best = -1, bestT = -9;
+    var i, it, t, s, d, o;
+
+    for (i = 0; i < n; i++) {
+      it = flyItems[i];
+      t = lead - i * step;
+
+      // Au-delà, l'image est trop agrandie pour rester nette : on la sort.
+      if (t < -0.55 || t > 1.12) {
+        if (it.vis) { it.el.style.opacity = "0"; it.vis = false; }
+        continue;
+      }
+
+      s = 0.12 * Math.exp(t * 2.9);
+      d = s * spread * it.r;
+      o = t < 0 ? clamp((t + 0.55) / 0.55, 0, 1) : clamp((1.12 - t) / 0.26, 0, 1);
+
+      it.el.style.opacity = o;
+      it.el.style.transform =
+        "translate3d(" + (it.cos * d).toFixed(1) + "px," + (it.sin * d).toFixed(1) + "px,0)" +
+        " scale(" + s.toFixed(4) + ")";
+      it.vis = true;
+
+      if (t <= 1 && t > bestT) { bestT = t; best = i; }
+    }
+
+    if (best >= 0 && best !== flyOn) {
+      flyOn = best;
+      it = flyItems[best];
+      if (flyName) flyName.textContent = it.name;
+      if (flyPrice) flyPrice.textContent = it.price;
+      if (flyIdx) flyIdx.textContent = (best + 1 < 10 ? "0" : "") + (best + 1);
+    }
+
+    if (flyBar) flyBar.style.transform = "scaleX(" + p.toFixed(4) + ")";
+    if (flyBig) flyBig.style.opacity = (1 - clamp(p / 0.16, 0, 1) * 0.86).toFixed(3);
+  }
+
   /* ─────────── Horaires ─────────── */
 
   // Service en deux temps, dimanche fermé. Source : familyzz.fr
@@ -361,7 +445,6 @@
   /* ─────────── Boucle d'animation ─────────── */
 
   var progress = $("#progress");
-  var stripImg = $(".strip img");
   var bandX = 0;
   var lastY = window.scrollY, smoothVel = 0;
   // Sur écran tactile, les rails se parcourent au doigt.
@@ -406,15 +489,7 @@
       });
     }
 
-    // Parallaxe de la photo pleine largeur
-    if (stripImg) {
-      var sr = stripImg.parentElement.getBoundingClientRect();
-      if (sr.bottom > -200 && sr.top < winH + 200) {
-        var over = stripImg.offsetHeight - stripImg.parentElement.offsetHeight;
-        var sp = clamp((winH - sr.top) / (winH + sr.height), 0, 1);
-        stripImg.style.transform = "translate3d(0," + -sp * over + "px,0)";
-      }
-    }
+    runFly(winH);
 
     window.requestAnimationFrame(frame);
   }
