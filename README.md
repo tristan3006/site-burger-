@@ -36,6 +36,10 @@ Site one-page pour **Family'zz**, restaurant de burgers à Sucy-en-Brie
   restaurant qui se succèdent lentement (dérive façon Ken Burns), et qui
   basculent sur le burger survolé dans la liste « Les plus pris ».
 - Inversion sombre sur la section « La carte » pour faire ressortir les photos.
+  Le rail donne l'appétit, la **carte complète** juste en dessous donne la
+  lisibilité : les douze burgers numérotés sur deux colonnes, composition et
+  double prix, sans un seul geste de défilement. Elle est **générée depuis le
+  rail**, donc les deux ne peuvent pas diverger.
 - 100 % **HTML/CSS/JS vanilla**, zéro dépendance, mobile d'abord,
   `prefers-reduced-motion` respecté.
 
@@ -47,7 +51,7 @@ Site one-page pour **Family'zz**, restaurant de burgers à Sucy-en-Brie
 | Bandeau | Marquee braise qui réagit au défilement |
 | La maison | Présentation + 3 points |
 | Le mur | Plein écran : 24 photos défilent en 6 colonnes inégales derrière la baseline (défilement figé si le mouvement est réduit) |
-| La carte | 12 burgers en photos (rail), puis chicken, salades, accompagnements, desserts, menu enfant |
+| La carte | 12 burgers en photos (rail), puis **la carte complète** : les 12 numérotés, composition et prix (burger seul / menu), tout visible d'un coup ; puis chicken, salades, accompagnements, desserts, menu enfant |
 | Le restaurant | Rail de photos du lieu |
 | Les avis | Rail d'avis Google |
 | Nous trouver | Adresse, téléphone, horaires avec badge ouvert/fermé |
