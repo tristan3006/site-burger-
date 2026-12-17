@@ -72,7 +72,7 @@
 
   /* ─────────── Apparitions ─────────── */
 
-  var revealEls = $$(".rv, .lines");
+  var revealEls = $$(".rv, .lines, .wall");
 
   if (reduce || !("IntersectionObserver" in window)) {
     revealEls.forEach(function (el) { el.classList.add("is-in"); });
@@ -249,53 +249,6 @@
     }
   }
 
-  /* ─────────── Le montage ─────────── */
-
-  // Le burger se construit couche par couche : chaque étage arrive de
-  // son côté, se pose, et son nom s'inscrit dans la liste.
-  var build = $("#build");
-  var layers = [];
-  var buildSteps = [];
-  var buildEnd = $("#buildEnd");
-
-  if (build) {
-    if (reduce) {
-      build.classList.add("is-static");
-    } else {
-      layers = $$("#build .ly");
-      buildSteps = $$("#buildList li");
-    }
-  }
-
-  function runBuild(winH) {
-    if (!layers.length) return;
-
-    var rect = build.getBoundingClientRect();
-    if (rect.bottom < -40 || rect.top > winH + 40) return;
-
-    var span = build.offsetHeight - winH;
-    var p = span > 0 ? clamp(-rect.top / span, 0, 1) : 0;
-    var n = layers.length;
-    // Un peu de marge au début et à la fin pour que ça respire.
-    var lead = clamp((p - 0.06) / 0.82, 0, 1) * n;
-    var i, t, e, dir, el;
-
-    for (i = 0; i < n; i++) {
-      t = clamp(lead - i, 0, 1);
-      e = 1 - Math.pow(1 - t, 3);
-      dir = i % 2 ? 1 : -1;
-      el = layers[i];
-      el.style.opacity = clamp(t * 3.2, 0, 1).toFixed(3);
-      el.style.transform =
-        "translate(" + ((1 - e) * dir * 300).toFixed(1) + "px," +
-        ((1 - e) * -46).toFixed(1) + "px)" +
-        " rotate(" + ((1 - e) * dir * 16).toFixed(2) + "deg)";
-      if (buildSteps[i]) buildSteps[i].classList.toggle("is-in", t > 0.5);
-    }
-
-    if (buildEnd) buildEnd.classList.toggle("is-in", p > 0.9);
-  }
-
   /* ─────────── Horaires ─────────── */
 
   // Service en deux temps, dimanche fermé. Source : familyzz.fr
@@ -452,7 +405,6 @@
       });
     }
 
-    runBuild(winH);
 
     window.requestAnimationFrame(frame);
   }

@@ -10,21 +10,26 @@ Site one-page pour **Family'zz**, restaurant de burgers à Sucy-en-Brie
 ## Direction artistique — « Braise »
 
 - Crème (`#f4f0e8`), encre (`#141210`), un seul accent braise (`#ef4116`).
-- Une seule famille typographique, **Archivo** en largeur expansée
-  (`font-variation-settings: "wdth" 112, "wght" 720`) pour les très grands titres ;
-  libellés en **JetBrains Mono**.
+- Trois voix typographiques, chacune à sa place :
+  **Archivo** en largeur expansée (`font-variation-settings: "wdth" 112, "wght" 720`)
+  pour le nom et l'interface, **Instrument Serif** pour les moments éditoriaux
+  (titres de section, baseline du mur, appel final, avis en italique), et
+  **DM Mono** pour les libellés. Apostrophes typographiques partout.
 - Du mouvement partout, mais discret : révélation d'ouverture (~1,2 s), titres
   qui montent derrière un masque, bandeau braise dont la vitesse suit le
   défilement, rails horizontaux pilotés par le scroll, jauge de progression
   et boutons magnétiques.
-- Le morceau de bravoure : **le montage**. Une section épinglée où le Family'zz
-  se construit couche par couche au rythme du défilement — pain, sauce, bœuf,
-  emmental, poulet pané, pickles, oignons, tomates, salade, chapeau. Chaque
-  pièce arrive de son côté en tournant et se pose à sa place, son nom s'inscrit
-  dans la liste au même instant, et le prix tombe une fois le burger fermé.
-  Tout est calculé à partir d'une seule valeur, l'avancée dans la section, dans
-  la boucle d'animation commune (60 ips mesurés). Le burger est un SVG dessiné
-  à la main, donc net à toutes les tailles et à peu près sans poids.
+- Le morceau de bravoure : **le mur**. Un plein écran où vingt-quatre photos
+  du restaurant défilent en six colonnes de largeurs inégales et décalées en
+  hauteur, à des vitesses et dans des sens alternés, derrière la baseline
+  « Le goût qui *rassemble* ». Les colonnes montent en place en cascade à
+  l'entrée dans la vue, puis le défilement ne s'arrête plus. Il tient en
+  **un seul écran** — on ne scrolle pas pour le traverser — et repose
+  uniquement sur un `transform` animé par le compositeur, sans un seul calcul
+  par frame côté JavaScript : **16,6 ms médians mesurés, soit 60 ips pleins**.
+  L'irrégularité (largeurs, décalages, vitesses) est entièrement portée par la
+  mise en page, qui ne coûte rien à l'animation — une inclinaison du mur,
+  essayée d'abord, coûtait 1,7 ms par frame et a donc été abandonnée.
 - Le hero est tenu par un panneau photo pleine hauteur : quatre visuels du
   restaurant qui se succèdent lentement (dérive façon Ken Burns), et qui
   basculent sur le burger survolé dans la liste « Les plus pris ».
@@ -39,7 +44,7 @@ Site one-page pour **Family'zz**, restaurant de burgers à Sucy-en-Brie
 | Hero | Nom en très grand, état ouvert/fermé en direct, appeler / voir la carte, les trois burgers les plus pris, les chiffres clés, panneau photo |
 | Bandeau | Marquee braise qui réagit au défilement |
 | La maison | Présentation + 3 points |
-| Le montage | Séquence épinglée : le Family'zz s'assemble couche par couche (burger déjà monté si le mouvement est réduit) |
+| Le mur | Plein écran : 24 photos défilent en 6 colonnes inégales derrière la baseline (défilement figé si le mouvement est réduit) |
 | La carte | 12 burgers en photos (rail), puis chicken, salades, accompagnements, desserts, menu enfant |
 | Le restaurant | Rail de photos du lieu |
 | Les avis | Rail d'avis Google |
