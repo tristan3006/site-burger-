@@ -1,7 +1,7 @@
 /* ═══════════════════════════════════════════════════════════
    Family'zz — mouvement
    Une seule boucle d'animation pilote le bandeau, les rails
-   horizontaux, la traversée des burgers et la jauge de lecture.
+   horizontaux, le montage du burger et la jauge de lecture.
    ═══════════════════════════════════════════════════════════ */
 
 (function () {
@@ -249,88 +249,51 @@
     }
   }
 
-  /* ─────────── La traversée ─────────── */
+  /* ─────────── Le montage ─────────── */
 
-  // Les burgers arrivent de loin et filent vers le lecteur. Un seul
-  // réglage : l'avancée dans la section épinglée, de 0 à 1.
-  var fly = $("#fly");
-  var flyItems = [];
-  var flyName = $("#flyName");
-  var flyPrice = $("#flyPrice");
-  var flyIdx = $("#flyIdx");
-  var flyBar = $("#flyBar");
-  var flyBig = $("#flyBig");
-  var flyOn = -1;
+  // Le burger se construit couche par couche : chaque étage arrive de
+  // son côté, se pose, et son nom s'inscrit dans la liste.
+  var build = $("#build");
+  var layers = [];
+  var buildSteps = [];
+  var buildEnd = $("#buildEnd");
 
-  if (fly) {
+  if (build) {
     if (reduce) {
-      fly.classList.add("is-static");
+      build.classList.add("is-static");
     } else {
-      flyItems = $$("#fly .fly__it").map(function (el, i) {
-        var a = i * 2.39996;              // angle d'or : une répartition sans paquet
-        return {
-          el: el,
-          cos: Math.cos(a),
-          sin: Math.sin(a),
-          r: 0.3 + ((i * 5) % 7) / 7 * 0.62,
-          name: el.getAttribute("data-n") || "",
-          price: el.getAttribute("data-p") || "",
-          vis: false
-        };
-      });
+      layers = $$("#build .ly");
+      buildSteps = $$("#buildList li");
     }
   }
 
-  function runFly(winH) {
-    if (!flyItems.length) return;
+  function runBuild(winH) {
+    if (!layers.length) return;
 
-    var rect = fly.getBoundingClientRect();
+    var rect = build.getBoundingClientRect();
     if (rect.bottom < -40 || rect.top > winH + 40) return;
 
-    var span = fly.offsetHeight - winH;
+    var span = build.offsetHeight - winH;
     var p = span > 0 ? clamp(-rect.top / span, 0, 1) : 0;
-    var n = flyItems.length;
-    // Les burgers se chevauchent : à tout moment il y en a cinq, de
-    // l'étincelle lointaine à celui qui sort du cadre.
-    var step = 0.28;
-    var lead = p * ((n - 1) * step + 1.67) - 0.55;
-    var spread = Math.min(window.innerWidth, winH) * 0.52;
-    var best = -1, bestT = -9;
-    var i, it, t, s, d, o;
+    var n = layers.length;
+    // Un peu de marge au début et à la fin pour que ça respire.
+    var lead = clamp((p - 0.06) / 0.82, 0, 1) * n;
+    var i, t, e, dir, el;
 
     for (i = 0; i < n; i++) {
-      it = flyItems[i];
-      t = lead - i * step;
-
-      // Au-delà, l'image est trop agrandie pour rester nette : on la sort.
-      if (t < -0.55 || t > 1.12) {
-        if (it.vis) { it.el.style.opacity = "0"; it.vis = false; }
-        continue;
-      }
-
-      s = 0.12 * Math.exp(t * 2.9);
-      d = s * spread * it.r;
-      o = t < 0 ? clamp((t + 0.55) / 0.55, 0, 1) : clamp((1.12 - t) / 0.26, 0, 1);
-
-      it.el.style.opacity = o;
-      it.el.style.transform =
-        "translate3d(" + (it.cos * d).toFixed(1) + "px," + (it.sin * d).toFixed(1) + "px,0)" +
-        " scale(" + s.toFixed(4) + ")";
-      it.vis = true;
-
-      if (t <= 1 && t > bestT) { bestT = t; best = i; }
+      t = clamp(lead - i, 0, 1);
+      e = 1 - Math.pow(1 - t, 3);
+      dir = i % 2 ? 1 : -1;
+      el = layers[i];
+      el.style.opacity = clamp(t * 3.2, 0, 1).toFixed(3);
+      el.style.transform =
+        "translate(" + ((1 - e) * dir * 300).toFixed(1) + "px," +
+        ((1 - e) * -46).toFixed(1) + "px)" +
+        " rotate(" + ((1 - e) * dir * 16).toFixed(2) + "deg)";
+      if (buildSteps[i]) buildSteps[i].classList.toggle("is-in", t > 0.5);
     }
 
-    if (best >= 0 && best !== flyOn) {
-      flyOn = best;
-      it = flyItems[best];
-      if (flyName) flyName.textContent = it.name;
-      if (flyPrice) flyPrice.textContent = it.price;
-      if (flyIdx) flyIdx.textContent = (best + 1 < 10 ? "0" : "") + (best + 1);
-    }
-
-    if (flyBar) flyBar.style.transform = "scaleX(" + p.toFixed(4) + ")";
-    if (flyBig) flyBig.style.opacity = (1 - clamp(p / 0.16, 0, 1) * 0.86).toFixed(3);
+    if (buildEnd) buildEnd.classList.toggle("is-in", p > 0.9);
   }
 
   /* ─────────── Horaires ─────────── */
@@ -489,7 +452,7 @@
       });
     }
 
-    runFly(winH);
+    runBuild(winH);
 
     window.requestAnimationFrame(frame);
   }

@@ -17,11 +17,14 @@ Site one-page pour **Family'zz**, restaurant de burgers à Sucy-en-Brie
   qui montent derrière un masque, bandeau braise dont la vitesse suit le
   défilement, rails horizontaux pilotés par le scroll, jauge de progression
   et boutons magnétiques.
-- Le morceau de bravoure : **la traversée**. Une section épinglée où les douze
-  burgers arrivent de loin et filent vers le lecteur au rythme du défilement,
-  cinq à six plans de profondeur à l'écran, le nom et le prix suivant celui qui
-  passe au premier plan. Tout est calculé à partir d'une seule valeur, l'avancée
-  dans la section, dans la boucle d'animation commune (60 ips mesurés).
+- Le morceau de bravoure : **le montage**. Une section épinglée où le Family'zz
+  se construit couche par couche au rythme du défilement — pain, sauce, bœuf,
+  emmental, poulet pané, pickles, oignons, tomates, salade, chapeau. Chaque
+  pièce arrive de son côté en tournant et se pose à sa place, son nom s'inscrit
+  dans la liste au même instant, et le prix tombe une fois le burger fermé.
+  Tout est calculé à partir d'une seule valeur, l'avancée dans la section, dans
+  la boucle d'animation commune (60 ips mesurés). Le burger est un SVG dessiné
+  à la main, donc net à toutes les tailles et à peu près sans poids.
 - Le hero est tenu par un panneau photo pleine hauteur : quatre visuels du
   restaurant qui se succèdent lentement (dérive façon Ken Burns), et qui
   basculent sur le burger survolé dans la liste « Les plus pris ».
@@ -36,7 +39,7 @@ Site one-page pour **Family'zz**, restaurant de burgers à Sucy-en-Brie
 | Hero | Nom en très grand, état ouvert/fermé en direct, appeler / voir la carte, les trois burgers les plus pris, les chiffres clés, panneau photo |
 | Bandeau | Marquee braise qui réagit au défilement |
 | La maison | Présentation + 3 points |
-| La traversée | Séquence épinglée : les 12 burgers foncent vers le lecteur (planche contact statique si le mouvement est réduit) |
+| Le montage | Séquence épinglée : le Family'zz s'assemble couche par couche (burger déjà monté si le mouvement est réduit) |
 | La carte | 12 burgers en photos (rail), puis chicken, salades, accompagnements, desserts, menu enfant |
 | Le restaurant | Rail de photos du lieu |
 | Les avis | Rail d'avis Google |
