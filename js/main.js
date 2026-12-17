@@ -1,7 +1,7 @@
 /* ═══════════════════════════════════════════════════════════
    Family'zz — mouvement
    Une seule boucle d'animation pilote le bandeau, les rails
-   horizontaux, la parallaxe de la photo, la jauge et le curseur.
+   horizontaux, la parallaxe de la photo et la jauge de lecture.
    ═══════════════════════════════════════════════════════════ */
 
 (function () {
@@ -171,28 +171,82 @@
     });
   }
 
-  /* ─────────── Curseur ─────────── */
+  /* ─────────── Hero : le panneau photo ─────────── */
 
-  var cursor = $("#cursor");
-  var mx = 0, my = 0, cx = 0, cy = 0, cursorOn = false;
+  var heroView = $("#heroView");
 
-  if (cursor && fine && !reduce) {
-    document.addEventListener("mousemove", function (e) {
-      mx = e.clientX;
-      my = e.clientY;
-      if (!cursorOn && (mx || my)) {
-        cursorOn = true;
-        cx = mx; cy = my;
-        cursor.classList.add("is-on");
-      }
+  if (heroView) {
+    var shots = $$("#heroView .hero__shot");
+    var dots = $$("#heroDots button");
+    var cap = $("#heroCap");
+    var CAPS = [
+      "Le BBQ — bacon et sauce fumée",
+      "Le mur végétal et son néon",
+      "Les frites, coupées sur place",
+      "La terrasse, à l'ombre"
+    ];
+    // Les premières photos tournent toutes seules ; les suivantes
+    // n'apparaissent qu'au survol d'un burger de la liste.
+    var loop = dots.length || shots.length;
+    var si = 0, home = 0, shotTimer = null;
+
+    var show = function (n, text) {
+      if (!shots[n] || n === si) return;
+      shots[si].classList.remove("is-on");
+      if (dots[si]) dots[si].classList.remove("is-on");
+      si = n;
+      shots[si].classList.add("is-on");
+      if (dots[si]) dots[si].classList.add("is-on");
+      if (!cap) return;
+      var next = text || CAPS[n] || "";
+      cap.classList.add("is-swap");
+      window.setTimeout(function () {
+        cap.textContent = next;
+        cap.classList.remove("is-swap");
+      }, 340);
+    };
+
+    var stop = function () { window.clearTimeout(shotTimer); };
+
+    var queue = function () {
+      stop();
+      if (reduce || loop < 2) return;
+      shotTimer = window.setTimeout(function () {
+        home = (home + 1) % loop;
+        show(home);
+        queue();
+      }, 4600);
+    };
+
+    dots.forEach(function (b, n) {
+      b.addEventListener("click", function () { home = n; show(n); queue(); });
     });
-    document.addEventListener("mouseover", function (e) {
-      var hit = e.target.closest ? e.target.closest("a, button, [data-zoom]") : null;
-      cursor.classList.toggle("is-big", !!hit);
+
+    // Survol d'un burger : la grande photo prend sa place, puis revient.
+    $$(".pick__list a").forEach(function (a) {
+      var n = parseInt(a.getAttribute("data-shot"), 10);
+      var text = a.getAttribute("data-cap") || "";
+      if (isNaN(n) || !shots[n]) return;
+      var enter = function () { stop(); show(n, text); };
+      var leave = function () { show(home); queue(); };
+      a.addEventListener("mouseenter", enter);
+      a.addEventListener("focus", enter);
+      a.addEventListener("mouseleave", leave);
+      a.addEventListener("blur", leave);
     });
-  } else if (cursor) {
-    cursor.remove();
-    cursor = null;
+
+    if (!reduce && shots.length > 1) {
+      // Dérive lente sur la première photo, puis défilement.
+      shots[0].style.transition = "none";
+      shots[0].style.transform = "scale(1.05)";
+      window.requestAnimationFrame(function () {
+        window.requestAnimationFrame(function () {
+          shots[0].style.transition = "";
+          shots[0].style.transform = "";
+        });
+      });
+      queue();
+    }
   }
 
   /* ─────────── Horaires ─────────── */
@@ -360,12 +414,6 @@
         var sp = clamp((winH - sr.top) / (winH + sr.height), 0, 1);
         stripImg.style.transform = "translate3d(0," + -sp * over + "px,0)";
       }
-    }
-
-    if (cursor && cursorOn) {
-      cx += (mx - cx) * 0.2;
-      cy += (my - cy) * 0.2;
-      cursor.style.transform = "translate(" + cx + "px," + cy + "px)";
     }
 
     window.requestAnimationFrame(frame);

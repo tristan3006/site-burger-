@@ -24,7 +24,6 @@
   </div>
 
   <div class="progress" id="progress" aria-hidden="true"></div>
-  <div class="cursor" id="cursor" aria-hidden="true"></div>
 
   <!-- ─────────── En-tête ─────────── -->
   <header class="head" id="head">
@@ -55,11 +54,15 @@
 
     <!-- ─────────── Hero ─────────── -->
     <section class="hero">
-      <div class="wrap">
-        <div class="hero__top">
-          <p class="hero__place">Sucy-en-Brie&nbsp;(94)</p>
-          <p class="hero__live"><span class="live" id="liveDot"></span><span id="liveText">Horaires du jour</span></p>
-        </div>
+
+      <div class="hero__type">
+       <div class="hero__mid">
+        <p class="hero__eyebrow">
+          <span class="live" id="liveDot"></span>
+          <span id="liveText">Horaires du jour</span>
+          <b aria-hidden="true"></b>
+          <span>21 place Sainte-Bernadette, Sucy-en-Brie</span>
+        </p>
 
         <h1 class="hero__word" aria-label="Family'zz">
           <span class="ch"><i>F</i></span><span class="ch"><i>a</i></span><span class="ch"><i>m</i></span><span class="ch"><i>i</i></span><span class="ch"><i>l</i></span><span class="ch"><i>y</i></span><span class="ch ch--em"><i>’</i></span><span class="ch ch--em"><i>z</i></span><span class="ch ch--em"><i>z</i></span>
@@ -80,9 +83,66 @@
             <a class="btn btn--line" data-mag href="#carte">Voir la carte</a>
           </div>
         </div>
+       </div>
 
-        <div class="cue" aria-hidden="true"><span class="cue__line"></span>Défiler</div>
+        <div class="pick">
+          <p class="pick__k">Les plus pris</p>
+          <ul class="pick__list">
+            <li><a href="#carte" data-shot="4" data-cap="Le Smash — double cheddar, oignons caramélisés">
+              <img src="img/plats/smash.jpg" alt="" loading="lazy">
+              <span class="pick__n">Smash</span><i aria-hidden="true"></i><em>9&nbsp;€</em>
+            </a></li>
+            <li><a href="#carte" data-shot="5" data-cap="Le BBQ — bacon, pickles et sauce fumée">
+              <img src="img/plats/bbq.jpg" alt="" loading="lazy">
+              <span class="pick__n">BBQ</span><i aria-hidden="true"></i><em>10&nbsp;€</em>
+            </a></li>
+            <li><a href="#carte" data-shot="6" data-cap="Le Family'zz — bœuf, poulet pané, emmental">
+              <img src="img/plats/familyzz.jpg" alt="" loading="lazy">
+              <span class="pick__n">Family’zz</span><i aria-hidden="true"></i><em>13,50&nbsp;€</em>
+            </a></li>
+          </ul>
+        </div>
       </div>
+
+      <div class="hero__view" id="heroView">
+        <img class="hero__shot is-on" src="img/lieu/burger-main.jpg" alt="Un burger Family'zz tenu à la main" fetchpriority="high">
+        <img class="hero__shot" src="img/lieu/hero-neon.jpg" alt="" aria-hidden="true">
+        <img class="hero__shot" src="img/lieu/frites-photo.jpg" alt="" aria-hidden="true">
+        <img class="hero__shot" src="img/lieu/terrasse.jpg" alt="" aria-hidden="true">
+        <img class="hero__shot" src="img/plats/smash.jpg" alt="" aria-hidden="true" loading="lazy">
+        <img class="hero__shot" src="img/plats/bbq.jpg" alt="" aria-hidden="true" loading="lazy">
+        <img class="hero__shot" src="img/plats/familyzz.jpg" alt="" aria-hidden="true" loading="lazy">
+
+        <div class="hero__cap">
+          <p class="hero__capname" id="heroCap">Le BBQ, bacon et sauce fumée</p>
+          <div class="hero__dots" id="heroDots" role="tablist" aria-label="Visuels">
+            <button type="button" class="is-on" aria-label="Le burger"></button>
+            <button type="button" aria-label="Le néon"></button>
+            <button type="button" aria-label="Les frites"></button>
+            <button type="button" aria-label="La terrasse"></button>
+          </div>
+        </div>
+      </div>
+
+      <ul class="facts">
+        <li>
+          <span class="facts__v"><span data-count="4.9" data-dec="1">0,0</span><i class="star">★</i></span>
+          <span class="facts__k">Note Google</span>
+        </li>
+        <li>
+          <span class="facts__v"><span data-count="12">0</span></span>
+          <span class="facts__k">Burgers</span>
+        </li>
+        <li>
+          <span class="facts__v" id="todayValue">11h30–14h · 18h30–22h</span>
+          <span class="facts__k">Aujourd'hui</span>
+        </li>
+        <li>
+          <span class="facts__v">Offerte</span>
+          <span class="facts__k">Livraison &lt;&nbsp;3&nbsp;km</span>
+        </li>
+      </ul>
+
     </section>
 
     <!-- ─────────── Bandeau défilant ─────────── -->
@@ -98,39 +158,13 @@
       </div>
     </div>
 
-    <!-- ─────────── Photo pleine largeur ─────────── -->
-    <div class="strip" aria-hidden="true">
-      <img src="img/lieu/burgers-planche.jpg" alt="">
-    </div>
-
-    <!-- ─────────── Chiffres ─────────── -->
-    <section class="facts">
-      <div class="wrap">
-        <ul class="facts__list">
-          <li class="rv">
-            <span class="facts__v"><span data-count="4.9" data-dec="1">0,0</span><i class="star">★</i></span>
-            <span class="facts__k">Note Google</span>
-          </li>
-          <li class="rv">
-            <span class="facts__v"><span data-count="12">0</span></span>
-            <span class="facts__k">Burgers à la carte</span>
-          </li>
-          <li class="rv">
-            <span class="facts__v" id="todayValue">11h30–14h · 18h30–22h</span>
-            <span class="facts__k">Aujourd'hui</span>
-          </li>
-          <li class="rv">
-            <span class="facts__v">Livraison offerte</span>
-            <span class="facts__k">Jusqu'à 3 km</span>
-          </li>
-        </ul>
-      </div>
-    </section>
-
     <!-- ─────────── La maison ─────────── -->
     <section class="sec" id="maison">
       <div class="wrap sec__grid">
-        <aside class="sec__side"><p class="label rv">La maison</p></aside>
+        <aside class="sec__side">
+          <p class="label rv">La maison</p>
+          <p class="side__note rv">Ouvert du lundi au samedi, midi et soir. Sur place, en terrasse, à emporter ou livré.</p>
+        </aside>
         <div class="sec__main">
           <h2 class="h2 lines">
             <span><i>Préparé à la minute,</i></span>
@@ -145,6 +179,11 @@
         </div>
       </div>
     </section>
+
+    <!-- ─────────── Photo pleine largeur ─────────── -->
+    <div class="strip" aria-hidden="true">
+      <img src="img/lieu/burgers-planche.jpg" alt="" loading="lazy">
+    </div>
 
     <!-- ─────────── La carte ─────────── -->
     <section class="sec sec--dark" id="carte">
@@ -283,7 +322,10 @@
     <!-- ─────────── Le restaurant ─────────── -->
     <section class="sec" id="lieu">
       <div class="wrap sec__grid">
-        <aside class="sec__side"><p class="label rv">Le restaurant</p></aside>
+        <aside class="sec__side">
+          <p class="label rv">Le restaurant</p>
+          <p class="side__note rv">Une quarantaine de couverts, une terrasse à l'ombre et le café offert le midi.</p>
+        </aside>
         <div class="sec__main">
           <h2 class="h2 lines"><span><i>Le mur végétal,</i></span><span><i>la fresque, les briques.</i></span></h2>
           <p class="lead rv">Venez manger chez nous, en salle ou en terrasse.</p>
@@ -342,7 +384,10 @@
     <!-- ─────────── Nous trouver ─────────── -->
     <section class="sec" id="infos">
       <div class="wrap sec__grid">
-        <aside class="sec__side"><p class="label rv">Nous trouver</p></aside>
+        <aside class="sec__side">
+          <p class="label rv">Nous trouver</p>
+          <p class="side__note rv">À deux pas de l'église Sainte-Bernadette, côté place.</p>
+        </aside>
         <div class="sec__main">
           <h2 class="h2 lines"><span><i>Passez nous voir.</i></span></h2>
 

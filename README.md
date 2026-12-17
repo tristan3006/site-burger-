@@ -16,7 +16,10 @@ Site one-page pour **Family'zz**, restaurant de burgers à Sucy-en-Brie
 - Du mouvement partout, mais discret : révélation d'ouverture (~1,2 s), titres
   qui montent derrière un masque, bandeau braise dont la vitesse suit le
   défilement, rails horizontaux pilotés par le scroll, parallaxe sur la photo
-  pleine largeur, jauge de progression, curseur et boutons magnétiques.
+  pleine largeur, jauge de progression et boutons magnétiques.
+- Le hero est tenu par un panneau photo pleine hauteur : quatre visuels du
+  restaurant qui se succèdent lentement (dérive façon Ken Burns), et qui
+  basculent sur le burger survolé dans la liste « Les plus pris ».
 - Inversion sombre sur la section « La carte » pour faire ressortir les photos.
 - 100 % **HTML/CSS/JS vanilla**, zéro dépendance, mobile d'abord,
   `prefers-reduced-motion` respecté.
@@ -25,11 +28,10 @@ Site one-page pour **Family'zz**, restaurant de burgers à Sucy-en-Brie
 
 | Section | Contenu |
 |---|---|
-| Hero | Nom en très grand, état ouvert/fermé en direct, appeler / voir la carte |
+| Hero | Nom en très grand, état ouvert/fermé en direct, appeler / voir la carte, les trois burgers les plus pris, les chiffres clés, panneau photo |
 | Bandeau | Marquee braise qui réagit au défilement |
-| Photo | Planche de burgers pleine largeur, en parallaxe |
-| Chiffres | Note Google, nombre de burgers, horaires du jour, livraison |
 | La maison | Présentation + 3 points |
+| Photo | Planche de burgers pleine largeur, en parallaxe |
 | La carte | 12 burgers en photos (rail), puis chicken, salades, accompagnements, desserts, menu enfant |
 | Le restaurant | Rail de photos du lieu |
 | Les avis | Rail d'avis Google |
