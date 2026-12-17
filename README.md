@@ -10,11 +10,13 @@ Site one-page pour **Family'zz**, restaurant de burgers à Sucy-en-Brie
 ## Direction artistique — « Braise »
 
 - Crème (`#f4f0e8`), encre (`#141210`), un seul accent braise (`#ef4116`).
-- Trois voix typographiques, chacune à sa place :
-  **Archivo** en largeur expansée (`font-variation-settings: "wdth" 112, "wght" 720`)
-  pour le nom et l'interface, **Instrument Serif** pour les moments éditoriaux
-  (titres de section, baseline du mur, appel final, avis en italique), et
-  **DM Mono** pour les libellés. Apostrophes typographiques partout.
+- Deux voix typographiques, chacune à sa place : **Archivo** (variable) pour
+  le nom en largeur expansée (`"wdth" 112, "wght" 720`), l'interface et les
+  libellés en capitales (`"wdth" 104, "wght" 580`), et **Instrument Serif**
+  pour les moments éditoriaux — titres de section, baseline du mur, appel
+  final, avis en italique, ligne tournante du hero. Aucune police à chasse
+  fixe nulle part. Apostrophes typographiques et chiffres tabulaires sur les
+  prix.
 - Du mouvement partout, mais discret : révélation d'ouverture (~1,2 s), titres
   qui montent derrière un masque, bandeau braise dont la vitesse suit le
   défilement, rails horizontaux pilotés par le scroll, jauge de progression
