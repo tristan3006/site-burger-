@@ -25,6 +25,7 @@
   --disp: "wdth" 112, "wght" 720;
   --disp-2: "wdth" 108, "wght" 640;
   --ease: cubic-bezier(.19, 1, .22, 1);
+  --veil: rgba(24, 20, 17, .58);
   --head-h: 68px;
 }
 
@@ -120,13 +121,12 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(var(--ink-rgb), .3) 0%,
-    rgba(var(--ink-rgb), 0) 34%, rgba(var(--ink-rgb), 0) 62%,
-    rgba(var(--ink-rgb), .42) 100%);
-  transition: opacity .62s var(--ease);
+  background: var(--veil);
+  opacity: 0;
+  transition: opacity .78s var(--ease);
 }
 
-.open.is-back .open__box::after { opacity: 0; }
+.open.is-back .open__box::after { opacity: 1; }
 .open.is-gone { opacity: 0; }
 
 body.open-off .open { display: none; }
@@ -279,104 +279,94 @@ body.open-off .open { display: none; }
 
 /* ─────────── Hero ─────────── */
 
+/* Pas de hauteur forcée : une section calée sur l'écran et pas assez remplie
+   fabrique un trou. Elle prend la hauteur de son contenu, et le bandeau
+   dépasse en bas — c'est ce qui appelle le défilement. */
 .hero {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  min-height: 100svh;
-  padding-top: var(--head-h);
-}
-
-.hero__type {
   display: flex;
   flex-direction: column;
-  padding: clamp(12px, 2vh, 24px) clamp(20px, 5vw, 60px) 0;
+  padding: calc(var(--head-h) + clamp(10px, 1.8vh, 22px)) clamp(20px, 5vw, 60px)
+    clamp(26px, 4vh, 52px);
 }
 
-/* Le bloc de titre reste groupé en haut, les chiffres tiennent le pied. */
-.hero__mid { margin-bottom: auto; }
-
-.hero__eyebrow {
+/* Ligne pratique, en clair : pas de pastille clignotante, pas de capitales
+   espacées — ce sont les tics du gabarit. */
+.hero__now {
   display: flex;
-  align-items: center;
+  align-items: baseline;
   flex-wrap: wrap;
-  gap: 7px 10px;
-  padding-bottom: 14px;
-  border-bottom: 1px solid var(--line);
-  font-variation-settings: var(--label);
-  font-size: .73rem;
-  letter-spacing: .13em;
-  text-transform: uppercase;
+  gap: 2px 10px;
+  font-size: clamp(.84rem, 1.1vw, .95rem);
   color: var(--mute);
 }
 
-.hero__eyebrow b {
-  flex: none;
+.hero__now b {
   width: 3px;
   height: 3px;
   border-radius: 50%;
-  background: var(--line);
+  background: currentColor;
+  opacity: .5;
+  align-self: center;
 }
 
-.live {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--mute);
-  flex: none;
+/* ─────────── Le titre découpé dans la photo ─────────── */
+
+.cut {
+  position: relative;
+  margin-top: clamp(12px, 2.2vh, 28px);
+  /* Calé pour que « BURGERS » aille d'un bord à l'autre de la mesure :
+     le mot le plus long donne l'échelle, le titre n'a plus de marge perdue. */
+  font-size: clamp(3.1rem, 14.6vw, 15rem);
+  font-variation-settings: "wdth" 122, "wght" 800;
+  letter-spacing: -.035em;
+  line-height: .88;
+  text-transform: uppercase;
+  color: var(--ink);
 }
 
-.live.is-open {
-  background: var(--ember);
-  animation: pulse 2.4s ease-out infinite;
+.cut__l { display: block; }
+.cut__l + .cut__l { position: absolute; inset: 0; }
+
+@supports (-webkit-background-clip: text) or (background-clip: text) {
+  .cut { color: transparent; }
+
+  /* Un voile d'encre sur la photo : sans lui, le ciel pâle du cliché rend
+     les lettres illisibles sur la crème. L'ouverture prend le même voile
+     en reculant, pour que la dissolution dans les lettres ne saute pas. */
+  .cut__l {
+    /* Chemin relatif à cette feuille : sans script, le mot garde sa photo. */
+    --img: url("../img/lieu/burger-main.jpg");
+    background-color: #2b2520;
+    background-image: linear-gradient(var(--veil), var(--veil)), var(--img);
+    background-position: 50% 50%;
+    background-size: cover;
+    background-repeat: no-repeat;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .cut__l + .cut__l { opacity: 0; transition: opacity .85s var(--ease); }
+  .cut__l + .cut__l.is-on { opacity: 1; }
 }
 
-@keyframes pulse {
-  0% { box-shadow: 0 0 0 0 rgba(var(--ember-rgb), .55); }
-  70% { box-shadow: 0 0 0 11px rgba(var(--ember-rgb), 0); }
-  100% { box-shadow: 0 0 0 0 rgba(var(--ember-rgb), 0); }
+.cut__cap {
+  margin-top: clamp(10px, 1.4vh, 16px);
+  font-size: clamp(.82rem, 1.05vw, .92rem);
+  color: var(--mute);
+  transition: opacity .3s var(--ease);
 }
 
-/* Le titre n'est pas le nom de la maison — il est déjà en en-tête — mais
-   ce qu'elle fait. Trois lignes qui montent l'une après l'autre. */
-.hero__say {
-  padding-top: clamp(10px, 1.8vh, 20px);
-  font-family: var(--serif);
-  font-weight: 400;
-  font-size: clamp(2.3rem, 9.2vw, 5rem);
-  line-height: 1.04;
-  letter-spacing: -.016em;
-}
+.cut__cap.is-swap { opacity: 0; }
 
-.hero__say span {
-  display: block;
-  overflow: hidden;
-  padding-bottom: .09em;
-  margin-bottom: -.09em;
-}
-
-.hero__say i {
-  display: block;
-  font-style: normal;
-  transform: translateY(108%);
-}
-
-.hero__say em { font-style: italic; color: var(--ember); }
-
-body.intro-done .hero__say i { animation: ch-in 1.05s var(--ease) both; }
-body.intro-done .hero__say span:nth-child(1) i { animation-delay: .04s; }
-body.intro-done .hero__say span:nth-child(2) i { animation-delay: .13s; }
-body.intro-done .hero__say span:nth-child(3) i { animation-delay: .22s; }
-
-@keyframes ch-in { to { transform: none; } }
-
+/* Le texte suit le titre de près : seule la rangée du bas tient la ligne de pli. */
 .hero__base {
-  margin-top: clamp(14px, 2.2vh, 26px);
+  padding-top: clamp(18px, 3.2vh, 40px);
   display: flex;
   flex-direction: column;
   gap: clamp(15px, 2.2vh, 24px);
 }
 
-/* La phrase sous le titre */
 .hero__sub {
   max-width: 44ch;
   font-size: clamp(.96rem, 1.3vw, 1.08rem);
@@ -420,15 +410,15 @@ body.intro-done .hero__say span:nth-child(3) i { animation-delay: .22s; }
 
 /* Best-sellers : trois lignes qui pilotent la grande photo */
 
-.pick { padding-top: clamp(18px, 2.4vh, 32px); }
+.pick { padding-top: clamp(26px, 4.5vh, 56px); }
 
+/* Une étiquette, pas un cartouche : les petites capitales espacées en
+   couleur sont la signature du gabarit. */
 .pick__k {
-  margin-bottom: 8px;
-  font-variation-settings: var(--label);
-  font-size: .66rem;
-  letter-spacing: .15em;
-  text-transform: uppercase;
-  color: var(--ember);
+  margin-bottom: 10px;
+  font-size: .88rem;
+  font-variation-settings: "wdth" 100, "wght" 560;
+  color: var(--mute);
 }
 
 .pick__list a {
@@ -480,140 +470,6 @@ body.intro-done .hero__say span:nth-child(3) i { animation-delay: .22s; }
 .pick__list a:hover img { transform: scale(1.07); }
 
 /* Chiffres, au pied du hero */
-
-.facts {
-  padding: clamp(18px, 2.6vh, 30px) clamp(20px, 5vw, 60px) clamp(18px, 2.6vh, 30px);
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(14px, 2.2vh, 24px) clamp(18px, 2vw, 30px);
-}
-
-.facts li {
-  padding-top: 11px;
-  border-top: 1px solid var(--line);
-}
-
-.facts__v {
-  display: flex;
-  align-items: baseline;
-  gap: .1em;
-  font-size: clamp(1.45rem, 4.6vw, 2.1rem);
-  font-variation-settings: var(--disp-2);
-  letter-spacing: -.04em;
-  line-height: 1.05;
-}
-
-.facts li:nth-child(3) .facts__v {
-  font-size: clamp(.92rem, 2.6vw, 1.08rem);
-  font-variation-settings: normal;
-  font-weight: 500;
-  letter-spacing: -.01em;
-  line-height: 1.35;
-}
-
-.star { font-style: normal; color: var(--ember); font-size: .5em; }
-
-.facts__k {
-  display: block;
-  margin-top: 9px;
-  font-variation-settings: var(--label);
-  font-size: .66rem;
-  letter-spacing: .14em;
-  text-transform: uppercase;
-  color: var(--mute);
-}
-
-/* ─────────── Hero : le panneau photo ─────────── */
-
-.hero__view {
-  position: relative;
-  overflow: hidden;
-  background: var(--ink);
-  aspect-ratio: 4 / 3;
-  max-height: 46svh;
-  clip-path: inset(0 0 100% 0);
-}
-
-/* Le panneau finit de s'ouvrir avant que la photo d'ouverture ne s'efface. */
-body.intro-done .hero__view { animation: view-in .9s var(--ease) .08s both; }
-
-/* Pendant l'ouverture, le panneau est nu : il doit être le jumeau exact de
-   la photo qui recule. Légende et dégradé arrivent après, dernier temps. */
-body.open-run .hero__view::after,
-body.open-run .hero__cap { opacity: 0; }
-
-body.open-run.open-off .hero__view::after,
-body.open-run.open-off .hero__cap {
-  opacity: 1;
-  transition: opacity .55s var(--ease);
-}
-
-@keyframes view-in { to { clip-path: inset(0 0 0 0); } }
-
-.hero__shot {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  opacity: 0;
-  transform: scale(1.05);
-  transition: opacity 1.05s var(--ease), transform 1.05s var(--ease);
-}
-
-.hero__shot.is-on {
-  z-index: 2;
-  opacity: 1;
-  transform: scale(1);
-  transition: opacity 1.05s var(--ease), transform 8s linear;
-}
-
-.hero__view::after {
-  content: "";
-  position: absolute;
-  inset: auto 0 0;
-  z-index: 3;
-  height: 46%;
-  background: linear-gradient(to top, rgba(20, 18, 16, .74), rgba(20, 18, 16, 0));
-  pointer-events: none;
-}
-
-.hero__cap {
-  position: absolute;
-  z-index: 4;
-  left: clamp(18px, 2.2vw, 30px);
-  right: clamp(18px, 2.2vw, 30px);
-  bottom: clamp(16px, 2.4vh, 26px);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 18px;
-  color: var(--bone);
-}
-
-.hero__capname {
-  font-variation-settings: var(--label);
-  font-size: .68rem;
-  letter-spacing: .14em;
-  line-height: 1.4;
-  text-transform: uppercase;
-  transition: opacity .35s var(--ease);
-}
-
-.hero__capname.is-swap { opacity: 0; }
-
-.hero__dots { display: flex; flex: none; gap: 6px; }
-
-.hero__dots button {
-  width: 9px;
-  height: 9px;
-  border-radius: 999px;
-  background: rgba(var(--bone-rgb), .42);
-  transition: width .5s var(--ease), background .5s var(--ease);
-}
-
-.hero__dots button:hover { background: rgba(var(--bone-rgb), .72); }
-.hero__dots button.is-on { width: 28px; background: var(--ember); }
 
 /* ─────────── Boutons ─────────── */
 
@@ -699,11 +555,10 @@ body.open-run.open-off .hero__cap {
   gap: clamp(26px, 4vw, 44px);
 }
 
+/* Une étiquette se lit, elle ne se crie pas : casse normale, chasse normale. */
 .label {
   font-variation-settings: var(--label);
-  font-size: .73rem;
-  letter-spacing: .15em;
-  text-transform: uppercase;
+  font-size: .88rem;
   color: var(--ember);
 }
 
@@ -868,9 +723,7 @@ body.open-run.open-off .hero__cap {
 
 .wall__k {
   font-variation-settings: var(--label);
-  font-size: clamp(.64rem, 1.45vw, .72rem);
-  letter-spacing: .16em;
-  text-transform: uppercase;
+  font-size: clamp(.78rem, 1.6vw, .88rem);
   color: rgba(var(--bone-rgb), .62);
 }
 
@@ -1018,9 +871,7 @@ body.open-run.open-off .hero__cap {
 .shot figcaption {
   margin-top: 12px;
   font-variation-settings: var(--label);
-  font-size: .69rem;
-  letter-spacing: .13em;
-  text-transform: uppercase;
+  font-size: .86rem;
   color: var(--mute);
 }
 
@@ -1035,9 +886,7 @@ body.open-run.open-off .hero__cap {
 
 .carte__k {
   font-variation-settings: var(--label);
-  font-size: .73rem;
-  letter-spacing: .15em;
-  text-transform: uppercase;
+  font-size: .88rem;
   color: var(--ember);
 }
 
@@ -1122,11 +971,9 @@ body.open-run.open-off .hero__cap {
 .carte__list li.is-star .carte__n::after {
   content: "signature";
   margin-left: 10px;
-  font-size: .58rem;
+  font-size: .72rem;
   font-variation-settings: var(--label);
-  letter-spacing: .14em;
-  text-transform: uppercase;
-  vertical-align: .22em;
+  vertical-align: .2em;
   color: rgba(var(--ember-rgb), .78);
 }
 
@@ -1172,9 +1019,7 @@ body.open-run.open-off .hero__cap {
   margin-bottom: 6px;
   border-bottom: 1px solid rgba(var(--bone-rgb), .2);
   font-variation-settings: var(--label);
-  font-size: .69rem;
-  letter-spacing: .14em;
-  text-transform: uppercase;
+  font-size: .88rem;
   color: var(--ember);
 }
 
@@ -1237,9 +1082,7 @@ body.open-run.open-off .hero__cap {
 .avis__score em {
   font-style: normal;
   font-variation-settings: var(--label);
-  font-size: .71rem;
-  letter-spacing: .13em;
-  text-transform: uppercase;
+  font-size: .88rem;
   color: var(--mute);
 }
 
@@ -1263,9 +1106,7 @@ body.open-run.open-off .hero__cap {
 .quote figcaption {
   margin-top: 16px;
   font-variation-settings: var(--label);
-  font-size: .69rem;
-  letter-spacing: .13em;
-  text-transform: uppercase;
+  font-size: .86rem;
   color: var(--mute);
 }
 
@@ -1293,9 +1134,7 @@ body.open-run.open-off .hero__cap {
   margin-bottom: 18px;
   border-bottom: 1px solid var(--line);
   font-variation-settings: var(--label);
-  font-size: .71rem;
-  letter-spacing: .14em;
-  text-transform: uppercase;
+  font-size: .9rem;
   color: var(--mute);
 }
 
@@ -1366,9 +1205,7 @@ body.open-run.open-off .hero__cap {
 
 .end__label {
   font-variation-settings: var(--label);
-  font-size: .74rem;
-  letter-spacing: .15em;
-  text-transform: uppercase;
+  font-size: .9rem;
   color: var(--ember);
 }
 
@@ -1483,7 +1320,16 @@ body.open-run.open-off .hero__cap {
 /* ─────────── Petits écrans ─────────── */
 
 @media (max-width: 619px) {
-  .hero__eyebrow b { display: none; }
+  /* Chasse resserrée : à largeur de colonne égale, les lettres grandissent
+     d'un tiers — sans quoi la photo dans le mot ne se lit plus. */
+  .cut {
+    font-variation-settings: "wdth" 96, "wght" 800;
+    font-size: clamp(3.4rem, 17.6vw, 6rem);
+    letter-spacing: -.03em;
+  }
+  .hero__now { display: block; }
+  .hero__now b { display: none; }
+  .hero__now span:last-child { display: block; margin-top: 3px; }
 }
 
 @media (max-width: 519px) {
@@ -1495,17 +1341,12 @@ body.open-run.open-off .hero__cap {
 
 /* ─────────── Grands écrans ─────────── */
 
-@media (min-width: 620px) {
-  .facts { grid-template-columns: repeat(5, minmax(0, 1fr)); }
-  .facts li:nth-child(3) { grid-column: span 2; }
-}
-
 @media (min-width: 720px) {
   .points { grid-template-columns: repeat(3, 1fr); column-gap: 32px; }
   .points li { padding-top: 20px; }
   .plus { grid-template-columns: repeat(2, 1fr); column-gap: clamp(28px, 4vw, 54px); }
   .infos { grid-template-columns: 1fr 1fr; }
-  .hero__sub { flex: 1 1 auto; min-width: 22ch; max-width: 40ch; }
+  .hero__sub { flex: 1 1 auto; min-width: 22ch; max-width: 46ch; }
   .hero__base {
     flex-direction: row;
     flex-wrap: wrap;
@@ -1513,7 +1354,9 @@ body.open-run.open-off .hero__cap {
     justify-content: space-between;
     gap: 22px 30px;
   }
-  .hero__view { aspect-ratio: 16 / 9; max-height: 52svh; }
+  .pick__list { display: grid; grid-template-columns: repeat(3, 1fr);
+    column-gap: clamp(20px, 3vw, 44px); }
+  .pick__list li:last-child a { border-bottom: 0; }
 }
 
 @media (min-width: 900px) {
@@ -1528,16 +1371,6 @@ body.open-run.open-off .hero__cap {
   .avis__head .label { grid-row: span 2; }
   .avis__score { margin-top: 0; }
 
-  .hero {
-    min-height: 84svh;
-    grid-template-columns: minmax(0, 1fr) clamp(320px, 40vw, 660px);
-    grid-template-rows: 1fr auto;
-    grid-template-areas: "type view" "facts view";
-  }
-  .hero__type { grid-area: type; }
-  .hero__view { grid-area: view; aspect-ratio: auto; max-height: none; }
-  .facts { grid-area: facts; }
-  .hero__say { font-size: clamp(2.9rem, 5.1vw, 5.5rem); }
 }
 
 /* ─────────── Mouvement réduit ─────────── */
@@ -1550,6 +1383,5 @@ body.open-run.open-off .hero__cap {
     transition-duration: .001s !important;
   }
   .rv { opacity: 1; transform: none; }
-  .lines i, .hero__say i { transform: none; }
-  .hero__view { clip-path: none; }
+  .lines i { transform: none; }
 }

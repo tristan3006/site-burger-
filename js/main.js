@@ -49,7 +49,7 @@
   }
 
   function pullBack() {
-    var view = $("#heroView");
+    var view = $("#cut");
     var nw = openImg.naturalWidth;
     var nh = openImg.naturalHeight;
     if (!view || !nw || !nh) { dropOpen(); return; }
@@ -243,82 +243,72 @@
     });
   }
 
-  /* ─────────── Hero : le panneau photo ─────────── */
+  /* ─────────── Le titre découpé dans la photo ───────────
+     Deux couches du même mot se relaient : on charge la photo sur la
+     couche cachée, puis on la fait apparaître. Le changement se fond,
+     et les lettres restent les seules fenêtres sur l'image. */
 
-  var heroView = $("#heroView");
+  var cut = $("#cut");
+  if (cut) {
+    var cutA = $("#cutA"), cutB = $("#cutB"), cutCap = $("#heroCap");
+    var onTop = false, cutTimer = null, cutHome = 0, cutAt = 0;
 
-  if (heroView) {
-    var shots = $$("#heroView .hero__shot");
-    var dots = $$("#heroDots button");
-    var cap = $("#heroCap");
-    var CAPS = [
-      "Un burger Family’zz, en main",
-      "Le mur végétal et son néon",
-      "Les frites, coupées sur place",
-      "La terrasse, à l'ombre"
-    ];
-    // Les premières photos tournent toutes seules ; les suivantes
-    // n'apparaissent qu'au survol d'un burger de la liste.
-    var loop = dots.length || shots.length;
-    var si = 0, home = 0, shotTimer = null;
+    var SHOTS = (cut.getAttribute("data-shots") || "").split("\n")
+      .map(function (l) { return l.trim(); })
+      .filter(Boolean)
+      .map(function (l) { var i = l.indexOf("|"); return { src: l.slice(0, i), cap: l.slice(i + 1) }; });
 
-    var show = function (n, text) {
-      if (!shots[n] || n === si) return;
-      shots[si].classList.remove("is-on");
-      if (dots[si]) dots[si].classList.remove("is-on");
-      si = n;
-      shots[si].classList.add("is-on");
-      if (dots[si]) dots[si].classList.add("is-on");
-      if (!cap) return;
-      var next = text || CAPS[n] || "";
-      cap.classList.add("is-swap");
+    /* On précharge : une photo qui arrive en retard ferait clignoter le mot. */
+    SHOTS.forEach(function (s) { var i = new Image(); i.src = s.src; });
+
+    /* Une url() passée par propriété personnalisée se résout depuis la
+       feuille de style, pas depuis la page : on la rend absolue. */
+    function cssUrl(src) {
+      return 'url("' + new URL(src, document.baseURI).href + '")';
+    }
+
+    function paint(src, cap) {
+      if (!src) return;
+      var css = cssUrl(src);
+      if (onTop) { cutA.style.setProperty("--img", css); cutB.classList.remove("is-on"); }
+      else { cutB.style.setProperty("--img", css); cutB.classList.add("is-on"); }
+      onTop = !onTop;
+      if (!cutCap || cap == null) return;
+      cutCap.classList.add("is-swap");
       window.setTimeout(function () {
-        cap.textContent = next;
-        cap.classList.remove("is-swap");
-      }, 340);
+        cutCap.textContent = cap;
+        cutCap.classList.remove("is-swap");
+      }, 300);
+    }
+
+    if (SHOTS[0]) cutA.style.setProperty("--img", cssUrl(SHOTS[0].src));
+
+    var stopCut = function () { window.clearTimeout(cutTimer); };
+
+    var queueCut = function () {
+      stopCut();
+      if (reduce || SHOTS.length < 2) return;
+      cutTimer = window.setTimeout(function () {
+        cutHome = (cutHome + 1) % SHOTS.length;
+        cutAt = cutHome;
+        paint(SHOTS[cutHome].src, SHOTS[cutHome].cap);
+        queueCut();
+      }, 5200);
     };
 
-    var stop = function () { window.clearTimeout(shotTimer); };
+    queueCut();
 
-    var queue = function () {
-      stop();
-      if (reduce || loop < 2) return;
-      shotTimer = window.setTimeout(function () {
-        home = (home + 1) % loop;
-        show(home);
-        queue();
-      }, 4600);
-    };
-
-    dots.forEach(function (b, n) {
-      b.addEventListener("click", function () { home = n; show(n); queue(); });
-    });
-
-    // Survol d'un burger : la grande photo prend sa place, puis revient.
+    /* Survoler un best-seller remplit le titre de ce burger-là. */
     $$(".pick__list a").forEach(function (a) {
-      var n = parseInt(a.getAttribute("data-shot"), 10);
-      var text = a.getAttribute("data-cap") || "";
-      if (isNaN(n) || !shots[n]) return;
-      var enter = function () { stop(); show(n, text); };
-      var leave = function () { show(home); queue(); };
+      var src = a.getAttribute("data-img");
+      var cap = a.getAttribute("data-cap");
+      var enter = function () { stopCut(); cutAt = -1; paint(src, cap); };
+      var leave = function () { cutAt = cutHome; paint(SHOTS[cutHome].src, SHOTS[cutHome].cap); queueCut(); };
       a.addEventListener("mouseenter", enter);
       a.addEventListener("focus", enter);
       a.addEventListener("mouseleave", leave);
       a.addEventListener("blur", leave);
     });
-
-    if (!reduce && shots.length > 1) {
-      // Dérive lente sur la première photo, puis défilement.
-      shots[0].style.transition = "none";
-      shots[0].style.transform = "scale(1.05)";
-      window.requestAnimationFrame(function () {
-        window.requestAnimationFrame(function () {
-          shots[0].style.transition = "";
-          shots[0].style.transform = "";
-        });
-      });
-      queue();
-    }
   }
 
   /* ─────────── Horaires ─────────── */

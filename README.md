@@ -11,29 +11,38 @@ Site one-page pour **Family'zz**, restaurant de burgers à Sucy-en-Brie
 
 - Crème (`#f4f0e8`), encre (`#141210`), un seul accent braise (`#ef4116`).
 - Deux voix typographiques, chacune à sa place : **Archivo** (variable) pour
-  le nom en largeur expansée (`"wdth" 112, "wght" 720`), l'interface et les
-  libellés en capitales (`"wdth" 104, "wght" 580`), et **Instrument Serif**
-  pour les moments éditoriaux — titres de section, baseline du mur, appel
-  final, avis en italique, ligne tournante du hero. Aucune police à chasse
-  fixe nulle part. Apostrophes typographiques et chiffres tabulaires sur les
-  prix.
-- **L'arrivée : pas d'écran de chargement.** On tombe d'emblée sur une photo
-  plein cadre du burger, comme une couverture, et c'est elle qui recule — en
-  1,3 s — pour aller se poser très exactement dans le panneau du hero, pendant
-  que la page se compose derrière. Ni logo centré, ni barre de progression, ni
-  fond noir. Techniquement : une fenêtre `clip-path` qui se referme sur le
-  rectangle du panneau et l'image qui glisse vers le cadrage de ce panneau,
-  les deux calculés à partir des géométries réelles mesurées au chargement —
-  la bascule sur la vraie photo ne se voit pas (décalage nul vérifié de 360 à
-  1440 px). Le panneau arrive nu : légende et dégradé ne montent qu'après,
-  dernier temps de l'arrivée. Si la photo tarde, si l'écran bouge ou si l'on
-  scrolle, l'ouverture s'efface au lieu de s'entêter.
-- **Le titre n'est pas le logo.** Le nom est déjà en en-tête : le hero dit ce
-  que fait la maison — « Le bœuf, haché ici. Le pain, du boulanger. Les sauces,
-  *maison*. » — en Instrument Serif, trois lignes qui montent l'une après
-  l'autre. Pas de phrase à mot tournant, et un seul bouton plein suivi d'un
-  lien qui reste un lien : le nom géant, la baseline qui tourne et les deux
-  pastilles jumelles sont la signature du gabarit généré.
+  le titre en largeur expansée, l'interface et les libellés, et **Instrument
+  Serif** pour les moments éditoriaux — titres de section, baseline du mur,
+  appel final, avis en italique. Aucune police à chasse fixe nulle part.
+  Apostrophes typographiques et chiffres tabulaires sur les prix.
+- **Pas de petites capitales espacées en couleur.** Les onze étiquettes du
+  site (« Les avis », « Accompagnements », « Best-sellers »…) sont en casse
+  et chasse normales, à ~14 px : le cartouche minuscule, tracké et orange est
+  la signature du gabarit généré. Les seules capitales qui restent sont du
+  très grand titre, où elles sont un choix et non un réflexe.
+- **Le titre est découpé dans la photo.** « BURGERS MAISON » en Archivo très
+  expansée (`"wdth" 122, "wght" 800`), mais les lettres ne sont pas de
+  l'encre : ce sont des fenêtres sur la nourriture. Une seule photo traverse
+  les deux lignes en `background-clip: text`, voilée d'encre à 58 % pour que
+  le mot reste lisible sur le crème. Elle change toutes les 5,2 s, et
+  **survoler un best-seller remplit le titre de ce burger-là** — la légende
+  dessous suit. Le mot est calé pour aller d'un bord à l'autre de la mesure
+  (94–99 % vérifiés de 320 à 1920 px) : plus de marge perdue à droite.
+- **L'arrivée se résout dans les lettres.** Pas d'écran de chargement : on
+  tombe d'emblée sur la photo plein cadre, comme une couverture, et c'est elle
+  qui recule — en 1,1 s — jusqu'au rectangle exact du titre, où elle se
+  dissout en ne laissant que les lettres remplies. Ni logo centré, ni barre de
+  progression, ni fond noir. Techniquement : une fenêtre `clip-path` qui se
+  referme sur le rectangle du `h1` et l'image qui glisse vers le cadrage de ce
+  rectangle, les deux calculés à partir des géométries réelles mesurées au
+  chargement — **décalage nul vérifié à 390, 768 et 1440 px**. Si la photo
+  tarde, si l'écran bouge ou si l'on scrolle, l'ouverture s'efface au lieu de
+  s'entêter. Sans JavaScript, le titre garde sa photo (chemin posé en CSS) et
+  la page est entièrement lisible.
+- **Aucune hauteur forcée sur le hero.** Une section calée sur `100svh` et pas
+  assez remplie fabrique un trou au milieu ; elle prend donc la hauteur de son
+  contenu (649–845 px sur un écran de 900), et le bandeau braise dépasse
+  toujours en bas — c'est lui qui appelle le défilement.
 - Du mouvement partout, mais discret : titres qui montent derrière un masque,
   bandeau braise dont la vitesse suit le défilement, rails horizontaux pilotés
   par le scroll, jauge de progression et boutons magnétiques.
@@ -48,9 +57,6 @@ Site one-page pour **Family'zz**, restaurant de burgers à Sucy-en-Brie
   L'irrégularité (largeurs, décalages, vitesses) est entièrement portée par la
   mise en page, qui ne coûte rien à l'animation — une inclinaison du mur,
   essayée d'abord, coûtait 1,7 ms par frame et a donc été abandonnée.
-- Le hero est tenu par un panneau photo pleine hauteur : quatre visuels du
-  restaurant qui se succèdent lentement (dérive façon Ken Burns), et qui
-  basculent sur le burger survolé dans la liste « Best-sellers ».
 - Inversion sombre sur la section « La carte » pour faire ressortir les photos.
   Le rail donne l'appétit, la **carte complète** juste en dessous donne la
   lisibilité : les douze burgers numérotés sur deux colonnes, composition et
@@ -63,7 +69,7 @@ Site one-page pour **Family'zz**, restaurant de burgers à Sucy-en-Brie
 
 | Section | Contenu |
 |---|---|
-| Hero | Ce que fait la maison en trois lignes, état ouvert/fermé en direct, appeler / voir la carte, les trois best-sellers, les chiffres clés, panneau photo |
+| Hero | Horaires du jour et adresse sur une ligne, le titre découpé dans la photo, appeler / voir la carte, les trois best-sellers qui pilotent la photo du titre |
 | Bandeau | Marquee braise qui réagit au défilement |
 | La maison | Présentation + 3 points |
 | Le mur | Plein écran : 24 photos défilent en 6 colonnes inégales derrière la baseline (défilement figé si le mouvement est réduit) |

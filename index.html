@@ -21,8 +21,7 @@
   <noscript><style>
     .open { display: none; }
     .rv, .wall__col { opacity: 1; transform: none; }
-    .hero__say i, .lines i { transform: none; }
-    .hero__view { clip-path: none; }
+    .lines i { transform: none; }
   </style></noscript>
 
   <!-- ─────────── Ouverture : la photo recule à sa place ─────────── -->
@@ -65,88 +64,49 @@
     <!-- ─────────── Hero ─────────── -->
     <section class="hero">
 
-      <div class="hero__type">
-       <div class="hero__mid">
-        <p class="hero__eyebrow">
-          <span class="live" id="liveDot"></span>
-          <span id="liveText">Horaires du jour</span>
-          <b aria-hidden="true"></b>
-          <span>21 place Sainte-Bernadette, Sucy-en-Brie</span>
-        </p>
+      <p class="hero__now">
+        <span id="liveText">Horaires du jour</span>
+        <b aria-hidden="true"></b>
+        <span>21 place Sainte-Bernadette, Sucy-en-Brie</span>
+      </p>
 
-        <h1 class="hero__say">
-          <span><i>Le bœuf, haché ici.</i></span>
-          <span><i>Le pain, du boulanger.</i></span>
-          <span><i>Les sauces, <em>maison</em>.</i></span>
-        </h1>
+      <!-- Le titre est découpé dans la photo : les lettres sont des fenêtres. -->
+      <h1 class="cut" id="cut" aria-label="Family’zz, burgers maison à Sucy-en-Brie"
+        data-shots="img/lieu/burger-main.jpg|Un burger Family’zz, en main
+          img/lieu/hero-neon.jpg|Le mur végétal et son néon
+          img/lieu/frites-photo.jpg|Les frites, coupées sur place
+          img/lieu/terrasse.jpg|La terrasse, à l’ombre">
+        <span class="cut__l" id="cutA" aria-hidden="true">Burgers maison</span>
+        <span class="cut__l" id="cutB" aria-hidden="true">Burgers maison</span>
+      </h1>
+      <p class="cut__cap" id="heroCap" aria-live="polite">Un burger Family’zz, en main</p>
 
-        <div class="hero__base">
-          <p class="hero__sub">Douze burgers, servis midi et soir à Sucy-en-Brie.
-            Viandes françaises et café offert le midi.</p>
-          <div class="hero__act">
-            <a class="btn btn--solid" data-mag href="tel:+33145907624">Appeler pour commander</a>
-            <a class="go" href="#carte">Voir la carte <i aria-hidden="true">→</i></a>
-          </div>
-        </div>
-       </div>
-
-        <div class="pick">
-          <p class="pick__k">Best-sellers</p>
-          <ul class="pick__list">
-            <li><a href="#carte" data-shot="4" data-cap="Le Smash — double cheddar, oignons caramélisés">
-              <img src="img/plats/smash.jpg" alt="" loading="lazy">
-              <span class="pick__n">Smash</span><i aria-hidden="true"></i><em>9&nbsp;€</em>
-            </a></li>
-            <li><a href="#carte" data-shot="5" data-cap="Le BBQ — bacon, pickles et sauce fumée">
-              <img src="img/plats/bbq.jpg" alt="" loading="lazy">
-              <span class="pick__n">BBQ</span><i aria-hidden="true"></i><em>10&nbsp;€</em>
-            </a></li>
-            <li><a href="#carte" data-shot="6" data-cap="Le Family’zz — bœuf, poulet pané, emmental">
-              <img src="img/plats/familyzz.jpg" alt="" loading="lazy">
-              <span class="pick__n">Family’zz</span><i aria-hidden="true"></i><em>13,50&nbsp;€</em>
-            </a></li>
-          </ul>
+      <div class="hero__base">
+        <p class="hero__sub">Douze burgers, servis midi et soir. Viandes françaises,
+          pain du boulanger, et le café offert le midi.</p>
+        <div class="hero__act">
+          <a class="btn btn--solid" data-mag href="tel:+33145907624">Appeler pour commander</a>
+          <a class="go" href="#carte">Voir la carte <i aria-hidden="true">→</i></a>
         </div>
       </div>
 
-      <div class="hero__view" id="heroView">
-        <img class="hero__shot is-on" src="img/lieu/burger-main.jpg" alt="Un burger Family’zz tenu à la main" fetchpriority="high">
-        <img class="hero__shot" src="img/lieu/hero-neon.jpg" alt="" aria-hidden="true">
-        <img class="hero__shot" src="img/lieu/frites-photo.jpg" alt="" aria-hidden="true">
-        <img class="hero__shot" src="img/lieu/terrasse.jpg" alt="" aria-hidden="true">
-        <img class="hero__shot" src="img/plats/smash.jpg" alt="" aria-hidden="true" loading="lazy">
-        <img class="hero__shot" src="img/plats/bbq.jpg" alt="" aria-hidden="true" loading="lazy">
-        <img class="hero__shot" src="img/plats/familyzz.jpg" alt="" aria-hidden="true" loading="lazy">
-
-        <div class="hero__cap">
-          <p class="hero__capname" id="heroCap">Un burger Family’zz, en main</p>
-          <div class="hero__dots" id="heroDots" role="tablist" aria-label="Visuels">
-            <button type="button" class="is-on" aria-label="Le burger"></button>
-            <button type="button" aria-label="Le néon"></button>
-            <button type="button" aria-label="Les frites"></button>
-            <button type="button" aria-label="La terrasse"></button>
-          </div>
-        </div>
+      <div class="pick">
+        <p class="pick__k">Best-sellers</p>
+        <ul class="pick__list">
+          <li><a href="#carte" data-img="img/plats/smash.jpg" data-cap="Le Smash — double cheddar, oignons caramélisés">
+            <img src="img/plats/smash.jpg" alt="" loading="lazy">
+            <span class="pick__n">Smash</span><i aria-hidden="true"></i><em>9&nbsp;€</em>
+          </a></li>
+          <li><a href="#carte" data-img="img/plats/bbq.jpg" data-cap="Le BBQ — bacon, pickles et sauce fumée">
+            <img src="img/plats/bbq.jpg" alt="" loading="lazy">
+            <span class="pick__n">BBQ</span><i aria-hidden="true"></i><em>10&nbsp;€</em>
+          </a></li>
+          <li><a href="#carte" data-img="img/plats/familyzz.jpg" data-cap="Le Family’zz — bœuf, poulet pané, emmental">
+            <img src="img/plats/familyzz.jpg" alt="" loading="lazy">
+            <span class="pick__n">Family’zz</span><i aria-hidden="true"></i><em>13,50&nbsp;€</em>
+          </a></li>
+        </ul>
       </div>
-
-      <ul class="facts">
-        <li>
-          <span class="facts__v"><span data-count="4.9" data-dec="1">4,9</span><i class="star">★</i></span>
-          <span class="facts__k">Note Google</span>
-        </li>
-        <li>
-          <span class="facts__v"><span data-count="12">12</span></span>
-          <span class="facts__k">Burgers</span>
-        </li>
-        <li>
-          <span class="facts__v" id="todayValue">11h30–14h · 18h30–22h</span>
-          <span class="facts__k">Aujourd’hui</span>
-        </li>
-        <li>
-          <span class="facts__v">Offerte</span>
-          <span class="facts__k">Livraison &lt;&nbsp;3&nbsp;km</span>
-        </li>
-      </ul>
 
     </section>
 
