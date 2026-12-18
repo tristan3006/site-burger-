@@ -76,58 +76,62 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 
 /* ─────────── Ouverture ─────────── */
 
-.intro {
+/* Pas d'écran de chargement : on arrive sur la photo en plein cadre,
+   puis elle recule très exactement à sa place dans le hero. La fenêtre
+   (clip-path) et l'image (transform) convergent vers le panneau, si bien
+   que la bascule sur la vraie photo est invisible. */
+
+.open {
   position: fixed;
   inset: 0;
   z-index: 200;
-  background: var(--ink);
-  display: grid;
-  place-items: center;
-  transition: transform .75s var(--ease), visibility .75s;
+  pointer-events: none;
+  transition: opacity .18s linear;
 }
 
-.intro__word {
-  font-size: clamp(2rem, 7vw, 3.2rem);
-  font-variation-settings: var(--disp);
-  letter-spacing: -.04em;
-  color: var(--bone);
-  opacity: 0;
-  transform: translateY(16px);
-}
-
-.intro__word em { font-style: normal; color: var(--ember); }
-
-.intro__bar {
+.open__box {
   position: absolute;
-  left: 50%;
-  bottom: clamp(50px, 14vh, 110px);
-  width: clamp(120px, 20vw, 220px);
-  height: 2px;
-  transform: translateX(-50%);
-  background: rgba(var(--bone-rgb), .18);
+  inset: 0;
   overflow: hidden;
+  background: var(--bone);
+  clip-path: inset(0 0 0 0);
+  transition: clip-path .84s var(--ease);
+  will-change: clip-path;
 }
 
-.intro__bar::after {
+/* Avant le calcul, un simple « cover ». Le script lui donne ensuite sa
+   géométrie exacte : object-fit rogne sur la boîte, et la boîte rétrécit
+   avec la transformation — le cadrage se serait refermé avec elle. */
+.open__img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  transform-origin: 0 0;
+  transition: transform .84s var(--ease);
+}
+
+/* Un voile d'encre très léger en bas : la photo se lit comme une
+   photographie, pas comme un fond d'écran. Il s'efface avec le recul. */
+.open__box::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: var(--ember);
-  transform: scaleX(0);
-  transform-origin: left;
+  background: linear-gradient(180deg, rgba(var(--ink-rgb), .3) 0%,
+    rgba(var(--ink-rgb), 0) 34%, rgba(var(--ink-rgb), 0) 62%,
+    rgba(var(--ink-rgb), .42) 100%);
+  transition: opacity .62s var(--ease);
 }
 
-.intro.is-play .intro__word { animation: intro-word .6s var(--ease) forwards; }
-.intro.is-play .intro__bar::after { animation: intro-bar .95s cubic-bezier(.4, 0, .2, 1) forwards; }
+.open.is-back .open__box::after { opacity: 0; }
+.open.is-gone { opacity: 0; }
 
-@keyframes intro-word { to { opacity: 1; transform: none; } }
-@keyframes intro-bar { to { transform: scaleX(1); } }
+body.open-off .open { display: none; }
 
-body.intro-done .intro {
-  transform: translateY(-101%);
-  visibility: hidden;
-  pointer-events: none;
-}
+@media (prefers-reduced-motion: reduce) { .open { display: none; } }
 
 /* ─────────── Jauge de lecture ─────────── */
 
@@ -532,7 +536,19 @@ body.intro-done .ch:nth-child(9) i { animation-delay: .44s; }
   clip-path: inset(0 0 100% 0);
 }
 
-body.intro-done .hero__view { animation: view-in 1.1s var(--ease) .2s both; }
+/* Le panneau finit de s'ouvrir avant que la photo d'ouverture ne s'efface. */
+body.intro-done .hero__view { animation: view-in .9s var(--ease) .08s both; }
+
+/* Pendant l'ouverture, le panneau est nu : il doit être le jumeau exact de
+   la photo qui recule. Légende et dégradé arrivent après, dernier temps. */
+body.open-run .hero__view::after,
+body.open-run .hero__cap { opacity: 0; }
+
+body.open-run.open-off .hero__view::after,
+body.open-run.open-off .hero__cap {
+  opacity: 1;
+  transition: opacity .55s var(--ease);
+}
 
 @keyframes view-in { to { clip-path: inset(0 0 0 0); } }
 

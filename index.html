@@ -17,10 +17,20 @@
 </head>
 <body>
 
-  <!-- ─────────── Ouverture ─────────── -->
-  <div class="intro" id="intro" aria-hidden="true">
-    <span class="intro__word">Family<em>’zz</em></span>
-    <span class="intro__bar"></span>
+  <!-- Sans script, rien ne se révèle : tout est posé d'emblée. -->
+  <noscript><style>
+    .open { display: none; }
+    .rv, .wall__col { opacity: 1; transform: none; }
+    .ch i, .lines i { transform: none; }
+    .hero__view { clip-path: none; }
+  </style></noscript>
+
+  <!-- ─────────── Ouverture : la photo recule à sa place ─────────── -->
+  <div class="open" id="open" aria-hidden="true">
+    <div class="open__box" id="openBox">
+      <img class="open__img" id="openImg" src="img/lieu/burger-main.jpg" alt=""
+        fetchpriority="high" decoding="async">
+    </div>
   </div>
 
   <div class="progress" id="progress" aria-hidden="true"></div>
@@ -114,7 +124,7 @@
         <img class="hero__shot" src="img/plats/familyzz.jpg" alt="" aria-hidden="true" loading="lazy">
 
         <div class="hero__cap">
-          <p class="hero__capname" id="heroCap">Le BBQ, bacon et sauce fumée</p>
+          <p class="hero__capname" id="heroCap">Un burger Family’zz, en main</p>
           <div class="hero__dots" id="heroDots" role="tablist" aria-label="Visuels">
             <button type="button" class="is-on" aria-label="Le burger"></button>
             <button type="button" aria-label="Le néon"></button>
@@ -126,11 +136,11 @@
 
       <ul class="facts">
         <li>
-          <span class="facts__v"><span data-count="4.9" data-dec="1">0,0</span><i class="star">★</i></span>
+          <span class="facts__v"><span data-count="4.9" data-dec="1">4,9</span><i class="star">★</i></span>
           <span class="facts__k">Note Google</span>
         </li>
         <li>
-          <span class="facts__v"><span data-count="12">0</span></span>
+          <span class="facts__v"><span data-count="12">12</span></span>
           <span class="facts__k">Burgers</span>
         </li>
         <li>

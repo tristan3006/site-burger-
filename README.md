@@ -17,10 +17,20 @@ Site one-page pour **Family'zz**, restaurant de burgers à Sucy-en-Brie
   final, avis en italique, ligne tournante du hero. Aucune police à chasse
   fixe nulle part. Apostrophes typographiques et chiffres tabulaires sur les
   prix.
-- Du mouvement partout, mais discret : révélation d'ouverture (~1,2 s), titres
-  qui montent derrière un masque, bandeau braise dont la vitesse suit le
-  défilement, rails horizontaux pilotés par le scroll, jauge de progression
-  et boutons magnétiques.
+- **L'arrivée : pas d'écran de chargement.** On tombe d'emblée sur une photo
+  plein cadre du burger, comme une couverture, et c'est elle qui recule — en
+  1,3 s — pour aller se poser très exactement dans le panneau du hero, pendant
+  que la page se compose derrière. Ni logo centré, ni barre de progression, ni
+  fond noir. Techniquement : une fenêtre `clip-path` qui se referme sur le
+  rectangle du panneau et l'image qui glisse vers le cadrage de ce panneau,
+  les deux calculés à partir des géométries réelles mesurées au chargement —
+  la bascule sur la vraie photo ne se voit pas (décalage nul vérifié de 360 à
+  1440 px). Le panneau arrive nu : légende et dégradé ne montent qu'après,
+  dernier temps de l'arrivée. Si la photo tarde, si l'écran bouge ou si l'on
+  scrolle, l'ouverture s'efface au lieu de s'entêter.
+- Du mouvement partout, mais discret : titres qui montent derrière un masque,
+  bandeau braise dont la vitesse suit le défilement, rails horizontaux pilotés
+  par le scroll, jauge de progression et boutons magnétiques.
 - Le morceau de bravoure : **le mur**. Un plein écran où vingt-quatre photos
   du restaurant défilent en six colonnes de largeurs inégales et décalées en
   hauteur, à des vitesses et dans des sens alternés, derrière la baseline

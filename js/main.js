@@ -13,10 +13,18 @@
   var $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
   var clamp = function (v, a, b) { return v < a ? a : v > b ? b : v; };
 
-  /* ─────────── Ouverture ─────────── */
+  /* ─────────── Ouverture : la photo recule à sa place ───────────
+     On arrive sur la photo en plein cadre. Elle recule ensuite très
+     exactement sur le panneau du hero : la fenêtre se referme sur le
+     rectangle du panneau pendant que l'image, elle, se recadre pour
+     que le cliché affiché corresponde au pixel près à la vraie photo.
+     La page se compose dessous ; l'effacement final ne se voit pas. */
 
-  var intro = $("#intro");
+  var open = $("#open");
+  var openBox = $("#openBox");
+  var openImg = $("#openImg");
   var introDone = false;
+  var openOver = false;
 
   function endIntro() {
     if (introDone) return;
@@ -24,14 +32,94 @@
     document.body.classList.add("intro-done");
   }
 
-  if (intro) {
-    if (reduce) {
-      endIntro();
-    } else {
-      intro.classList.add("is-play");
-      window.setTimeout(endIntro, 1250);
-      window.setTimeout(endIntro, 4000);
+  function dropOpen() {
+    if (openOver) return;
+    openOver = true;
+    if (open) {
+      open.classList.add("is-gone");
+      window.setTimeout(function () { document.body.classList.add("open-off"); }, 240);
     }
+    endIntro();
+  }
+
+  /* Recadrage « cover » : l'image dessinée dans une boîte donnée. */
+  function coverIn(w, h, nw, nh) {
+    var s = Math.max(w / nw, h / nh);
+    return { s: s, x: (w - nw * s) / 2, y: (h - nh * s) / 2 };
+  }
+
+  function pullBack() {
+    var view = $("#heroView");
+    var nw = openImg.naturalWidth;
+    var nh = openImg.naturalHeight;
+    if (!view || !nw || !nh) { dropOpen(); return; }
+
+    /* Le cadre fixe, et non la fenêtre : innerWidth compte la barre de
+       défilement, pas le cadre. Quelques pixels d'écart suffiraient à
+       faire sauter la photo au moment de la bascule. */
+    var ob = open.getBoundingClientRect();
+    var r = view.getBoundingClientRect();
+    /* Le panneau doit rester visible : sinon la photo se refermerait sur rien. */
+    if (r.width < 8 || r.height < 8 || r.top > ob.bottom - 40 || r.bottom < ob.top + 40) {
+      dropOpen(); return;
+    }
+
+    var px = r.left - ob.left;
+    var py = r.top - ob.top;
+    var from = coverIn(ob.width, ob.height, nw, nh);
+    var to = coverIn(r.width, r.height, nw, nh);
+    var k = to.s / from.s;
+    var cut = function (v) { return Math.max(0, v).toFixed(2) + "px"; };
+
+    /* La fenêtre se referme sur le panneau… */
+    openBox.style.clipPath = "inset(" + cut(py) + " " + cut(ob.right - r.right) + " " +
+      cut(ob.bottom - r.bottom) + " " + cut(px) + ")";
+
+    /* …et l'image, posée au pixel près sur son cadrage plein écran, glisse
+       vers celui du panneau. Rien ne la rogne : le cadre s'en charge. */
+    openImg.style.width = (nw * from.s).toFixed(2) + "px";
+    openImg.style.height = (nh * from.s).toFixed(2) + "px";
+    openImg.style.left = from.x.toFixed(2) + "px";
+    openImg.style.top = from.y.toFixed(2) + "px";
+    openImg.style.objectFit = "fill";
+    openImg.style.willChange = "transform";
+    openImg.style.transform =
+      "translate(" + ((px + to.x) - from.x).toFixed(2) + "px, " +
+      ((py + to.y) - from.y).toFixed(2) + "px) scale(" + k.toFixed(5) + ")";
+    open.classList.add("is-back");
+
+    window.setTimeout(dropOpen, 860);
+  }
+
+  if (open && !reduce) {
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+    window.scrollTo(0, 0);
+    document.body.classList.add("open-run");
+
+    /* La page se compose sous la photo : tout est en place à l'arrivée. */
+    endIntro();
+
+    var started = false;
+    var start = function () {
+      if (started || openOver) return;
+      started = true;
+      window.setTimeout(pullBack, 260);
+    };
+
+    if (openImg.complete && openImg.naturalWidth) start();
+    else {
+      openImg.addEventListener("load", start, { once: true });
+      openImg.addEventListener("error", dropOpen, { once: true });
+      window.setTimeout(function () { if (!started) dropOpen(); }, 900);
+    }
+
+    /* Si l'on bouge pendant le recul, la cible n'est plus valable. */
+    window.addEventListener("resize", dropOpen, { once: true });
+    window.addEventListener("wheel", dropOpen, { once: true, passive: true });
+    window.addEventListener("touchstart", dropOpen, { once: true, passive: true });
+  } else {
+    endIntro();
+    openOver = true;
   }
 
   /* ─────────── En-tête ─────────── */
@@ -180,7 +268,7 @@
     var dots = $$("#heroDots button");
     var cap = $("#heroCap");
     var CAPS = [
-      "Le BBQ — bacon et sauce fumée",
+      "Un burger Family’zz, en main",
       "Le mur végétal et son néon",
       "Les frites, coupées sur place",
       "La terrasse, à l'ombre"
