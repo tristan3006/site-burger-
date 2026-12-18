@@ -213,22 +213,6 @@
     counters.forEach(function (el) { cio.observe(el); });
   }
 
-  /* ─────────── Mot tournant ─────────── */
-
-  var rotor = $("#rotor");
-  if (rotor && !reduce) {
-    var words = Array.prototype.slice.call(rotor.children);
-    var wi = 0;
-    window.setInterval(function () {
-      var prev = words[wi];
-      wi = (wi + 1) % words.length;
-      prev.classList.remove("is-on");
-      prev.classList.add("is-out");
-      words[wi].classList.remove("is-out");
-      words[wi].classList.add("is-on");
-    }, 2800);
-  }
-
   /* ─────────── Bandeau : duplication ─────────── */
 
   var bandTrack = $("#bandTrack");

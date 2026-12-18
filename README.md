@@ -28,6 +28,12 @@ Site one-page pour **Family'zz**, restaurant de burgers à Sucy-en-Brie
   1440 px). Le panneau arrive nu : légende et dégradé ne montent qu'après,
   dernier temps de l'arrivée. Si la photo tarde, si l'écran bouge ou si l'on
   scrolle, l'ouverture s'efface au lieu de s'entêter.
+- **Le titre n'est pas le logo.** Le nom est déjà en en-tête : le hero dit ce
+  que fait la maison — « Le bœuf, haché ici. Le pain, du boulanger. Les sauces,
+  *maison*. » — en Instrument Serif, trois lignes qui montent l'une après
+  l'autre. Pas de phrase à mot tournant, et un seul bouton plein suivi d'un
+  lien qui reste un lien : le nom géant, la baseline qui tourne et les deux
+  pastilles jumelles sont la signature du gabarit généré.
 - Du mouvement partout, mais discret : titres qui montent derrière un masque,
   bandeau braise dont la vitesse suit le défilement, rails horizontaux pilotés
   par le scroll, jauge de progression et boutons magnétiques.
@@ -44,7 +50,7 @@ Site one-page pour **Family'zz**, restaurant de burgers à Sucy-en-Brie
   essayée d'abord, coûtait 1,7 ms par frame et a donc été abandonnée.
 - Le hero est tenu par un panneau photo pleine hauteur : quatre visuels du
   restaurant qui se succèdent lentement (dérive façon Ken Burns), et qui
-  basculent sur le burger survolé dans la liste « Les plus pris ».
+  basculent sur le burger survolé dans la liste « Best-sellers ».
 - Inversion sombre sur la section « La carte » pour faire ressortir les photos.
   Le rail donne l'appétit, la **carte complète** juste en dessous donne la
   lisibilité : les douze burgers numérotés sur deux colonnes, composition et
@@ -57,7 +63,7 @@ Site one-page pour **Family'zz**, restaurant de burgers à Sucy-en-Brie
 
 | Section | Contenu |
 |---|---|
-| Hero | Nom en très grand, état ouvert/fermé en direct, appeler / voir la carte, les trois burgers les plus pris, les chiffres clés, panneau photo |
+| Hero | Ce que fait la maison en trois lignes, état ouvert/fermé en direct, appeler / voir la carte, les trois best-sellers, les chiffres clés, panneau photo |
 | Bandeau | Marquee braise qui réagit au défilement |
 | La maison | Présentation + 3 points |
 | Le mur | Plein écran : 24 photos défilent en 6 colonnes inégales derrière la baseline (défilement figé si le mouvement est réduit) |

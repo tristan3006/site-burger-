@@ -21,7 +21,7 @@
   <noscript><style>
     .open { display: none; }
     .rv, .wall__col { opacity: 1; transform: none; }
-    .ch i, .lines i { transform: none; }
+    .hero__say i, .lines i { transform: none; }
     .hero__view { clip-path: none; }
   </style></noscript>
 
@@ -74,29 +74,24 @@
           <span>21 place Sainte-Bernadette, Sucy-en-Brie</span>
         </p>
 
-        <h1 class="hero__word" aria-label="Family’zz">
-          <span class="ch"><i>F</i></span><span class="ch"><i>a</i></span><span class="ch"><i>m</i></span><span class="ch"><i>i</i></span><span class="ch"><i>l</i></span><span class="ch"><i>y</i></span><span class="ch ch--em"><i>’</i></span><span class="ch ch--em"><i>z</i></span><span class="ch ch--em"><i>z</i></span>
+        <h1 class="hero__say">
+          <span><i>Le bœuf, haché ici.</i></span>
+          <span><i>Le pain, du boulanger.</i></span>
+          <span><i>Les sauces, <em>maison</em>.</i></span>
         </h1>
 
         <div class="hero__base">
-          <p class="rotor">
-            <span class="rotor__fixed">Burgers maison —</span>
-            <span class="rotor__win" id="rotor">
-              <i class="is-on">hachés sur place.</i>
-              <i>pain du boulanger.</i>
-              <i>sauces maison.</i>
-              <i>viandes françaises.</i>
-            </span>
-          </p>
+          <p class="hero__sub">Douze burgers, servis midi et soir à Sucy-en-Brie.
+            Viandes françaises et café offert le midi.</p>
           <div class="hero__act">
             <a class="btn btn--solid" data-mag href="tel:+33145907624">Appeler pour commander</a>
-            <a class="btn btn--line" data-mag href="#carte">Voir la carte</a>
+            <a class="go" href="#carte">Voir la carte <i aria-hidden="true">→</i></a>
           </div>
         </div>
        </div>
 
         <div class="pick">
-          <p class="pick__k">Les plus pris</p>
+          <p class="pick__k">Best-sellers</p>
           <ul class="pick__list">
             <li><a href="#carte" data-shot="4" data-cap="Le Smash — double cheddar, oignons caramélisés">
               <img src="img/plats/smash.jpg" alt="" loading="lazy">
