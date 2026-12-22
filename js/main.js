@@ -494,9 +494,9 @@
     zoomTimer = window.setTimeout(function () { lightbox.hidden = true; }, 300);
   }
 
-  function openLightbox(img) {
+  function openLightbox(img, from) {
     window.clearTimeout(zoomTimer);
-    zoomFrom = img;
+    zoomFrom = from || img;
     lightboxImg.src = img.currentSrc || img.src;
     lightboxImg.alt = img.alt || "";
     lightbox.hidden = false;
@@ -531,21 +531,85 @@
     closeDrawer();
   });
 
+  /* ─────────── La carte : une photo qui suit la liste ───────────
+     Sur grand écran, les vignettes laissent la place à une seule grande photo,
+     fixe à côté de la liste. Elle montre le burger survolé ou, à défaut, celui
+     qui passe au milieu de l'écran. Rien ne glisse sur le côté. */
+
+  var carte = $("#carteFull");
+  var wideScreen = window.matchMedia("(min-width: 900px)");
+
+  function buildView() {
+    if (!carte || !wideScreen.matches || carte.classList.contains("has-view") || !("IntersectionObserver" in window)) return;
+    var items = Array.prototype.slice.call(carte.querySelectorAll("li"));
+    var view = document.createElement("button");
+    view.type = "button";
+    view.className = "carte__view";
+
+    var photos = items.map(function (li) {
+      var t = li.querySelector(".carte__t"), im = new Image();
+      im.loading = "lazy";
+      im.decoding = "async";
+      im.alt = "";
+      im.src = t.src;
+      view.appendChild(im);
+      return im;
+    });
+
+    var cur = -1, z = 1, hovered = false;
+
+    function show(i) {
+      if (i === cur) return;
+      var down = i > cur, first = cur < 0;
+      if (!first) items[cur].classList.remove("is-on");
+      cur = i;
+      items[i].classList.add("is-on");
+      view.setAttribute("aria-label", "Agrandir la photo : " + items[i].querySelector(".carte__t").alt);
+      photos[i].style.zIndex = ++z;
+      /* La nouvelle photo se déroule par-dessus l'autre, dans le sens où l'on va. */
+      if (!first && !reduce && photos[i].animate) {
+        photos[i].animate([
+          { clipPath: down ? "inset(100% 0 0 0)" : "inset(0 0 100% 0)", transform: "scale(1.14)" },
+          { clipPath: "inset(0 0 0 0)", transform: "none" }
+        ], { duration: 640, easing: "cubic-bezier(.19,1,.22,1)" });
+      }
+    }
+
+    var mid = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting && !hovered) show(items.indexOf(e.target)); });
+    }, { rootMargin: "-50% 0px -50% 0px" });
+
+    items.forEach(function (li, i) {
+      mid.observe(li);
+      if (fine) li.addEventListener("mouseenter", function () { hovered = true; show(i); });
+      li.addEventListener("click", function () { show(i); });
+    });
+    carte.querySelector("ol").addEventListener("mouseleave", function () { hovered = false; });
+    view.addEventListener("click", function () {
+      if (lightbox && lightboxClose) openLightbox(items[cur].querySelector(".carte__t"), view);
+    });
+
+    carte.insertBefore(view, carte.firstChild);
+    carte.classList.add("has-view");
+    show(0);
+  }
+
+  buildView();
+  if (wideScreen.addEventListener) wideScreen.addEventListener("change", buildView);
+
   /* ─────────── Boucle d'animation ─────────── */
 
   var progress = $("#progress");
   var bandX = 0;
   var lastY = window.scrollY, smoothVel = 0;
 
-  /* À la souris, le défilement de la page fait glisser les rangées, une sur
-     deux dans l'autre sens. Au doigt, on les parcourt à la main. */
+  /* À la souris, le défilement de la page fait glisser les photos du lieu.
+     Au doigt, on les parcourt à la main. */
   var rows = [];
   if (fine && !reduce) {
     $$("[data-rail]").forEach(function (rail) {
       rail.classList.add("is-drive");
-      Array.prototype.forEach.call(rail.querySelectorAll(".rail__row"), function (el, i) {
-        rows.push({ el: el, photo: el.querySelector("img"), back: i % 2 === 1, x: null });
-      });
+      rows.push({ el: rail.querySelector(".rail__track"), photo: rail.querySelector("img"), x: null });
     });
   }
 
@@ -566,12 +630,12 @@
       var p = (low * 0.94 - top) / Math.max(low * 0.6, winH * 0.2); // un temps d'arrêt à chaque bout
       /* Avant et après, la rangée continue sur son élan, sans à-coup. */
       if (p < 0) p *= 0.4; else if (p > 1) p = 1 + (p - 1) * 0.4;
-      target = -(r.back ? 1 - p : p) * dist;
+      target = -p * dist;
 
       /* Au clavier, la photo choisie vient au milieu. */
       var f = document.activeElement;
       if (f && f !== document.body && r.el.contains(f) && f.matches(":focus-visible")) {
-        var card = f.closest(".dish, .shot");
+        var card = f.closest(".shot");
         target = clamp((wide - card.offsetWidth) / 2 - card.offsetLeft, -dist, 0);
       }
     }

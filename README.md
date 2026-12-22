@@ -47,7 +47,7 @@ Site one-page pour **Family'zz**, restaurant de burgers à Sucy-en-Brie
   contenu (649–845 px sur un écran de 900), et le bandeau braise dépasse
   toujours en bas — c'est lui qui appelle le défilement.
 - Du mouvement partout, mais discret : titres qui montent derrière un masque,
-  bandeau braise dont la vitesse suit le défilement, rails horizontaux pilotés
+  bandeau braise dont la vitesse suit le défilement, photos du lieu pilotées
   par le scroll, jauge de progression et boutons magnétiques.
 - Le morceau de bravoure : **le mur**. Un plein écran où vingt-quatre photos
   du restaurant défilent en six colonnes de largeurs inégales et décalées en
@@ -60,11 +60,13 @@ Site one-page pour **Family'zz**, restaurant de burgers à Sucy-en-Brie
   L'irrégularité (largeurs, décalages, vitesses) est entièrement portée par la
   mise en page, qui ne coûte rien à l'animation — une inclinaison du mur,
   essayée d'abord, coûtait 1,7 ms par frame et a donc été abandonnée.
-- **Aucun burger perdu en route.** À la souris, les douze sont sur deux rangées
-  de six qui glissent en sens inverse. La course d'une rangée se joue pendant
-  que ses photos sont entières à l'écran, avec un temps d'arrêt à chaque bout :
-  vérifié de 1280×720 à 2560×1300, chacun passe en entier. L'inertie est
-  calculée au temps écoulé, donc identique à 30, 60 ou 120 images par seconde.
+- **La carte est vivante, et rien ne glisse sur le côté.** Sur grand écran, une
+  grande photo reste fixe à gauche ; elle montre le burger survolé dans la liste
+  ou, à défaut, celui qui passe au milieu de l'écran. La nouvelle photo se
+  déroule par-dessus l'ancienne, dans le sens où l'on va. Sur téléphone, chaque
+  burger a sa vignette à côté de son nom. Photos, compositions et prix ne sont
+  plus écrits qu'une fois. (Deux versions à défilement horizontal ont été
+  essayées, puis abandonnées.)
 - **La fin déborde.** Le Seguin, détouré (`img/plats/seguin-detoure.webp`), sort
   du cadre noir et mord sur la section du dessus. Il monte et se redresse en
   arrivant.
@@ -81,12 +83,8 @@ Site one-page pour **Family'zz**, restaurant de burgers à Sucy-en-Brie
   sur crème utilise une teinte plus soutenue (`--ember-ink`) ; la braise pure
   est réservée aux grands corps, au logo et aux boutons.
 - **Poids** : photos en WebP, à la taille où elles servent. Au chargement,
-  ~1,6 Mo sur ordinateur (3,3 avant) et ~1 Mo sur téléphone (2,3 avant).
+  ~1,7 Mo sur ordinateur (3,3 avant) et ~1,1 Mo sur téléphone (2,3 avant).
 - Inversion sombre sur la section « La carte » pour faire ressortir les photos.
-  Le rail donne l'appétit, la **carte complète** juste en dessous donne la
-  lisibilité : les douze burgers numérotés sur deux colonnes, composition et
-  double prix, sans un seul geste de défilement. Elle est **générée depuis le
-  rail**, donc les deux ne peuvent pas diverger.
 - 100 % **HTML/CSS/JS vanilla**, zéro dépendance, mobile d'abord,
   `prefers-reduced-motion` respecté.
 
@@ -98,15 +96,15 @@ Site one-page pour **Family'zz**, restaurant de burgers à Sucy-en-Brie
 | Bandeau | Marquee braise qui réagit au défilement |
 | La maison | Présentation + 3 points |
 | Le mur | Plein écran : 24 photos défilent en 6 colonnes inégales derrière la baseline (défilement figé si le mouvement est réduit) |
-| La carte | 12 burgers en photos (rail), puis **la carte complète** : les 12 numérotés, composition et prix (burger seul / menu), tout visible d'un coup ; puis chicken, salades, accompagnements, desserts, menu enfant |
+| La carte | Les 12 burgers : photo, composition et prix (burger seul / menu), tout visible d'un coup ; puis chicken, salades, accompagnements, desserts, menu enfant |
 | Le restaurant | Rail de photos du lieu |
 | Les avis | La note Google en très grand, et le lien vers les avis. **Aucune citation** tant qu'on n'a pas de vrais avis |
 | Nous trouver | Adresse, téléphone, horaires avec badge ouvert / fermé / férié |
 | Final | Appel à l'action sur fond sombre, burger détouré qui sort du cadre, pied de page |
 
-Sur écran tactile, les rails se parcourent au doigt (`scroll-snap`) ; à la souris,
-ils glissent au fil du défilement. En mouvement réduit ou sans JavaScript, ils
-se parcourent à l'ascenseur.
+Sur écran tactile, les photos du lieu se parcourent au doigt (`scroll-snap`) ; à la
+souris, elles glissent au fil du défilement. En mouvement réduit ou sans
+JavaScript, elles se parcourent à l'ascenseur.
 
 ## Lancer en local
 

@@ -811,88 +811,20 @@ body.open-off .open { display: none; }
   padding-inline: var(--side);
 }
 
-.rail__row { display: contents; }
-.dish, .shot { scroll-snap-align: center; }
+.shot { scroll-snap-align: center; }
 
 @media (hover: hover) and (pointer: fine) {
   .rail { scrollbar-width: thin; scrollbar-color: rgba(128, 118, 108, .6) transparent; }
 }
 
-/* À la souris, le défilement de la page fait glisser chaque rangée.
+/* À la souris, le défilement de la page fait glisser la rangée.
    `clip` : rien d'autre que main.js ne doit pouvoir la déplacer. */
 .rail.is-drive { overflow: hidden; overflow: clip; }
-.rail.is-drive .rail__track { display: block; width: auto; padding: 0; }
-
-.rail.is-drive .rail__row {
-  position: relative;
-  display: flex;
-  gap: var(--gap);
-  width: max-content;
-  margin-inline: auto;
-  padding-inline: var(--side);
-  will-change: transform;
-}
-
-.rail.is-drive .rail__row + .rail__row { margin-top: clamp(34px, 3.6vw, 54px); }
+.rail.is-drive .rail__track { position: relative; margin-inline: auto; will-change: transform; }
 
 /* Grands écrans : les photos grandissent pour que la rangée déborde toujours. */
 @media (min-width: 1640px) {
-  .rail.is-drive .dish { width: min(17.5vw, 400px); }
   .rail.is-drive .shot { width: min(20.5vw, 460px); }
-}
-
-/* ─────────── Plats ─────────── */
-
-.dish { width: clamp(216px, 24vw, 286px); }
-
-.dish__img {
-  aspect-ratio: 1;
-  border-radius: 14px;
-  overflow: hidden;
-  background: rgba(var(--bone-rgb), .06);
-}
-
-.dish__img img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  cursor: zoom-in;
-  transition: transform .8s var(--ease);
-}
-
-.dish:hover .dish__img img { transform: scale(1.06); }
-
-.dish--star .dish__img {
-  outline: 2px solid var(--ember);
-  outline-offset: -2px;
-}
-
-.dish__name {
-  margin-top: 16px;
-  font-size: 1.12rem;
-  font-variation-settings: var(--disp-2);
-  letter-spacing: -.025em;
-}
-
-.dish__desc {
-  margin-top: 6px;
-  font-size: .86rem;
-  line-height: 1.5;
-  color: rgba(var(--bone-rgb), .56);
-}
-
-.dish__price {
-  margin-top: 10px;
-  font-size: .96rem;
-  font-weight: 600;
-  color: var(--ember);
-}
-
-.dish__price em {
-  font-style: normal;
-  font-weight: 400;
-  margin-left: 7px;
-  color: rgba(var(--bone-rgb), .48);
 }
 
 /* ─────────── Photos du lieu ─────────── */
@@ -916,71 +848,62 @@ body.open-off .open { display: none; }
 
 /* ─────────── La carte complète ─────────── */
 
-/* Le rail donne les photos ; ici, les douze d'un seul coup d'œil. */
-.carte__full {
-  margin-top: clamp(48px, 6vw, 92px);
-  padding-top: clamp(26px, 3.4vw, 42px);
-  border-top: 1px solid rgba(var(--bone-rgb), .18);
-}
-
-.carte__k {
-  font-variation-settings: var(--label);
-  font-size: .88rem;
-  color: var(--ember);
-}
+/* Petit écran : la photo, le nom, la composition, le prix. */
+.carte__full { margin-top: clamp(34px, 5vw, 74px); }
 
 .carte__list {
-  margin-top: clamp(16px, 2.2vw, 26px);
   display: grid;
-  column-gap: clamp(36px, 5vw, 80px);
+  column-gap: clamp(28px, 5vw, 60px);
   list-style: none;
+  margin: 0;
   padding: 0;
   counter-reset: dish;
 }
 
-.carte__list li { counter-increment: dish; }
-
 .carte__list li {
-  padding: clamp(13px, 1.5vw, 18px) 0;
+  counter-increment: dish;
+  display: grid;
+  grid-template-columns: 104px minmax(0, 1fr);
+  grid-template-rows: auto auto 1fr;
+  column-gap: 16px;
+  padding: 14px 0;
   border-top: 1px solid rgba(var(--bone-rgb), .12);
 }
 
 .carte__list li:first-child { border-top-color: transparent; }
 
-.carte__row {
-  display: flex;
-  align-items: baseline;
-  gap: 11px;
+.carte__t {
+  grid-row: 1 / -1;
+  width: 104px;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 12px;
+  cursor: zoom-in;
 }
 
-/* Le numéro en compteur : l'indentation native d'une <ol> mangeait
-   la largeur de la ligne sur petit écran. */
-.carte__row::before {
-  content: counter(dish);
-  flex: none;
-  width: 1.45rem;
-  font-size: .78rem;
-  font-variation-settings: var(--label);
-  letter-spacing: .03em;
-  color: rgba(var(--bone-rgb), .4);
-}
+.carte__row { display: contents; }
+.carte__row i { display: none; }
 
 .carte__n {
-  flex: none;
-  font-size: clamp(1rem, 1.5vw, 1.14rem);
+  grid-area: 1 / 2;
+  font-size: 1.08rem;
+  line-height: 1.3;
   font-variation-settings: "wdth" 104, "wght" 600;
   letter-spacing: -.015em;
 }
 
-.carte__row i {
-  flex: 1 1 18px;
-  min-width: 18px;
-  height: 1px;
-  background: rgba(var(--bone-rgb), .2);
+.carte__d {
+  grid-area: 2 / 2;
+  margin-top: 4px;
+  max-width: 52ch;
+  font-size: .85rem;
+  line-height: 1.46;
+  color: rgba(var(--bone-rgb), .56);
 }
 
 .carte__p {
-  flex: none;
+  grid-area: 3 / 2;
+  margin-top: 7px;
   font-size: .97rem;
   font-variant-numeric: tabular-nums;
   font-variation-settings: "wdth" 100, "wght" 560;
@@ -992,49 +915,101 @@ body.open-off .open { display: none; }
   margin-left: 9px;
   font-size: .82rem;
   font-variation-settings: "wdth" 100, "wght" 400;
-  color: rgba(var(--bone-rgb), .48);
-}
-
-.carte__d {
-  margin-top: 5px;
-  margin-left: calc(1.45rem + 11px);
-  max-width: 52ch;
-  font-size: .85rem;
-  line-height: 1.46;
   color: rgba(var(--bone-rgb), .52);
 }
 
 /* Le burger signature */
-.carte__list li.is-star { border-top-color: rgba(var(--ember-rgb), .45); }
-.carte__list li.is-star .carte__n { color: var(--ember); }
-.carte__list li.is-star .carte__n::after {
+.is-star .carte__n::after {
   content: "signature";
   margin-left: 10px;
   font-size: .72rem;
   font-variation-settings: var(--label);
   vertical-align: .2em;
-  color: rgba(var(--ember-rgb), .78);
+  color: var(--ember);
 }
 
-/* Deux colonnes : 1 à 6 à gauche, 7 à 12 à droite */
-@media (max-width: 559px) {
-  /* la pastille déborderait : la couleur braise suffit à signaler le burger maison */
-  .carte__list li.is-star .carte__n::after { content: none; }
+@media (min-width: 680px) and (max-width: 899px) {
+  .carte__list { grid-template-columns: 1fr 1fr; }
+  .carte__list li:nth-child(2) { border-top-color: transparent; }
 }
 
-@media (max-width: 519px) {
-  .carte__row { flex-wrap: wrap; row-gap: 2px; }
-  .carte__row i { display: none; }
-  .carte__p { margin-left: auto; }
-}
+.carte__view { display: none; }
 
+/* Grand écran : la liste à droite, et à gauche une photo qui ne bouge pas de
+   place. C'est elle qui change, au survol ou à mesure qu'on descend. */
 @media (min-width: 900px) {
-  .carte__list {
-    grid-auto-flow: column;
-    grid-template-rows: repeat(6, auto);
-    grid-template-columns: 1fr 1fr;
+  .carte__full.has-view {
+    display: grid;
+    grid-template-columns: minmax(0, 45fr) minmax(0, 55fr);
+    column-gap: clamp(36px, 5.4vw, 84px);
   }
-  .carte__list li:nth-child(7) { border-top-color: transparent; }
+
+  .has-view .carte__view {
+    --h: min(39vw, 470px, 100svh - 180px);
+    display: block;
+    position: sticky;
+    top: calc(50svh - var(--h) / 2);
+    align-self: start;
+    width: 100%;
+    height: var(--h);
+    border-radius: 16px;
+    overflow: hidden;
+    background: rgba(var(--bone-rgb), .06);
+    cursor: zoom-in;
+  }
+
+  .carte__view:focus-visible { outline: 3px solid var(--ember); outline-offset: 4px; }
+
+  .carte__view img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .has-view .carte__t { display: none; }
+  .has-view .carte__list li { display: block; padding: 12px 0 13px; }
+
+  .has-view .carte__row { display: flex; align-items: baseline; gap: 12px; }
+
+  /* Le numéro en compteur : l'indentation native d'une <ol> mangeait la ligne. */
+  .has-view .carte__row::before {
+    content: counter(dish);
+    flex: none;
+    width: 1.45rem;
+    font-size: .78rem;
+    font-variation-settings: var(--label);
+    color: rgba(var(--bone-rgb), .52);
+    transition: color .3s var(--ease);
+  }
+
+  .has-view .carte__row i {
+    display: block;
+    position: relative;
+    flex: 1 1 18px;
+    min-width: 18px;
+    height: 1px;
+    background: rgba(var(--bone-rgb), .2);
+  }
+
+  .has-view .carte__row i::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--ember);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .55s var(--ease);
+  }
+
+  .has-view .carte__n { flex: none; font-size: 1.2rem; transition: color .3s var(--ease); }
+  .has-view .carte__p { margin-top: 0; flex: none; }
+  .has-view .carte__d { margin-left: calc(1.45rem + 12px); max-width: none; }
+
+  .has-view li.is-on .carte__n,
+  .has-view li.is-on .carte__row::before { color: var(--ember); }
+  .has-view li.is-on .carte__row i::after { transform: none; }
 }
 
 /* ─────────── Le reste de la carte ─────────── */
