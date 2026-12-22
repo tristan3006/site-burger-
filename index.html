@@ -56,11 +56,17 @@
   </header>
 
   <div class="drawer" id="drawer" hidden>
-    <a href="#maison">La maison</a>
-    <a href="#carte">La carte</a>
-    <a href="#avis">Les avis</a>
-    <a href="#infos">Nous trouver</a>
-    <a class="drawer__cta" href="tel:+33145907624">Appeler le 01 45 90 76 24</a>
+    <nav class="drawer__nav" aria-label="Menu">
+      <a href="#maison">La maison</a>
+      <a href="#carte">La carte</a>
+      <a href="#avis">Les avis</a>
+      <a href="#infos">Nous trouver</a>
+    </nav>
+    <div class="drawer__end">
+      <p><span data-now>Horaires du jour</span><br>21 place Sainte-Bernadette, Sucy-en-Brie</p>
+      <a class="btn btn--ember" href="tel:+33145907624">Appeler le 01 45 90 76 24</a>
+      <a class="btn btn--line" href="https://www.ubereats.com/fr/store/familyzz/bflCPJlaQmae93hLNjiH-g" target="_blank" rel="noopener noreferrer">Uber Eats</a>
+    </div>
   </div>
 
   <main id="top">
@@ -69,7 +75,7 @@
     <section class="hero">
 
       <p class="hero__now">
-        <span id="liveText">Horaires du jour</span>
+        <span data-now>Horaires du jour</span>
         <b aria-hidden="true"></b>
         <span>21 place Sainte-Bernadette, Sucy-en-Brie</span>
       </p>
@@ -282,9 +288,11 @@
         </div>
       </div>
 
-      <!-- Rail des burgers -->
+      <!-- Rail des burgers : au doigt, une seule file ; à la souris, deux
+           rangées de six qui se croisent. -->
       <div class="rail" data-rail>
         <div class="rail__track">
+          <div class="rail__row">
           <article class="dish">
             <div class="dish__img"><img src="img/plats/classic-cheese.webp" alt="Burger Classic Cheese" loading="lazy" data-zoom></div>
             <h3 class="dish__name">Classic Cheese</h3>
@@ -321,6 +329,8 @@
             <p class="dish__desc">Viande hachée, cheddar, bacon, salade, tomates, oignons rouges, pickles, sauce BBQ fumée.</p>
             <p class="dish__price">10&nbsp;€ <em>Menu 13,90&nbsp;€</em></p>
           </article>
+          </div>
+          <div class="rail__row">
           <article class="dish">
             <div class="dish__img"><img src="img/plats/auvergnat.webp" alt="Burger L’Auvergnat" loading="lazy" data-zoom></div>
             <h3 class="dish__name">L’Auvergnat</h3>
@@ -357,6 +367,7 @@
             <p class="dish__desc">Viande hachée, poulet mariné pané, emmental, salade, tomates, oignons caramélisés, pickles, sauce maison.</p>
             <p class="dish__price">13,50&nbsp;€ <em>Menu 17,90&nbsp;€</em></p>
           </article>
+          </div>
         </div>
       </div>
 
@@ -521,11 +532,13 @@
 
       <div class="rail" data-rail>
         <div class="rail__track">
+          <div class="rail__row">
           <figure class="shot"><img src="img/lieu/comptoir.webp" alt="Le comptoir en lattes de bois et le néon Family’zz" loading="lazy" data-zoom><figcaption>Le comptoir</figcaption></figure>
           <figure class="shot"><img src="img/lieu/fresque.webp" alt="La salle et sa grande fresque à la craie" loading="lazy" data-zoom><figcaption>La salle et sa fresque</figcaption></figure>
           <figure class="shot"><img src="img/lieu/salle-brique.webp" alt="Le coin briques et ses grandes baies vitrées" loading="lazy" data-zoom><figcaption>Le coin briques</figcaption></figure>
           <figure class="shot"><img src="img/lieu/terrasse.webp" alt="La terrasse ombragée de Family’zz" loading="lazy" data-zoom><figcaption>La terrasse</figcaption></figure>
           <figure class="shot"><img src="img/lieu/burger-main.webp" alt="Un burger BBQ Family’zz tenu à la main" loading="lazy" data-zoom><figcaption>À emporter</figcaption></figure>
+          </div>
         </div>
       </div>
     </section>
@@ -590,6 +603,7 @@
                 <li data-day="6"><span>Samedi</span><i></i><span>11h30–14h · 18h30–23h</span></li>
                 <li data-day="0"><span>Dimanche</span><i></i><span>Fermé</span></li>
               </ul>
+              <p class="hours__note" id="ferieNote" hidden></p>
             </div>
           </div>
         </div>
@@ -598,6 +612,8 @@
 
     <!-- ─────────── Appel final ─────────── -->
     <section class="end">
+      <img class="end__b" id="endBurger" src="img/plats/seguin-detoure.webp" width="740" height="726"
+        alt="Le Seguin : poulet pané, chèvre, tomate et salade" loading="lazy" decoding="async">
       <div class="wrap">
         <p class="end__label rv">Une petite faim&nbsp;?</p>
         <h2 class="end__title lines">

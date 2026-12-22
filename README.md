@@ -60,6 +60,20 @@ Site one-page pour **Family'zz**, restaurant de burgers à Sucy-en-Brie
   L'irrégularité (largeurs, décalages, vitesses) est entièrement portée par la
   mise en page, qui ne coûte rien à l'animation — une inclinaison du mur,
   essayée d'abord, coûtait 1,7 ms par frame et a donc été abandonnée.
+- **Aucun burger perdu en route.** À la souris, les douze sont sur deux rangées
+  de six qui glissent en sens inverse. La course d'une rangée se joue pendant
+  que ses photos sont entières à l'écran, avec un temps d'arrêt à chaque bout :
+  vérifié de 1280×720 à 2560×1300, chacun passe en entier. L'inertie est
+  calculée au temps écoulé, donc identique à 30, 60 ou 120 images par seconde.
+- **La fin déborde.** Le Seguin, détouré (`img/plats/seguin-detoure.webp`), sort
+  du cadre noir et mord sur la section du dessus. Il monte et se redresse en
+  arrivant.
+- **Jours fériés.** Le site calcule les onze fériés français (Pâques compris) et
+  affiche « Jour férié · appelez avant de venir » au lieu d'« Ouvert » ; une
+  ligne sous les horaires prévient sept jours avant. Si le restaurant donne ses
+  vrais horaires de fêtes, c'est dans `getStatus` (`js/main.js`).
+- **Clavier et menu.** Toutes les photos s'agrandissent aussi au clavier ; le
+  menu du téléphone occupe tout l'écran et fige la page derrière.
 - **Commander reste sous le pouce.** Sous 900 px, une barre fixe « Appeler /
   Uber Eats » prend le relais dès que le bouton du hero est passé, et s'efface
   devant l'appel final.
@@ -87,11 +101,12 @@ Site one-page pour **Family'zz**, restaurant de burgers à Sucy-en-Brie
 | La carte | 12 burgers en photos (rail), puis **la carte complète** : les 12 numérotés, composition et prix (burger seul / menu), tout visible d'un coup ; puis chicken, salades, accompagnements, desserts, menu enfant |
 | Le restaurant | Rail de photos du lieu |
 | Les avis | La note Google en très grand, et le lien vers les avis. **Aucune citation** tant qu'on n'a pas de vrais avis |
-| Nous trouver | Adresse, téléphone, horaires avec badge ouvert/fermé |
-| Final | Appel à l'action sur fond sombre + pied de page |
+| Nous trouver | Adresse, téléphone, horaires avec badge ouvert / fermé / férié |
+| Final | Appel à l'action sur fond sombre, burger détouré qui sort du cadre, pied de page |
 
 Sur écran tactile, les rails se parcourent au doigt (`scroll-snap`) ; à la souris,
-ils glissent au fil du défilement.
+ils glissent au fil du défilement. En mouvement réduit ou sans JavaScript, ils
+se parcourent à l'ascenseur.
 
 ## Lancer en local
 

@@ -50,13 +50,16 @@ body {
   overflow-x: clip;
 }
 
-body.is-locked { overflow: hidden; }
+/* Menu ou photo ouverts : la page dessous ne défile plus. */
+html.is-locked { overflow: hidden; }
 
 img { max-width: 100%; display: block; }
 a { color: inherit; text-decoration: none; }
 h1, h2, h3, p, figure, blockquote, ul, address { margin: 0; }
 ul { list-style: none; padding: 0; }
 address { font-style: normal; }
+[data-zoom] { scroll-margin: 96px; }
+[data-zoom]:focus-visible { outline: 3px solid var(--ember); outline-offset: -3px; }
 button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
 ::selection { background: var(--ember); color: var(--bone); }
 
@@ -232,42 +235,56 @@ body.open-off .open { display: none; }
 .head__toggle[aria-expanded="true"] span:first-child { transform: translateY(3.75px) rotate(45deg); }
 .head__toggle[aria-expanded="true"] span:last-child { transform: translateY(-3.75px) rotate(-45deg); }
 
-/* ─────────── Tiroir mobile ─────────── */
+/* ─────────── Menu plein écran (téléphone et tablette) ─────────── */
 
 .drawer {
   position: fixed;
-  inset: var(--head-h) 0 auto;
+  inset: 0;
   z-index: 99;
   background: var(--bone);
-  border-bottom: 1px solid var(--line);
-  padding: 14px clamp(20px, 5vw, 60px) 26px;
+  padding: calc(var(--head-h) + 2vh) clamp(20px, 5vw, 60px)
+    calc(24px + env(safe-area-inset-bottom, 0px));
   display: flex;
   flex-direction: column;
-  transform: translateY(-12px);
+  gap: 28px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
   opacity: 0;
-  transition: opacity .3s var(--ease), transform .3s var(--ease);
+  transition: opacity .28s var(--ease);
 }
 
 .drawer[hidden] { display: none; }
-.drawer.is-open { opacity: 1; transform: none; }
+.drawer.is-open { opacity: 1; }
 
-.drawer a {
-  padding: 15px 0;
-  font-size: 1.4rem;
-  font-variation-settings: var(--disp-2);
-  letter-spacing: -.025em;
-  border-bottom: 1px solid var(--line-2);
+.drawer__nav { display: grid; }
+
+.drawer__nav a {
+  padding: .2em 0 .24em;
+  font-family: var(--serif);
+  font-size: clamp(2.7rem, min(17vw, 9.6vh), 7.5rem);
+  letter-spacing: -.02em;
+  line-height: 1.04;
+  border-bottom: 1px solid var(--line);
+  transform: translateY(22px);
+  transition: transform .6s var(--ease), color .25s;
 }
 
-.drawer__cta {
-  margin-top: 20px;
-  border-bottom: 0;
-  text-align: center;
-  background: var(--ember);
-  color: var(--bone);
-  border-radius: 999px;
-  font-size: 1.05rem;
+.drawer.is-open .drawer__nav a { transform: none; }
+.drawer__nav a:nth-child(2) { transition-delay: .04s; }
+.drawer__nav a:nth-child(3) { transition-delay: .08s; }
+.drawer__nav a:nth-child(4) { transition-delay: .12s; }
+.drawer__nav a:active { color: var(--ember-ink); }
+
+.drawer__end { margin-top: auto; display: grid; gap: 10px; }
+@media (min-width: 560px) {
+  .drawer__end { grid-template-columns: 1fr 1fr; }
+  .drawer__end p { grid-column: 1 / -1; }
 }
+
+.drawer__end p { margin-bottom: 8px; font-size: .95rem; color: var(--ink-2); }
+
+/* Menu ouvert, l'en-tête se fond dedans. */
+.head.is-menu { background: none; border-color: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; }
 
 /* ─────────── Hero ─────────── */
 
@@ -774,29 +791,55 @@ body.open-off .open { display: none; }
 
 /* ─────────── Rails horizontaux ─────────── */
 
+/* Par défaut, on fait défiler à la main : au doigt, ou à l'ascenseur. */
 .rail {
-  overflow: hidden;
-  margin-top: clamp(38px, 5vw, 64px);
-}
-
-.rail__track {
-  display: flex;
-  gap: clamp(18px, 2.2vw, 30px);
-  width: max-content;
-  padding-inline: clamp(20px, 5vw, 60px);
-  will-change: transform;
-}
-
-/* Au doigt : on fait défiler à la main plutôt qu'au scroll. */
-.rail.is-swipe {
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   scrollbar-width: none;
   -webkit-overflow-scrolling: touch;
+  margin-top: clamp(38px, 5vw, 64px);
 }
 
-.rail.is-swipe::-webkit-scrollbar { display: none; }
-.rail.is-swipe > .rail__track > * { scroll-snap-align: center; }
+.rail::-webkit-scrollbar { display: none; }
+
+.rail__track {
+  --gap: clamp(18px, 2.2vw, 30px);
+  --side: clamp(20px, 5vw, 60px);
+  display: flex;
+  gap: var(--gap);
+  width: max-content;
+  padding-inline: var(--side);
+}
+
+.rail__row { display: contents; }
+.dish, .shot { scroll-snap-align: center; }
+
+@media (hover: hover) and (pointer: fine) {
+  .rail { scrollbar-width: thin; scrollbar-color: rgba(128, 118, 108, .6) transparent; }
+}
+
+/* À la souris, le défilement de la page fait glisser chaque rangée.
+   `clip` : rien d'autre que main.js ne doit pouvoir la déplacer. */
+.rail.is-drive { overflow: hidden; overflow: clip; }
+.rail.is-drive .rail__track { display: block; width: auto; padding: 0; }
+
+.rail.is-drive .rail__row {
+  position: relative;
+  display: flex;
+  gap: var(--gap);
+  width: max-content;
+  margin-inline: auto;
+  padding-inline: var(--side);
+  will-change: transform;
+}
+
+.rail.is-drive .rail__row + .rail__row { margin-top: clamp(34px, 3.6vw, 54px); }
+
+/* Grands écrans : les photos grandissent pour que la rangée déborde toujours. */
+@media (min-width: 1640px) {
+  .rail.is-drive .dish { width: min(17.5vw, 400px); }
+  .rail.is-drive .shot { width: min(20.5vw, 460px); }
+}
 
 /* ─────────── Plats ─────────── */
 
@@ -1130,7 +1173,7 @@ body.open-off .open { display: none; }
   color: var(--ink-2);
 }
 
-.pill.is-open { background: var(--ember); color: var(--bone); }
+.pill.is-open { background: var(--ember-ink); color: var(--bone); }
 
 .hours li {
   display: flex;
@@ -1150,10 +1193,27 @@ body.open-off .open { display: none; }
 /* ─────────── Final + pied ─────────── */
 
 .end {
+  position: relative;
   background: var(--ink);
   color: var(--bone);
   padding: clamp(78px, 12vw, 170px) 0 clamp(60px, 9vw, 120px);
 }
+
+/* Le burger détouré sort du cadre : il mord sur la section d'au-dessus,
+   qui lui garde la place. */
+#infos .infos { padding-bottom: 30px; }
+
+.end__b {
+  display: block;
+  position: relative;
+  width: min(86vw, 430px);
+  height: auto;
+  max-width: none;
+  margin: calc(-1 * clamp(78px, 12vw, 170px) - min(14vw, 58px)) -7vw 34px auto;
+  will-change: transform;
+}
+
+.end .wrap { position: relative; }
 
 .end__label {
   font-variation-settings: var(--label);
@@ -1342,6 +1402,13 @@ body.open-off .open { display: none; }
   .sec__grid { grid-template-columns: 250px minmax(0, 1fr); gap: clamp(40px, 6vw, 96px); }
   .sec__side { position: sticky; top: calc(var(--head-h) + 34px); align-self: start; }
   .plus { grid-template-columns: repeat(4, 1fr); }
+  .end__b {
+    position: absolute;
+    top: clamp(-110px, -6.4vw, -58px);
+    right: max(-3vw, calc(50vw - 780px));
+    width: clamp(430px, 47vw, 760px);
+    margin: 0;
+  }
 }
 
 /* ─────────── Mouvement réduit ─────────── */

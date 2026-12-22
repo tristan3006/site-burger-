@@ -137,25 +137,47 @@
   var drawer = $("#drawer");
   var lastHeadY = 0;
 
+  /* Ce qui est ouvert par-dessus la page la fige, et la retire du clavier. */
+  function hold(on, withHead) {
+    document.documentElement.classList.toggle("is-locked", on);
+    ["#top", ".foot", "#callbar"].concat(withHead ? ["#head"] : []).forEach(function (s) {
+      var el = $(s);
+      if (el) el.inert = on;
+    });
+  }
+
+  var drawerTimer;
+
   function closeDrawer() {
-    if (!drawer || drawer.hidden) return;
+    if (!drawer || !drawer.classList.contains("is-open")) return;
     drawer.classList.remove("is-open");
+    head.classList.remove("is-menu");
     toggle.setAttribute("aria-expanded", "false");
-    window.setTimeout(function () { drawer.hidden = true; }, 280);
+    toggle.setAttribute("aria-label", "Ouvrir le menu");
+    hold(false);
+    drawerTimer = window.setTimeout(function () { drawer.hidden = true; }, 280);
   }
 
   function openDrawer() {
-    if (!drawer) return;
+    window.clearTimeout(drawerTimer);
     drawer.hidden = false;
+    void drawer.offsetWidth; // pour que la transition parte bien de l'état fermé
+    drawer.classList.add("is-open");
+    head.classList.add("is-menu");
     toggle.setAttribute("aria-expanded", "true");
-    window.requestAnimationFrame(function () { drawer.classList.add("is-open"); });
+    toggle.setAttribute("aria-label", "Fermer le menu");
+    hold(true);
   }
 
   if (toggle && drawer) {
     toggle.addEventListener("click", function () {
-      if (drawer.hidden) openDrawer(); else closeDrawer();
+      if (drawer.classList.contains("is-open")) closeDrawer(); else openDrawer();
     });
     $$("#drawer a").forEach(function (a) { a.addEventListener("click", closeDrawer); });
+    /* L'écran s'élargit : le bouton de fermeture disparaît, le menu aussi. */
+    window.addEventListener("resize", function () {
+      if (getComputedStyle(toggle).display === "none") closeDrawer();
+    });
   }
 
   function updateHead(y) {
@@ -366,8 +388,33 @@
     return r ? h + "h" + (r < 10 ? "0" + r : r) : h + "h";
   }
 
-  function getStatus(day, mins) {
+  /* Jours fériés : les horaires de la semaine n'y valent plus rien, et on ne
+     connaît pas ceux du restaurant. On invite à appeler plutôt que d'annoncer
+     « Ouvert » le 25 décembre. */
+  var FERIES = ["1/1", "1/5", "8/5", "14/7", "15/8", "1/11", "11/11", "25/12"];
+  var MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet",
+    "août", "septembre", "octobre", "novembre", "décembre"];
+
+  function paques(y) {
+    var a = y % 19, b = Math.floor(y / 100), c = y % 100;
+    var h = (19 * a + b - Math.floor(b / 4) - Math.floor((b - Math.floor((b + 8) / 25) + 1) / 3) + 15) % 30;
+    var l = (32 + 2 * (b % 4) + 2 * Math.floor(c / 4) - h - (c % 4)) % 7;
+    var n = h + l - 7 * Math.floor((a + 11 * h + 22 * l) / 451) + 114;
+    return Date.UTC(y, Math.floor(n / 31) - 1, (n % 31) + 1);
+  }
+
+  function isFerie(d) {
+    if (FERIES.indexOf(d.getDate() + "/" + (d.getMonth() + 1)) > -1) return true;
+    var n = Math.round((Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) - paques(d.getFullYear())) / 864e5);
+    return n === 1 || n === 39 || n === 50; // lundi de Pâques, Ascension, lundi de Pentecôte
+  }
+
+  function inDays(now, i) { return new Date(now.getFullYear(), now.getMonth(), now.getDate() + i); }
+
+  function getStatus(now) {
+    var day = now.getDay(), mins = now.getHours() * 60 + now.getMinutes();
     var today = SCHEDULE[day], i;
+    if (today.length && isFerie(now)) return { open: false, text: "Jour férié · appelez avant de venir" };
     for (i = 0; i < today.length; i++) {
       if (mins >= today[i][0] && mins < today[i][1]) {
         return { open: true, text: "Ouvert · ferme à " + fmt(today[i][1]) };
@@ -379,6 +426,9 @@
     for (i = 1; i <= 7; i++) {
       var d = (day + i) % 7;
       if (SCHEDULE[d].length) {
+        if (isFerie(inDays(now, i))) {
+          return { open: false, text: "Fermé · " + (i === 1 ? "demain" : DAYS[d]) + " férié, appelez avant de venir" };
+        }
         return {
           open: false,
           text: "Fermé · ouvre " + (i === 1 ? "demain" : DAYS[d]) + " à " + fmt(SCHEDULE[d][0][0])
@@ -391,11 +441,13 @@
   function updateHours() {
     var now = new Date();
     var day = now.getDay();
-    var mins = now.getHours() * 60 + now.getMinutes();
-    var st = getStatus(day, mins);
+    var st = getStatus(now);
 
     $$("#hoursList li").forEach(function (li) {
-      li.classList.toggle("is-today", Number(li.getAttribute("data-day")) === day);
+      var on = Number(li.getAttribute("data-day")) === day, v = li.lastElementChild;
+      if (!li.hasAttribute("data-h")) li.setAttribute("data-h", v.textContent);
+      li.classList.toggle("is-today", on);
+      v.textContent = on && SCHEDULE[day].length && isFerie(now) ? "Férié, à vérifier" : li.getAttribute("data-h");
     });
 
     var pill = $("#statusPill");
@@ -405,17 +457,21 @@
       pill.hidden = false;
     }
 
-    var dot = $("#liveDot");
-    if (dot) dot.classList.toggle("is-open", st.open);
+    $$("[data-now]").forEach(function (el) { el.textContent = st.text; });
 
-    var live = $("#liveText");
-    if (live) live.textContent = st.text;
-
-    var value = $("#todayValue");
-    if (value) {
-      value.textContent = SCHEDULE[day].length
-        ? SCHEDULE[day].map(function (r) { return fmt(r[0]) + "–" + fmt(r[1]); }).join(" · ")
-        : "Fermé le dimanche";
+    /* Un férié dans la semaine qui vient, un jour où l'on ouvre d'habitude. */
+    var note = $("#ferieNote");
+    if (note) {
+      note.hidden = true;
+      for (var i = 0; i < 7; i++) {
+        var d = inDays(now, i);
+        if (!SCHEDULE[d.getDay()].length || !isFerie(d)) continue;
+        var n = d.getDate(), name = DAYS[d.getDay()];
+        note.textContent = name.charAt(0).toUpperCase() + name.slice(1) + " " + (n === 1 ? "1er" : n) + " " +
+          MOIS[d.getMonth()] + ", jour férié : appelez avant de venir.";
+        note.hidden = false;
+        break;
+      }
     }
   }
 
@@ -428,26 +484,42 @@
   var lightboxImg = $("#lightboxImg");
   var lightboxClose = $("#lightboxClose");
 
+  var zoomFrom = null, zoomTimer;
+
   function closeLightbox() {
-    if (!lightbox || lightbox.hidden) return;
+    if (!lightbox || !lightbox.classList.contains("is-open")) return;
     lightbox.classList.remove("is-open");
-    document.body.classList.remove("is-locked");
-    window.setTimeout(function () { lightbox.hidden = true; }, 300);
+    hold(false, true);
+    if (zoomFrom) zoomFrom.focus({ preventScroll: true });
+    zoomTimer = window.setTimeout(function () { lightbox.hidden = true; }, 300);
   }
 
-  document.addEventListener("click", function (e) {
-    if (!lightbox || !e.target.closest) return;
-    var img = e.target.closest("[data-zoom]");
-    if (!img) return;
+  function openLightbox(img) {
+    window.clearTimeout(zoomTimer);
+    zoomFrom = img;
     lightboxImg.src = img.currentSrc || img.src;
     lightboxImg.alt = img.alt || "";
     lightbox.hidden = false;
-    document.body.classList.add("is-locked");
-    window.requestAnimationFrame(function () { lightbox.classList.add("is-open"); });
-  });
+    void lightbox.offsetWidth;
+    lightbox.classList.add("is-open");
+    hold(true, true);
+    lightboxClose.focus({ preventScroll: true });
+  }
 
-  if (lightboxClose) lightboxClose.addEventListener("click", closeLightbox);
-  if (lightbox) {
+  if (lightbox && lightboxClose) {
+    /* Les photos s'ouvrent à la souris, au doigt et au clavier. */
+    $$("[data-zoom]").forEach(function (img) {
+      img.tabIndex = 0;
+      img.setAttribute("role", "button");
+      img.setAttribute("aria-label", "Agrandir la photo : " + img.alt);
+      img.addEventListener("click", function () { openLightbox(img); });
+      img.addEventListener("keydown", function (e) {
+        if (e.key !== "Enter" && e.key !== " ") return;
+        e.preventDefault();
+        openLightbox(img);
+      });
+    });
+    lightboxClose.addEventListener("click", closeLightbox);
     lightbox.addEventListener("click", function (e) {
       if (e.target === lightbox) closeLightbox();
     });
@@ -464,13 +536,52 @@
   var progress = $("#progress");
   var bandX = 0;
   var lastY = window.scrollY, smoothVel = 0;
-  // Sur écran tactile, les rails se parcourent au doigt.
-  var swipeRails = !fine || reduce;
-  var rails = $$("[data-rail]").map(function (el) {
-    return { el: el, track: el.querySelector(".rail__track"), x: 0 };
-  });
 
-  function frame() {
+  /* À la souris, le défilement de la page fait glisser les rangées, une sur
+     deux dans l'autre sens. Au doigt, on les parcourt à la main. */
+  var rows = [];
+  if (fine && !reduce) {
+    $$("[data-rail]").forEach(function (rail) {
+      rail.classList.add("is-drive");
+      Array.prototype.forEach.call(rail.querySelectorAll(".rail__row"), function (el, i) {
+        rows.push({ el: el, photo: el.querySelector("img"), back: i % 2 === 1, x: null });
+      });
+    });
+  }
+
+  var endBurger = $("#endBurger");
+
+  /* La course d'une rangée se joue pendant que ses photos sont entières à
+     l'écran : la première est encore là quand elles finissent d'entrer, la
+     dernière est arrivée avant qu'elles ne sortent. Aucune n'est perdue. */
+  function driveRow(r, winH, ease) {
+    var top = r.el.getBoundingClientRect().top;
+    var h = r.el.offsetHeight;
+    if (top + h < -200 || top > winH + 200) return;
+    var wide = document.documentElement.clientWidth;
+    var dist = r.el.offsetWidth - wide;
+    var target = 0;
+    if (dist > 0) {
+      var low = winH - r.photo.offsetHeight - 56; // la photo et son nom
+      var p = (low * 0.94 - top) / Math.max(low * 0.6, winH * 0.2); // un temps d'arrêt à chaque bout
+      /* Avant et après, la rangée continue sur son élan, sans à-coup. */
+      if (p < 0) p *= 0.4; else if (p > 1) p = 1 + (p - 1) * 0.4;
+      target = -(r.back ? 1 - p : p) * dist;
+
+      /* Au clavier, la photo choisie vient au milieu. */
+      var f = document.activeElement;
+      if (f && f !== document.body && r.el.contains(f) && f.matches(":focus-visible")) {
+        var card = f.closest(".dish, .shot");
+        target = clamp((wide - card.offsetWidth) / 2 - card.offsetLeft, -dist, 0);
+      }
+    }
+    r.x = r.x === null ? target : r.x + (target - r.x) * ease;
+    r.el.style.transform = "translate3d(" + r.x.toFixed(2) + "px,0,0)";
+  }
+
+  var lastT = 0;
+
+  function frame(now) {
     var y = window.scrollY;
     var winH = window.innerHeight;
     var dy = y - lastY;
@@ -492,27 +603,25 @@
       bandTrack.style.transform = "translate3d(" + bandX + "px,0,0)";
     }
 
-    // Rails : glissement horizontal piloté par le défilement
-    if (!swipeRails) {
-      rails.forEach(function (r) {
-        if (!r.track) return;
-        var rect = r.el.getBoundingClientRect();
-        if (rect.bottom < -200 || rect.top > winH + 200) return;
-        var p = clamp((winH - rect.top) / (winH + rect.height), 0, 1);
-        var dist = r.track.scrollWidth - window.innerWidth;
-        var target = dist > 0 ? -p * dist : 0;
-        r.x += (target - r.x) * 0.09;
-        r.track.style.transform = "translate3d(" + r.x + "px,0,0)";
-      });
-    }
+    // Même inertie à 30, 60 ou 120 images par seconde
+    var ease = 1 - Math.exp(-Math.min(now - lastT, 200) / 120);
+    lastT = now;
+    rows.forEach(function (r) { driveRow(r, winH, ease); });
 
+    // Le burger de la fin monte et se redresse en arrivant
+    if (endBurger) {
+      var er = endBurger.parentNode.getBoundingClientRect();
+      if (er.top < winH + 200) {
+        var q = 1 - clamp((winH - er.top) / Math.min(er.height, winH), 0, 1);
+        endBurger.style.transform = "translate3d(0," + (q * 90).toFixed(1) + "px,0) rotate(" + (q * 9).toFixed(2) + "deg)";
+      }
+    }
 
     window.requestAnimationFrame(frame);
   }
 
   function boot() {
     buildBand();
-    if (swipeRails) rails.forEach(function (r) { r.el.classList.add("is-swipe"); });
 
     if (!reduce) {
       window.requestAnimationFrame(frame);
