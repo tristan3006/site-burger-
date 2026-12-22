@@ -22,20 +22,23 @@ Site one-page pour **Family'zz**, restaurant de burgers à Sucy-en-Brie
   très grand titre, où elles sont un choix et non un réflexe.
 - **Le titre est découpé dans la photo.** « BURGERS MAISON » en Archivo très
   expansée (`"wdth" 122, "wght" 800`), mais les lettres ne sont pas de
-  l'encre : ce sont des fenêtres sur la nourriture. Une seule photo traverse
-  les deux lignes en `background-clip: text`, voilée d'encre à 58 % pour que
-  le mot reste lisible sur le crème. Elle change toutes les 5,2 s, et
-  **survoler un best-seller remplit le titre de ce burger-là** — la légende
-  dessous suit. Le mot est calé pour aller d'un bord à l'autre de la mesure
-  (94–99 % vérifiés de 320 à 1920 px) : plus de marge perdue à droite.
+  l'encre : ce sont des fenêtres sur la nourriture (`background-clip: text`).
+  Uniquement des gros plans de burgers — un mur végétal ou une terrasse n'y
+  donnaient que des lettres gris-vert. Les photos de `img/titre/` sont
+  **étalonnées à l'avance** : hautes lumières plafonnées (luminance ≤ 0,25,
+  soit 3:1 au pire sur la crème), blancs et pains réchauffés. Plus besoin du
+  voile sombre qui ternissait tout. Trois photos tournent toutes les 5,2 s, et
+  **survoler un best-seller remplit le titre de ce burger-là**. Le cadrage de
+  chaque photo (zoom, x, y) est dans `data-shots` / `data-pos`.
 - **L'arrivée se résout dans les lettres.** Pas d'écran de chargement : on
   tombe d'emblée sur la photo plein cadre, comme une couverture, et c'est elle
   qui recule — en 1,1 s — jusqu'au rectangle exact du titre, où elle se
   dissout en ne laissant que les lettres remplies. Ni logo centré, ni barre de
-  progression, ni fond noir. Techniquement : une fenêtre `clip-path` qui se
+  progression, ni fond noir. La version étalonnée de la même photo monte
+  pendant le recul, pour que la dissolution ne saute pas. Techniquement : une fenêtre `clip-path` qui se
   referme sur le rectangle du `h1` et l'image qui glisse vers le cadrage de ce
   rectangle, les deux calculés à partir des géométries réelles mesurées au
-  chargement — **décalage nul vérifié à 390, 768 et 1440 px**. Si la photo
+  chargement — **décalage nul vérifié à 390, 768, 1024 et 1440 px**. Si la photo
   tarde, si l'écran bouge ou si l'on scrolle, l'ouverture s'efface au lieu de
   s'entêter. Sans JavaScript, le titre garde sa photo (chemin posé en CSS) et
   la page est entièrement lisible.
@@ -57,6 +60,14 @@ Site one-page pour **Family'zz**, restaurant de burgers à Sucy-en-Brie
   L'irrégularité (largeurs, décalages, vitesses) est entièrement portée par la
   mise en page, qui ne coûte rien à l'animation — une inclinaison du mur,
   essayée d'abord, coûtait 1,7 ms par frame et a donc été abandonnée.
+- **Commander reste sous le pouce.** Sous 900 px, une barre fixe « Appeler /
+  Uber Eats » prend le relais dès que le bouton du hero est passé, et s'efface
+  devant l'appel final.
+- **Lisibilité** : tous les textes courants passent 4,5:1. La braise en petit
+  sur crème utilise une teinte plus soutenue (`--ember-ink`) ; la braise pure
+  est réservée aux grands corps, au logo et aux boutons.
+- **Poids** : photos en WebP, à la taille où elles servent. Au chargement,
+  ~1,6 Mo sur ordinateur (3,3 avant) et ~1 Mo sur téléphone (2,3 avant).
 - Inversion sombre sur la section « La carte » pour faire ressortir les photos.
   Le rail donne l'appétit, la **carte complète** juste en dessous donne la
   lisibilité : les douze burgers numérotés sur deux colonnes, composition et
@@ -75,7 +86,7 @@ Site one-page pour **Family'zz**, restaurant de burgers à Sucy-en-Brie
 | Le mur | Plein écran : 24 photos défilent en 6 colonnes inégales derrière la baseline (défilement figé si le mouvement est réduit) |
 | La carte | 12 burgers en photos (rail), puis **la carte complète** : les 12 numérotés, composition et prix (burger seul / menu), tout visible d'un coup ; puis chicken, salades, accompagnements, desserts, menu enfant |
 | Le restaurant | Rail de photos du lieu |
-| Les avis | Rail d'avis Google |
+| Les avis | La note Google en très grand, et le lien vers les avis. **Aucune citation** tant qu'on n'a pas de vrais avis |
 | Nous trouver | Adresse, téléphone, horaires avec badge ouvert/fermé |
 | Final | Appel à l'action sur fond sombre + pied de page |
 
@@ -97,5 +108,10 @@ compte **@familyzz94**. Les photos sont la propriété de Family'zz : elles sont
 utilisées ici pour une proposition de site destinée au restaurant, et doivent
 être retirées ou autorisées par lui avant toute mise en ligne publique.
 
-La note 4,9★ et les avis viennent de Google Maps ; le texte des avis est
-reformulé dans l'esprit des retours publiés.
+La note de 4,9 (66 avis) vient de Google Maps, à la date de la capture fournie :
+à revérifier avant une mise en ligne. Les citations d'avis qui figuraient dans
+les premières versions avaient été rédigées pour la maquette ; elles ont été
+retirées. N'en remettre que de vraies, copiées mot pour mot.
+
+Les best-sellers suivent le classement « le plus aimé » d'Uber Eats :
+L'Auvergnat, Classic Cheese, Smash.

@@ -22,13 +22,17 @@
     .open { display: none; }
     .rv, .wall__col { opacity: 1; transform: none; }
     .lines i { transform: none; }
+    .callbar { transform: none; visibility: visible; }
   </style></noscript>
 
   <!-- ─────────── Ouverture : la photo recule à sa place ─────────── -->
   <div class="open" id="open" aria-hidden="true">
     <div class="open__box" id="openBox">
-      <img class="open__img" id="openImg" src="img/lieu/burger-main.jpg" alt=""
+      <img class="open__img" id="openImg" src="img/plats/bbq.webp" alt=""
         fetchpriority="high" decoding="async">
+      <!-- La même photo, étalonnée comme dans le titre : elle prend le relais en reculant. -->
+      <img class="open__img open__img--tone" id="openTone" src="img/titre/bbq.webp" alt=""
+        decoding="async">
     </div>
   </div>
 
@@ -70,16 +74,16 @@
         <span>21 place Sainte-Bernadette, Sucy-en-Brie</span>
       </p>
 
-      <!-- Le titre est découpé dans la photo : les lettres sont des fenêtres. -->
+      <!-- Le titre est découpé dans la photo : les lettres sont des fenêtres.
+           Une ligne par photo : fichier | légende | zoom, x et y du cadrage, en %. -->
       <h1 class="cut" id="cut" aria-label="Family’zz, burgers maison à Sucy-en-Brie"
-        data-shots="img/lieu/burger-main.jpg|Un burger Family’zz, en main
-          img/lieu/hero-neon.jpg|Le mur végétal et son néon
-          img/lieu/frites-photo.jpg|Les frites, coupées sur place
-          img/lieu/terrasse.jpg|La terrasse, à l’ombre">
+        data-shots="img/titre/bbq.webp|Le BBQ — bacon, pickles et sauce fumée|112 55 74
+          img/titre/seguin.webp|Le Seguin — poulet pané, chèvre et sauce miel|122 45 57
+          img/titre/planche.webp|Les burgers de la maison, sur la planche|190 83 76">
         <span class="cut__l" id="cutA" aria-hidden="true">Burgers maison</span>
         <span class="cut__l" id="cutB" aria-hidden="true">Burgers maison</span>
       </h1>
-      <p class="cut__cap" id="heroCap" aria-live="polite">Un burger Family’zz, en main</p>
+      <p class="cut__cap" id="heroCap">Le BBQ — bacon, pickles et sauce fumée</p>
 
       <div class="hero__base">
         <p class="hero__sub">Douze burgers, servis midi et soir. Viandes françaises,
@@ -92,18 +96,19 @@
 
       <div class="pick">
         <p class="pick__k">Best-sellers</p>
+        <!-- Les trois plus aimés sur Uber Eats, dans l'ordre. -->
         <ul class="pick__list">
-          <li><a href="#carte" data-img="img/plats/smash.jpg" data-cap="Le Smash — double cheddar, oignons caramélisés">
-            <img src="img/plats/smash.jpg" alt="" loading="lazy">
+          <li><a href="#carte" data-img="img/titre/auvergnat.webp" data-pos="50 0 38" data-cap="L’Auvergnat — Saint-Nectaire et oignons caramélisés">
+            <img src="img/plats/auvergnat.webp" alt="" loading="lazy">
+            <span class="pick__n">L’Auvergnat</span><i aria-hidden="true"></i><em>11&nbsp;€</em>
+          </a></li>
+          <li><a href="#carte" data-img="img/titre/classic-cheese.webp" data-pos="50 0 52" data-cap="Le Classic Cheese — cheddar, pickles et moutarde douce">
+            <img src="img/plats/classic-cheese.webp" alt="" loading="lazy">
+            <span class="pick__n">Classic Cheese</span><i aria-hidden="true"></i><em>9&nbsp;€</em>
+          </a></li>
+          <li><a href="#carte" data-img="img/titre/smash.webp" data-pos="50 0 55" data-cap="Le Smash — double cheddar, oignons caramélisés">
+            <img src="img/plats/smash.webp" alt="" loading="lazy">
             <span class="pick__n">Smash</span><i aria-hidden="true"></i><em>9&nbsp;€</em>
-          </a></li>
-          <li><a href="#carte" data-img="img/plats/bbq.jpg" data-cap="Le BBQ — bacon, pickles et sauce fumée">
-            <img src="img/plats/bbq.jpg" alt="" loading="lazy">
-            <span class="pick__n">BBQ</span><i aria-hidden="true"></i><em>10&nbsp;€</em>
-          </a></li>
-          <li><a href="#carte" data-img="img/plats/familyzz.jpg" data-cap="Le Family’zz — bœuf, poulet pané, emmental">
-            <img src="img/plats/familyzz.jpg" alt="" loading="lazy">
-            <span class="pick__n">Family’zz</span><i aria-hidden="true"></i><em>13,50&nbsp;€</em>
           </a></li>
         </ul>
       </div>
@@ -150,98 +155,98 @@
       <div class="wall__grid" aria-hidden="true">
         <div class="wall__col">
           <div class="wall__run">
-            <img src="img/plats/smash.jpg" alt="" loading="lazy" decoding="async">
-            <img src="img/lieu/comptoir.jpg" alt="" loading="lazy" decoding="async">
-            <img src="img/plats/bbq.jpg" alt="" loading="lazy" decoding="async">
-            <img src="img/lieu/frites-photo.jpg" alt="" loading="lazy" decoding="async">
-            <img src="img/plats/smash.jpg" alt="" loading="lazy" decoding="async">
-            <img src="img/lieu/comptoir.jpg" alt="" loading="lazy" decoding="async">
-            <img src="img/plats/bbq.jpg" alt="" loading="lazy" decoding="async">
-            <img src="img/lieu/frites-photo.jpg" alt="" loading="lazy" decoding="async">
-            <img src="img/plats/smash.jpg" alt="" loading="lazy" decoding="async">
-            <img src="img/lieu/comptoir.jpg" alt="" loading="lazy" decoding="async">
-            <img src="img/plats/bbq.jpg" alt="" loading="lazy" decoding="async">
-            <img src="img/lieu/frites-photo.jpg" alt="" loading="lazy" decoding="async">
+            <img src="img/plats/smash.webp" alt="" loading="lazy" decoding="async">
+            <img src="img/lieu/comptoir.webp" alt="" loading="lazy" decoding="async">
+            <img src="img/plats/bbq.webp" alt="" loading="lazy" decoding="async">
+            <img src="img/lieu/frites-photo.webp" alt="" loading="lazy" decoding="async">
+            <img src="img/plats/smash.webp" alt="" loading="lazy" decoding="async">
+            <img src="img/lieu/comptoir.webp" alt="" loading="lazy" decoding="async">
+            <img src="img/plats/bbq.webp" alt="" loading="lazy" decoding="async">
+            <img src="img/lieu/frites-photo.webp" alt="" loading="lazy" decoding="async">
+            <img src="img/plats/smash.webp" alt="" loading="lazy" decoding="async">
+            <img src="img/lieu/comptoir.webp" alt="" loading="lazy" decoding="async">
+            <img src="img/plats/bbq.webp" alt="" loading="lazy" decoding="async">
+            <img src="img/lieu/frites-photo.webp" alt="" loading="lazy" decoding="async">
           </div>
         </div>
         <div class="wall__col">
           <div class="wall__run">
-            <img src="img/plats/familyzz.jpg" alt="" loading="lazy" decoding="async">
-            <img src="img/lieu/terrasse.jpg" alt="" loading="lazy" decoding="async">
-            <img src="img/plats/classic-pane.jpg" alt="" loading="lazy" decoding="async">
-            <img src="img/plats/seguin.jpg" alt="" loading="lazy" decoding="async">
-            <img src="img/plats/familyzz.jpg" alt="" loading="lazy" decoding="async">
-            <img src="img/lieu/terrasse.jpg" alt="" loading="lazy" decoding="async">
-            <img src="img/plats/classic-pane.jpg" alt="" loading="lazy" decoding="async">
-            <img src="img/plats/seguin.jpg" alt="" loading="lazy" decoding="async">
-            <img src="img/plats/familyzz.jpg" alt="" loading="lazy" decoding="async">
-            <img src="img/lieu/terrasse.jpg" alt="" loading="lazy" decoding="async">
-            <img src="img/plats/classic-pane.jpg" alt="" loading="lazy" decoding="async">
-            <img src="img/plats/seguin.jpg" alt="" loading="lazy" decoding="async">
+            <img src="img/plats/familyzz.webp" alt="" loading="lazy" decoding="async">
+            <img src="img/lieu/terrasse.webp" alt="" loading="lazy" decoding="async">
+            <img src="img/plats/classic-pane.webp" alt="" loading="lazy" decoding="async">
+            <img src="img/plats/seguin.webp" alt="" loading="lazy" decoding="async">
+            <img src="img/plats/familyzz.webp" alt="" loading="lazy" decoding="async">
+            <img src="img/lieu/terrasse.webp" alt="" loading="lazy" decoding="async">
+            <img src="img/plats/classic-pane.webp" alt="" loading="lazy" decoding="async">
+            <img src="img/plats/seguin.webp" alt="" loading="lazy" decoding="async">
+            <img src="img/plats/familyzz.webp" alt="" loading="lazy" decoding="async">
+            <img src="img/lieu/terrasse.webp" alt="" loading="lazy" decoding="async">
+            <img src="img/plats/classic-pane.webp" alt="" loading="lazy" decoding="async">
+            <img src="img/plats/seguin.webp" alt="" loading="lazy" decoding="async">
           </div>
         </div>
         <div class="wall__col">
           <div class="wall__run">
-            <img src="img/lieu/burger-main.jpg" alt="" loading="lazy" decoding="async">
-            <img src="img/plats/el-greengo.jpg" alt="" loading="lazy" decoding="async">
-            <img src="img/lieu/fresque.jpg" alt="" loading="lazy" decoding="async">
-            <img src="img/plats/enchanteur.jpg" alt="" loading="lazy" decoding="async">
-            <img src="img/lieu/burger-main.jpg" alt="" loading="lazy" decoding="async">
-            <img src="img/plats/el-greengo.jpg" alt="" loading="lazy" decoding="async">
-            <img src="img/lieu/fresque.jpg" alt="" loading="lazy" decoding="async">
-            <img src="img/plats/enchanteur.jpg" alt="" loading="lazy" decoding="async">
-            <img src="img/lieu/burger-main.jpg" alt="" loading="lazy" decoding="async">
-            <img src="img/plats/el-greengo.jpg" alt="" loading="lazy" decoding="async">
-            <img src="img/lieu/fresque.jpg" alt="" loading="lazy" decoding="async">
-            <img src="img/plats/enchanteur.jpg" alt="" loading="lazy" decoding="async">
+            <img src="img/lieu/burger-main.webp" alt="" loading="lazy" decoding="async">
+            <img src="img/plats/el-greengo.webp" alt="" loading="lazy" decoding="async">
+            <img src="img/lieu/fresque.webp" alt="" loading="lazy" decoding="async">
+            <img src="img/plats/enchanteur.webp" alt="" loading="lazy" decoding="async">
+            <img src="img/lieu/burger-main.webp" alt="" loading="lazy" decoding="async">
+            <img src="img/plats/el-greengo.webp" alt="" loading="lazy" decoding="async">
+            <img src="img/lieu/fresque.webp" alt="" loading="lazy" decoding="async">
+            <img src="img/plats/enchanteur.webp" alt="" loading="lazy" decoding="async">
+            <img src="img/lieu/burger-main.webp" alt="" loading="lazy" decoding="async">
+            <img src="img/plats/el-greengo.webp" alt="" loading="lazy" decoding="async">
+            <img src="img/lieu/fresque.webp" alt="" loading="lazy" decoding="async">
+            <img src="img/plats/enchanteur.webp" alt="" loading="lazy" decoding="async">
           </div>
         </div>
         <div class="wall__col">
           <div class="wall__run">
-            <img src="img/plats/classic-cheese.jpg" alt="" loading="lazy" decoding="async">
-            <img src="img/lieu/hero-neon.jpg" alt="" loading="lazy" decoding="async">
-            <img src="img/plats/auvergnat.jpg" alt="" loading="lazy" decoding="async">
-            <img src="img/plats/briard.jpg" alt="" loading="lazy" decoding="async">
-            <img src="img/plats/classic-cheese.jpg" alt="" loading="lazy" decoding="async">
-            <img src="img/lieu/hero-neon.jpg" alt="" loading="lazy" decoding="async">
-            <img src="img/plats/auvergnat.jpg" alt="" loading="lazy" decoding="async">
-            <img src="img/plats/briard.jpg" alt="" loading="lazy" decoding="async">
-            <img src="img/plats/classic-cheese.jpg" alt="" loading="lazy" decoding="async">
-            <img src="img/lieu/hero-neon.jpg" alt="" loading="lazy" decoding="async">
-            <img src="img/plats/auvergnat.jpg" alt="" loading="lazy" decoding="async">
-            <img src="img/plats/briard.jpg" alt="" loading="lazy" decoding="async">
+            <img src="img/plats/classic-cheese.webp" alt="" loading="lazy" decoding="async">
+            <img src="img/lieu/hero-neon.webp" alt="" loading="lazy" decoding="async">
+            <img src="img/plats/auvergnat.webp" alt="" loading="lazy" decoding="async">
+            <img src="img/plats/briard.webp" alt="" loading="lazy" decoding="async">
+            <img src="img/plats/classic-cheese.webp" alt="" loading="lazy" decoding="async">
+            <img src="img/lieu/hero-neon.webp" alt="" loading="lazy" decoding="async">
+            <img src="img/plats/auvergnat.webp" alt="" loading="lazy" decoding="async">
+            <img src="img/plats/briard.webp" alt="" loading="lazy" decoding="async">
+            <img src="img/plats/classic-cheese.webp" alt="" loading="lazy" decoding="async">
+            <img src="img/lieu/hero-neon.webp" alt="" loading="lazy" decoding="async">
+            <img src="img/plats/auvergnat.webp" alt="" loading="lazy" decoding="async">
+            <img src="img/plats/briard.webp" alt="" loading="lazy" decoding="async">
           </div>
         </div>
         <div class="wall__col">
           <div class="wall__run">
-            <img src="img/plats/smash-poulet.jpg" alt="" loading="lazy" decoding="async">
-            <img src="img/lieu/salle-brique.jpg" alt="" loading="lazy" decoding="async">
-            <img src="img/plats/veggie.jpg" alt="" loading="lazy" decoding="async">
-            <img src="img/plats/tenders.jpg" alt="" loading="lazy" decoding="async">
-            <img src="img/plats/smash-poulet.jpg" alt="" loading="lazy" decoding="async">
-            <img src="img/lieu/salle-brique.jpg" alt="" loading="lazy" decoding="async">
-            <img src="img/plats/veggie.jpg" alt="" loading="lazy" decoding="async">
-            <img src="img/plats/tenders.jpg" alt="" loading="lazy" decoding="async">
-            <img src="img/plats/smash-poulet.jpg" alt="" loading="lazy" decoding="async">
-            <img src="img/lieu/salle-brique.jpg" alt="" loading="lazy" decoding="async">
-            <img src="img/plats/veggie.jpg" alt="" loading="lazy" decoding="async">
-            <img src="img/plats/tenders.jpg" alt="" loading="lazy" decoding="async">
+            <img src="img/plats/smash-poulet.webp" alt="" loading="lazy" decoding="async">
+            <img src="img/lieu/salle-brique.webp" alt="" loading="lazy" decoding="async">
+            <img src="img/plats/veggie.webp" alt="" loading="lazy" decoding="async">
+            <img src="img/plats/tenders.webp" alt="" loading="lazy" decoding="async">
+            <img src="img/plats/smash-poulet.webp" alt="" loading="lazy" decoding="async">
+            <img src="img/lieu/salle-brique.webp" alt="" loading="lazy" decoding="async">
+            <img src="img/plats/veggie.webp" alt="" loading="lazy" decoding="async">
+            <img src="img/plats/tenders.webp" alt="" loading="lazy" decoding="async">
+            <img src="img/plats/smash-poulet.webp" alt="" loading="lazy" decoding="async">
+            <img src="img/lieu/salle-brique.webp" alt="" loading="lazy" decoding="async">
+            <img src="img/plats/veggie.webp" alt="" loading="lazy" decoding="async">
+            <img src="img/plats/tenders.webp" alt="" loading="lazy" decoding="async">
           </div>
         </div>
         <div class="wall__col">
           <div class="wall__run">
-            <img src="img/plats/cesar.jpg" alt="" loading="lazy" decoding="async">
-            <img src="img/lieu/sauce-tasty.jpg" alt="" loading="lazy" decoding="async">
-            <img src="img/lieu/shooting.jpg" alt="" loading="lazy" decoding="async">
-            <img src="img/lieu/burgers-planche.jpg" alt="" loading="lazy" decoding="async">
-            <img src="img/plats/cesar.jpg" alt="" loading="lazy" decoding="async">
-            <img src="img/lieu/sauce-tasty.jpg" alt="" loading="lazy" decoding="async">
-            <img src="img/lieu/shooting.jpg" alt="" loading="lazy" decoding="async">
-            <img src="img/lieu/burgers-planche.jpg" alt="" loading="lazy" decoding="async">
-            <img src="img/plats/cesar.jpg" alt="" loading="lazy" decoding="async">
-            <img src="img/lieu/sauce-tasty.jpg" alt="" loading="lazy" decoding="async">
-            <img src="img/lieu/shooting.jpg" alt="" loading="lazy" decoding="async">
-            <img src="img/lieu/burgers-planche.jpg" alt="" loading="lazy" decoding="async">
+            <img src="img/plats/cesar.webp" alt="" loading="lazy" decoding="async">
+            <img src="img/lieu/sauce-tasty.webp" alt="" loading="lazy" decoding="async">
+            <img src="img/lieu/shooting.webp" alt="" loading="lazy" decoding="async">
+            <img src="img/lieu/burgers-planche.webp" alt="" loading="lazy" decoding="async">
+            <img src="img/plats/cesar.webp" alt="" loading="lazy" decoding="async">
+            <img src="img/lieu/sauce-tasty.webp" alt="" loading="lazy" decoding="async">
+            <img src="img/lieu/shooting.webp" alt="" loading="lazy" decoding="async">
+            <img src="img/lieu/burgers-planche.webp" alt="" loading="lazy" decoding="async">
+            <img src="img/plats/cesar.webp" alt="" loading="lazy" decoding="async">
+            <img src="img/lieu/sauce-tasty.webp" alt="" loading="lazy" decoding="async">
+            <img src="img/lieu/shooting.webp" alt="" loading="lazy" decoding="async">
+            <img src="img/lieu/burgers-planche.webp" alt="" loading="lazy" decoding="async">
           </div>
         </div>
       </div>
@@ -281,73 +286,73 @@
       <div class="rail" data-rail>
         <div class="rail__track">
           <article class="dish">
-            <div class="dish__img"><img src="img/plats/classic-cheese.jpg" alt="Burger Classic Cheese" loading="lazy" data-zoom></div>
+            <div class="dish__img"><img src="img/plats/classic-cheese.webp" alt="Burger Classic Cheese" loading="lazy" data-zoom></div>
             <h3 class="dish__name">Classic Cheese</h3>
             <p class="dish__desc">Viande hachée, cheddar, salade, tomates, pickles, ketchup et moutarde douce.</p>
             <p class="dish__price">9&nbsp;€ <em>Menu 12,90&nbsp;€</em></p>
           </article>
           <article class="dish">
-            <div class="dish__img"><img src="img/plats/smash.jpg" alt="Burger Smash" loading="lazy" data-zoom></div>
+            <div class="dish__img"><img src="img/plats/smash.webp" alt="Burger Smash" loading="lazy" data-zoom></div>
             <h3 class="dish__name">Smash</h3>
             <p class="dish__desc">Viande hachée smashée, cheddar x2, oignons caramélisés, sauce maison.</p>
             <p class="dish__price">9&nbsp;€ <em>Menu 12,90&nbsp;€</em></p>
           </article>
           <article class="dish">
-            <div class="dish__img"><img src="img/plats/classic-pane.jpg" alt="Burger Classic pané" loading="lazy" data-zoom></div>
+            <div class="dish__img"><img src="img/plats/classic-pane.webp" alt="Burger Classic pané" loading="lazy" data-zoom></div>
             <h3 class="dish__name">Classic pané</h3>
             <p class="dish__desc">Poulet mariné pané, cheddar, salade, sauce ranch.</p>
             <p class="dish__price">9&nbsp;€ <em>Menu 12,90&nbsp;€</em></p>
           </article>
           <article class="dish">
-            <div class="dish__img"><img src="img/plats/smash-poulet.jpg" alt="Burger Smash poulet" loading="lazy" data-zoom></div>
+            <div class="dish__img"><img src="img/plats/smash-poulet.webp" alt="Burger Smash poulet" loading="lazy" data-zoom></div>
             <h3 class="dish__name">Smash poulet</h3>
             <p class="dish__desc">Poulet mariné haché et smashé, cheddar x2, oignons frits, sauce tasty.</p>
             <p class="dish__price">9&nbsp;€ <em>Menu 12,90&nbsp;€</em></p>
           </article>
           <article class="dish">
-            <div class="dish__img"><img src="img/plats/seguin.jpg" alt="Burger Seguin" loading="lazy" data-zoom></div>
+            <div class="dish__img"><img src="img/plats/seguin.webp" alt="Burger Seguin" loading="lazy" data-zoom></div>
             <h3 class="dish__name">Seguin</h3>
             <p class="dish__desc">Poulet mariné pané, fromage de chèvre, salade, oignon rouge, tomate, sauce miel.</p>
             <p class="dish__price">10&nbsp;€ <em>Menu 13,90&nbsp;€</em></p>
           </article>
           <article class="dish">
-            <div class="dish__img"><img src="img/plats/bbq.jpg" alt="Burger BBQ" loading="lazy" data-zoom></div>
+            <div class="dish__img"><img src="img/plats/bbq.webp" alt="Burger BBQ" loading="lazy" data-zoom></div>
             <h3 class="dish__name">BBQ</h3>
             <p class="dish__desc">Viande hachée, cheddar, bacon, salade, tomates, oignons rouges, pickles, sauce BBQ fumée.</p>
             <p class="dish__price">10&nbsp;€ <em>Menu 13,90&nbsp;€</em></p>
           </article>
           <article class="dish">
-            <div class="dish__img"><img src="img/plats/auvergnat.jpg" alt="Burger L’Auvergnat" loading="lazy" data-zoom></div>
+            <div class="dish__img"><img src="img/plats/auvergnat.webp" alt="Burger L’Auvergnat" loading="lazy" data-zoom></div>
             <h3 class="dish__name">L’Auvergnat</h3>
             <p class="dish__desc">Viande hachée, Saint-Nectaire, salade, tomates, oignons caramélisés, sauce ranch.</p>
             <p class="dish__price">11&nbsp;€ <em>Menu 14,50&nbsp;€</em></p>
           </article>
           <article class="dish">
-            <div class="dish__img"><img src="img/plats/briard.jpg" alt="Burger Briard" loading="lazy" data-zoom></div>
+            <div class="dish__img"><img src="img/plats/briard.webp" alt="Burger Briard" loading="lazy" data-zoom></div>
             <h3 class="dish__name">Briard</h3>
             <p class="dish__desc">Viande hachée, Brie, salade, tomates, oignons rouges, sauce au poivre.</p>
             <p class="dish__price">11&nbsp;€ <em>Menu 14,50&nbsp;€</em></p>
           </article>
           <article class="dish">
-            <div class="dish__img"><img src="img/plats/el-greengo.jpg" alt="Burger El Greengo" loading="lazy" data-zoom></div>
+            <div class="dish__img"><img src="img/plats/el-greengo.webp" alt="Burger El Greengo" loading="lazy" data-zoom></div>
             <h3 class="dish__name">El Greengo</h3>
             <p class="dish__desc">Viande hachée ou poulet pané au choix, cheddar, salade, guacamole.</p>
             <p class="dish__price">11&nbsp;€ <em>Menu 14,50&nbsp;€</em></p>
           </article>
           <article class="dish">
-            <div class="dish__img"><img src="img/plats/enchanteur.jpg" alt="Burger L’enchanteur pimenté" loading="lazy" data-zoom></div>
+            <div class="dish__img"><img src="img/plats/enchanteur.webp" alt="Burger L’enchanteur pimenté" loading="lazy" data-zoom></div>
             <h3 class="dish__name">L’enchanteur pimenté</h3>
             <p class="dish__desc">Poulet mariné pané, cheddar, coleslaw, pickles, oignons caramélisés, sauce miel épicée.</p>
             <p class="dish__price">11&nbsp;€ <em>Menu 14,50&nbsp;€</em></p>
           </article>
           <article class="dish">
-            <div class="dish__img"><img src="img/plats/veggie.jpg" alt="Burger Veggie" loading="lazy" data-zoom></div>
+            <div class="dish__img"><img src="img/plats/veggie.webp" alt="Burger Veggie" loading="lazy" data-zoom></div>
             <h3 class="dish__name">Veggie</h3>
             <p class="dish__desc">Steak de soja, salade, caviar d’aubergine, pickles, oignons rouges.</p>
             <p class="dish__price">11&nbsp;€ <em>Menu 14,50&nbsp;€</em></p>
           </article>
           <article class="dish dish--star">
-            <div class="dish__img"><img src="img/plats/familyzz.jpg" alt="Burger Family’zz" loading="lazy" data-zoom></div>
+            <div class="dish__img"><img src="img/plats/familyzz.webp" alt="Burger Family’zz" loading="lazy" data-zoom></div>
             <h3 class="dish__name">Family’zz</h3>
             <p class="dish__desc">Viande hachée, poulet mariné pané, emmental, salade, tomates, oignons caramélisés, pickles, sauce maison.</p>
             <p class="dish__price">13,50&nbsp;€ <em>Menu 17,90&nbsp;€</em></p>
@@ -457,8 +462,6 @@
             <p class="carte__d">Viande hachée, poulet mariné pané, emmental, salade, tomates, oignons caramélisés, pickles, sauce maison.</p>
           </li>
           </ol>
-          <p class="carte__note">Tous les burgers existent en menu : +&nbsp;1 accompagnement +&nbsp;1 boisson.
-            Et tous peuvent se faire avec un steak de soja, au tarif du burger choisi.</p>
         </div>
       </div>
 
@@ -508,7 +511,7 @@
       <div class="wrap sec__grid">
         <aside class="sec__side">
           <p class="label rv">Le restaurant</p>
-          <p class="side__note rv">Une quarantaine de couverts, une terrasse à l’ombre et le café offert le midi.</p>
+          <p class="side__note rv">Une quarantaine de couverts et une terrasse à l’ombre.</p>
         </aside>
         <div class="sec__main">
           <h2 class="h2 lines"><span><i>Le mur végétal,</i></span><span><i>la fresque, les briques.</i></span></h2>
@@ -518,49 +521,36 @@
 
       <div class="rail" data-rail>
         <div class="rail__track">
-          <figure class="shot"><img src="img/lieu/comptoir.jpg" alt="Le comptoir en lattes de bois et le néon Family’zz" loading="lazy" data-zoom><figcaption>Le comptoir</figcaption></figure>
-          <figure class="shot"><img src="img/lieu/fresque.jpg" alt="La salle et sa grande fresque à la craie" loading="lazy" data-zoom><figcaption>La salle et sa fresque</figcaption></figure>
-          <figure class="shot"><img src="img/lieu/salle-brique.jpg" alt="Le coin briques et ses grandes baies vitrées" loading="lazy" data-zoom><figcaption>Le coin briques</figcaption></figure>
-          <figure class="shot"><img src="img/lieu/terrasse.jpg" alt="La terrasse ombragée de Family’zz" loading="lazy" data-zoom><figcaption>La terrasse</figcaption></figure>
-          <figure class="shot"><img src="img/lieu/burger-main.jpg" alt="Un burger BBQ Family’zz tenu à la main" loading="lazy" data-zoom><figcaption>À emporter</figcaption></figure>
+          <figure class="shot"><img src="img/lieu/comptoir.webp" alt="Le comptoir en lattes de bois et le néon Family’zz" loading="lazy" data-zoom><figcaption>Le comptoir</figcaption></figure>
+          <figure class="shot"><img src="img/lieu/fresque.webp" alt="La salle et sa grande fresque à la craie" loading="lazy" data-zoom><figcaption>La salle et sa fresque</figcaption></figure>
+          <figure class="shot"><img src="img/lieu/salle-brique.webp" alt="Le coin briques et ses grandes baies vitrées" loading="lazy" data-zoom><figcaption>Le coin briques</figcaption></figure>
+          <figure class="shot"><img src="img/lieu/terrasse.webp" alt="La terrasse ombragée de Family’zz" loading="lazy" data-zoom><figcaption>La terrasse</figcaption></figure>
+          <figure class="shot"><img src="img/lieu/burger-main.webp" alt="Un burger BBQ Family’zz tenu à la main" loading="lazy" data-zoom><figcaption>À emporter</figcaption></figure>
         </div>
       </div>
     </section>
 
     <!-- ─────────── Les avis ─────────── -->
+    <!-- Aucune citation ici tant qu'on n'a pas de vrais avis, copiés mot pour mot. -->
     <section class="sec sec--avis" id="avis">
-      <div class="wrap">
-        <div class="avis__head">
+      <div class="wrap sec__grid">
+        <aside class="sec__side">
           <p class="label rv">Les avis</p>
+          <p class="side__note rv">Laissés sur Google par ceux qui sont passés à table.</p>
+        </aside>
+        <div class="sec__main">
           <h2 class="h2 lines">
             <span><i>Ils en parlent</i></span>
             <span><i>mieux que nous.</i></span>
           </h2>
-          <p class="avis__score rv"><strong>4,9</strong><span class="stars">★★★★★</span><em>66 avis Google</em></p>
-        </div>
-      </div>
-
-      <div class="rail" data-rail>
-        <div class="rail__track">
-          <figure class="quote">
-            <blockquote>Enfin un vrai bon burger à Sucy. Le smash est parfaitement caramélisé, le pain moelleux — on sent le fait maison à chaque bouchée.</blockquote>
-            <figcaption>Avis Google · Sucy-en-Brie</figcaption>
-          </figure>
-          <figure class="quote">
-            <blockquote>Accueil super chaleureux, l’équipe est aux petits soins. Les enfants ont adoré leur menu, on reviendra en famille c’est certain.</blockquote>
-            <figcaption>Avis Google · Sucy-en-Brie</figcaption>
-          </figure>
-          <figure class="quote">
-            <blockquote>Commandé en livraison, arrivé chaud et bien emballé. Rapport qualité-prix imbattable pour du burger gourmet.</blockquote>
-            <figcaption>Avis Google · Boissy-Saint-Léger</figcaption>
-          </figure>
-          <figure class="quote">
-            <blockquote>Petit nouveau à côté de l’Auchan, grosse surprise. Cadre moderne, propre, et une équipe vraiment accueillante. Bravo&nbsp;!</blockquote>
-            <figcaption>Avis Google · Sucy-en-Brie</figcaption>
-          </figure>
-          <figure class="quote quote--cta">
-            <a class="link-out" href="https://www.google.com/maps/search/?api=1&amp;query=Family%27zz%20Sucy-en-Brie" target="_blank" rel="noopener noreferrer" data-mag>Lire tous les avis sur Google</a>
-          </figure>
+          <div class="note rv">
+            <p class="note__n">4,9</p>
+            <div class="note__d">
+              <span class="stars" aria-hidden="true">★★★★★</span>
+              <p>sur 5, d’après 66 avis Google</p>
+              <a class="link-out" href="https://www.google.com/maps/search/?api=1&amp;query=Family%27zz%20Sucy-en-Brie" target="_blank" rel="noopener noreferrer">Lire les avis sur Google</a>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -633,6 +623,12 @@
       </p>
     </div>
   </footer>
+
+  <!-- ─────────── Commander, toujours sous le pouce ─────────── -->
+  <nav class="callbar" id="callbar" aria-label="Commander">
+    <a class="btn btn--solid" href="tel:+33145907624">Appeler</a>
+    <a class="btn btn--line" href="https://www.ubereats.com/fr/store/familyzz/bflCPJlaQmae93hLNjiH-g" target="_blank" rel="noopener noreferrer">Uber Eats</a>
+  </nav>
 
   <!-- ─────────── Visuel en grand ─────────── -->
   <div class="lightbox" id="lightbox" hidden>

@@ -1,7 +1,7 @@
 /* ═══════════════════════════════════════════════════════════
    Family'zz — mouvement
    Une seule boucle d'animation pilote le bandeau, les rails
-   horizontaux, le montage du burger et la jauge de lecture.
+   horizontaux et la jauge de lecture.
    ═══════════════════════════════════════════════════════════ */
 
 (function () {
@@ -23,6 +23,7 @@
   var open = $("#open");
   var openBox = $("#openBox");
   var openImg = $("#openImg");
+  var openTone = $("#openTone");
   var introDone = false;
   var openOver = false;
 
@@ -67,7 +68,11 @@
     var px = r.left - ob.left;
     var py = r.top - ob.top;
     var from = coverIn(ob.width, ob.height, nw, nh);
-    var to = coverIn(r.width, r.height, nw, nh);
+    /* L'arrivée : le cadrage exact du titre, lu dans sa feuille de style. */
+    var line = getComputedStyle($("#cutA"));
+    var at = line.backgroundPosition.split(" ").map(parseFloat);
+    var ts = r.width * parseFloat(line.backgroundSize) / 100 / nw;
+    var to = { s: ts, x: (r.width - nw * ts) * at[0] / 100, y: (r.height - nh * ts) * at[1] / 100 };
     var k = to.s / from.s;
     var cut = function (v) { return Math.max(0, v).toFixed(2) + "px"; };
 
@@ -77,15 +82,18 @@
 
     /* …et l'image, posée au pixel près sur son cadrage plein écran, glisse
        vers celui du panneau. Rien ne la rogne : le cadre s'en charge. */
-    openImg.style.width = (nw * from.s).toFixed(2) + "px";
-    openImg.style.height = (nh * from.s).toFixed(2) + "px";
-    openImg.style.left = from.x.toFixed(2) + "px";
-    openImg.style.top = from.y.toFixed(2) + "px";
-    openImg.style.objectFit = "fill";
-    openImg.style.willChange = "transform";
-    openImg.style.transform =
-      "translate(" + ((px + to.x) - from.x).toFixed(2) + "px, " +
-      ((py + to.y) - from.y).toFixed(2) + "px) scale(" + k.toFixed(5) + ")";
+    [openImg, openTone].forEach(function (im) {
+      if (!im) return;
+      im.style.width = (nw * from.s).toFixed(2) + "px";
+      im.style.height = (nh * from.s).toFixed(2) + "px";
+      im.style.left = from.x.toFixed(2) + "px";
+      im.style.top = from.y.toFixed(2) + "px";
+      im.style.objectFit = "fill";
+      im.style.willChange = "transform";
+      im.style.transform =
+        "translate(" + ((px + to.x) - from.x).toFixed(2) + "px, " +
+        ((py + to.y) - from.y).toFixed(2) + "px) scale(" + k.toFixed(5) + ")";
+    });
     open.classList.add("is-back");
 
     window.setTimeout(dropOpen, 860);
@@ -251,37 +259,46 @@
   var cut = $("#cut");
   if (cut) {
     var cutA = $("#cutA"), cutB = $("#cutB"), cutCap = $("#heroCap");
-    var onTop = false, cutTimer = null, cutHome = 0, cutAt = 0;
-
-    var SHOTS = (cut.getAttribute("data-shots") || "").split("\n")
-      .map(function (l) { return l.trim(); })
-      .filter(Boolean)
-      .map(function (l) { var i = l.indexOf("|"); return { src: l.slice(0, i), cap: l.slice(i + 1) }; });
-
-    /* On précharge : une photo qui arrive en retard ferait clignoter le mot. */
-    SHOTS.forEach(function (s) { var i = new Image(); i.src = s.src; });
+    var onTop = false, cutTimer = null, cutHome = 0, turn = 0;
 
     /* Une url() passée par propriété personnalisée se résout depuis la
        feuille de style, pas depuis la page : on la rend absolue. */
-    function cssUrl(src) {
-      return 'url("' + new URL(src, document.baseURI).href + '")';
-    }
+    var shot = function (src, cap, pos) {
+      var n = pos.split(" ");
+      return { src: new URL(src, document.baseURI).href, cap: cap,
+        zoom: n[0] + "%", at: n[1] + "% " + n[2] + "%" };
+    };
 
-    function paint(src, cap) {
-      if (!src) return;
-      var css = cssUrl(src);
-      if (onTop) { cutA.style.setProperty("--img", css); cutB.classList.remove("is-on"); }
-      else { cutB.style.setProperty("--img", css); cutB.classList.add("is-on"); }
-      onTop = !onTop;
-      if (!cutCap || cap == null) return;
-      cutCap.classList.add("is-swap");
-      window.setTimeout(function () {
-        cutCap.textContent = cap;
-        cutCap.classList.remove("is-swap");
-      }, 300);
-    }
+    var SHOTS = (cut.getAttribute("data-shots") || "").split("\n")
+      .map(function (l) { return l.trim().split("|"); })
+      .filter(function (l) { return l.length === 3; })
+      .map(function (l) { return shot(l[0], l[1], l[2]); });
 
-    if (SHOTS[0]) cutA.style.setProperty("--img", cssUrl(SHOTS[0].src));
+    var dress = function (el, s) {
+      el.style.setProperty("--img", 'url("' + s.src + '")');
+      el.style.setProperty("--zoom", s.zoom);
+      el.style.setProperty("--at", s.at);
+    };
+
+    /* On ne change de photo qu'une fois la suivante chargée : le mot ne
+       clignote jamais, et rien n'est téléchargé avant d'être utile. */
+    var paint = function (s) {
+      var mine = ++turn;
+      var im = new Image();
+      im.onload = function () {
+        if (mine !== turn) return;
+        dress(onTop ? cutA : cutB, s);
+        cutB.classList.toggle("is-on", !onTop);
+        onTop = !onTop;
+        if (!cutCap) return;
+        cutCap.classList.add("is-swap");
+        window.setTimeout(function () {
+          if (mine === turn) cutCap.textContent = s.cap;
+          cutCap.classList.remove("is-swap");
+        }, 300);
+      };
+      im.src = s.src;
+    };
 
     var stopCut = function () { window.clearTimeout(cutTimer); };
 
@@ -290,8 +307,7 @@
       if (reduce || SHOTS.length < 2) return;
       cutTimer = window.setTimeout(function () {
         cutHome = (cutHome + 1) % SHOTS.length;
-        cutAt = cutHome;
-        paint(SHOTS[cutHome].src, SHOTS[cutHome].cap);
+        paint(SHOTS[cutHome]);
         queueCut();
       }, 5200);
     };
@@ -300,15 +316,38 @@
 
     /* Survoler un best-seller remplit le titre de ce burger-là. */
     $$(".pick__list a").forEach(function (a) {
-      var src = a.getAttribute("data-img");
-      var cap = a.getAttribute("data-cap");
-      var enter = function () { stopCut(); cutAt = -1; paint(src, cap); };
-      var leave = function () { cutAt = cutHome; paint(SHOTS[cutHome].src, SHOTS[cutHome].cap); queueCut(); };
+      var s = shot(a.getAttribute("data-img"), a.getAttribute("data-cap"), a.getAttribute("data-pos"));
+      var enter = function () { stopCut(); paint(s); };
+      var leave = function () { paint(SHOTS[cutHome]); queueCut(); };
       a.addEventListener("mouseenter", enter);
       a.addEventListener("focus", enter);
       a.addEventListener("mouseleave", leave);
       a.addEventListener("blur", leave);
+      if (fine) window.addEventListener("load", function () { new Image().src = s.src; });
     });
+  }
+
+  /* ─────────── Barre de commande ───────────
+     Sur téléphone, elle prend le relais dès que le bouton du hero est
+     passé, et s'efface devant l'appel final, qui porte déjà le numéro. */
+
+  var callbar = $("#callbar");
+  if (callbar) {
+    var heroAct = $(".hero__act"), end = $(".end");
+    if ("IntersectionObserver" in window) {
+      var passed = false, atEnd = false;
+      var sync = function () { callbar.classList.toggle("is-on", passed && !atEnd); };
+      new IntersectionObserver(function (es) {
+        var e = es[es.length - 1];
+        passed = !e.isIntersecting && e.boundingClientRect.top < 0;
+        sync();
+      }).observe(heroAct);
+      new IntersectionObserver(function (es) {
+        var e = es[es.length - 1];
+        atEnd = e.isIntersecting || e.boundingClientRect.top < 0;
+        sync();
+      }, { rootMargin: "0px 0px -120px 0px" }).observe(end);
+    } else callbar.classList.add("is-on");
   }
 
   /* ─────────── Horaires ─────────── */
